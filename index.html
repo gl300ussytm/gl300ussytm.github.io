@@ -278,5 +278,34 @@ G('customPages').innerHTML=pages.map(function(p,i){if((p.title+' '+p.content).to
 }
 if(currentUser)initApp();
 </script>
-</body>
+<script>
+setInterval(()=>{
+document.querySelectorAll('select').forEach(sel=>{
+if(sel.dataset.placeDone)return;
+let opts=[...sel.options].map(o=>o.text).join(' ');
+if(!opts.includes('जगह पर मीटिंग'))return;
+sel.dataset.placeDone=1;
+let box=document.createElement('input');
+box.placeholder='📍 मीटिंग की जगह का नाम लिखें - जैसे छतरपुर बस स्टैंड';
+box.style.cssText='width:100%;padding:11px;margin:6px 0;border:2px solid #198754;border-radius:10px;box-sizing:border-box';
+sel.after(box);
+let upd=()=>{
+let v=sel.options[sel.selectedIndex]?.text||'';
+box.style.display=(v.includes('जगह')||v.includes('घर')||v.includes('Zoom')||v.includes('जूम'))?'block':'none';
+box.placeholder=v.includes('Zoom')||v.includes('जूम')?'🎥 Zoom लिंक यहां लिखें':'📍 मीटिंग की जगह का नाम लिखें - जैसे छतरपुर बस स्टैंड';
+};
+sel.onchange=upd;upd();
+let card=sel.closest('.card')||document;
+card.querySelectorAll('button').forEach(b=>{
+if(b.dataset.placeDone)return;b.dataset.placeDone=1;
+b.addEventListener('click',()=>{
+let place=box.value.trim();if(!place)return;
+let ta=card.querySelector('textarea');
+if(ta&&!ta.value.includes(place))ta.value='📍 जगह: '+place+(ta.value?'\n'+ta.value:'');
+setTimeout(()=>box.value='',500);
+},true);
+});
+});
+},700);
+</script></body>
 </html>
