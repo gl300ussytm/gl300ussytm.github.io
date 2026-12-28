@@ -1,238 +1,223 @@
 <!DOCTYPE html>
-<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GL300 USS - YTM INDIA</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#fff7e6;color:#000}
-header{background:#0b5ed7;color:#fff;padding:9px 92px 9px 9px;text-align:center;position:relative;min-height:92px}header h1{margin:2px;font-size:22px}header p{margin:2px}
-.logo{position:absolute;top:5px;right:5px;width:82px;height:82px;z-index:2}
-.loginLogo{position:absolute;top:5px;right:5px;width:82px;height:82px}
+header{background:#0b5ed7;color:#fff;padding:10px;text-align:center}header h1{margin:2px;font-size:22px}header p{margin:2px}
 nav{display:flex;gap:6px;padding:7px;overflow:auto;background:#fff;position:sticky;top:0;z-index:5;border-bottom:2px solid #0b5ed7}
 nav button{border:2px solid #0b5ed7;background:#fff;padding:7px 11px;border-radius:20px;font-weight:900;white-space:nowrap}
 nav button.active{background:#0b5ed7;color:#fff}
 .card{background:#fff;border:1px solid #eee;border-radius:12px;padding:10px;margin:7px}.card h2{margin:4px 0 8px;font-size:19px}
 input,select,textarea{width:100%;padding:9px;margin:4px 0;border:1px solid #999;border-radius:9px;font-size:15px;background:#fff;color:#000}
-.btn{background:#0b5ed7;color:#fff;border:0;padding:10px;border-radius:9px;width:100%;font-weight:800;margin:4px 0}
-.btn2{background:#198754}.btnW{background:#25D366;color:#000}
+.btn{background:#0b5ed7;color:#fff;border:0;padding:10px;border-radius:9px;width:100%;font-weight:800;margin:4px 0;font-size:15px}
+.btn2{background:#198754}.btnW{background:#25D366;color:#000}.clearBtn{background:#dc3545;color:#fff;border:0;padding:8px;border-radius:9px;width:100%;font-weight:800;margin:4px 0}
 .flex{display:flex;gap:6px}.box{flex:1;background:#eef3ff;border-radius:9px;padding:6px;text-align:center;font-size:13px}.box b{font-size:18px;display:block}
-.row{border:1px solid #ddd;border-radius:9px;padding:7px;margin:5px 0;display:flex;gap:7px;align-items:center;background:#fff}
-.row img,.avatar{width:42px;height:42px;border-radius:50%;flex-shrink:0}.row img{object-fit:cover;border:2px solid #0b5ed7}
+.member{border:1px solid #ddd;border-radius:9px;padding:7px;margin:5px 0;display:flex;gap:7px;align-items:center}
+.member img,.avatar{width:42px;height:42px;border-radius:50%;flex-shrink:0;border:2px solid #0b5ed7;object-fit:cover}
 .avatar{background:#0b5ed7;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;text-transform:uppercase}
-.small{font-size:12px}.hidden{display:none}.center{text-align:center}
-.search{background:#fff7e6;border:2px solid #0b5ed7!important;font-weight:700}
-.b{border:0;padding:5px 8px;border-radius:7px;font-size:13px;margin:1px;color:#fff;font-weight:800;background:#0b5ed7}
-.edit{background:#ff9800;color:#000}.del{background:#dc3545}.green{background:#198754}.wa{background:#25D366;color:#000}.orange{background:#fd7e14}
-.clear{background:#dc3545;color:#fff;border:0;padding:8px;border-radius:9px;width:100%;font-weight:800;margin:4px 0}
-.rank{background:#ff9800;padding:1px 7px;border-radius:16px;font-size:11px;font-weight:900}
-.badge{background:#0b5ed7;color:#fff;padding:1px 8px;border-radius:16px;font-size:11px;font-weight:800}
-.bar{background:#eef3ff;border-radius:8px;padding:6px;margin:5px 0;font-weight:900;text-align:center}
-.rate{background:#e8f5e9;border-radius:8px;padding:6px;margin-top:5px;font-size:13px;line-height:1.5}
-.total{background:#0b5ed7;color:#fff;border-radius:9px;padding:8px;margin:6px 0;text-align:center;font-weight:800;font-size:13px}.total span{color:#ffeb3b}
-.ana{background:#fff3e0;border:1px solid #ffcc80;border-radius:9px;padding:8px;font-size:13px;line-height:1.6}
-.tick{display:flex;gap:6px;align-items:center;border:1px solid #ddd;border-radius:9px;padding:7px;margin:5px 0}
-.tick input[type=checkbox]{width:22px;height:22px}.tick input[type=number],.qty input{width:62px;text-align:center}
-.qty{display:flex;gap:5px;align-items:center;margin-top:4px}
-#toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#222;color:#fff;padding:10px 18px;border-radius:30px;font-weight:800;display:none;z-index:99}
-.person{display:flex;justify-content:space-between;align-items:center;gap:3px;padding:4px 2px;border-bottom:1px solid #f0f0f0;font-size:13px}
-a{text-decoration:none}.filter{border:2px solid #0b5ed7;padding:6px 10px;border-radius:18px;font-weight:900;background:#fff}.filter.active{background:#0b5ed7;color:#fff}
-</style></head><body>
+.small{font-size:12px}.hidden{display:none}.login{max-width:430px;margin:25px auto}.center{text-align:center}
+.searchBox{background:#fff7e6;border:2px solid #0b5ed7;font-weight:700}
+.editBtn{background:#ff9800;border:0;padding:5px 8px;border-radius:7px;font-weight:800;margin:1px}
+.delBtn{background:#dc3545;color:#fff;border:0;padding:5px 8px;border-radius:7px;font-weight:800;margin:1px}
+.greenBtn{background:#198754;color:#fff;border:0;padding:5px 8px;border-radius:7px;font-weight:800;margin:1px}
+.blueBtn{background:#0b5ed7;color:#fff;border:0;padding:5px 8px;border-radius:7px;font-weight:800;margin:1px}
+.rankBadge{background:#ff9800;padding:1px 7px;border-radius:16px;font-size:11px;font-weight:900}
+.countBar{background:#eef3ff;border-radius:8px;padding:6px;margin:5px 0;font-weight:900;text-align:center}
+.prodTotalBox{background:#0b5ed7;color:#fff;border-radius:9px;padding:8px;margin:6px 0;text-align:center;font-weight:800}
+.prodTotalBox span{color:#ffeb3b}.anaBox{background:#fff3e0;border:1px solid #ffcc80;border-radius:9px;padding:8px;line-height:1.6}
+.storageBg{background:#e0e0e0;border-radius:20px;height:14px;overflow:hidden;margin:6px 0}.storageFill{background:#198754;height:100%}
+.tickRow{display:flex;gap:6px;align-items:center;border:1px solid #ddd;border-radius:9px;padding:7px;margin:5px 0}
+.tickRow input[type=checkbox]{width:22px;height:22px}.tickRow input[type=number]{width:62px}
+#toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#222;color:#fff;padding:10px 18px;border-radius:30px;font-weight:800;z-index:999;display:none}
+a{text-decoration:none}
+</style>
+</head>
+<body>
 <div id="toast">✅ हो गया</div>
-<div id="loginBox" class="card" style="max-width:430px;margin:25px auto;position:relative;padding-right:92px;min-height:100px">
-<div class="loginLogo" id="logo1"></div>
+<div id="loginBox" class="card login">
 <h1 class="center">GL300 USS</h1><p class="center"><b>YTM INDIA</b><br>ग्रेट लीडर उड़ान सक्सेस सिस्टम</p>
 <select id="loginRole"><option>Admin</option><option>Member</option></select>
 <input id="loginName" placeholder="अपना नाम"><input id="loginId" placeholder="ID - GL300"><input id="loginMobile" placeholder="मोबाइल नंबर">
-<button class="btn" onclick="doLogin()">ऐप में प्रवेश करें →</button></div>
+<button class="btn" onclick="doLogin()">ऐप में प्रवेश करें →</button>
+</div>
 <div id="appBox" class="hidden">
-<header><div class="logo" id="logo2"></div><h1>GL300 USS</h1><p>YTM INDIA | ग्रेट लीडर उड़ान सक्सेस सिस्टम</p><p id="userLine"></p>
+<header><h1>GL300 USS</h1><p>YTM INDIA | ग्रेट लीडर उड़ान सक्सेस सिस्टम</p><p id="userLine"></p>
 <button onclick="logout()" style="background:#fff;color:#0b5ed7;border:0;padding:5px 11px;border-radius:18px;font-weight:800">लॉगआउट</button></header>
-<nav id="nav"></nav>
+<nav>
+<button onclick="show('home',this)" class="active">🏠 होम</button><button onclick="show('team',this)">👥 टीम</button>
+<button onclick="show('leader',this)">👑 लीडर हिसाब</button><button onclick="show('par',this)">📋 PAR</button>
+<button onclick="show('training',this)">🎓 ट्रेनिंग</button><button onclick="show('meeting',this)">🎥 Zoom मीटिंग</button>
+<button onclick="show('travel',this)">🚆 यात्रा</button><button onclick="show('product',this)">🌿 प्रोडक्ट</button>
+<button onclick="show('order',this)">🛒 प्रोडक्ट ऑर्डर</button><button onclick="show('analysis',this)">📊 एनालिसिस</button>
+<button onclick="show('pages',this)">➕ पेज</button>
+</nav>
 <div id="home" class="page">
-<div class="card"><h2>🔍 सब जगह सर्च करें</h2><input id="homeSearch" class="search" placeholder="🔍 नाम / ID / मोबाइल / Rank / प्रोडक्ट / ट्रेनिंग सर्च करें..." oninput="render()"><div id="homeResult"></div></div>
-<div class="card"><h2>नमस्ते, <span id="homeName"></span> 🙏 <button class="b edit" onclick="editHome()">✏️</button></h2>
-<div id="storageBox" style="font-size:12px;text-align:center;margin:2px 0 6px"></div>
-<div class="flex"><div class="box"><b id="cL">0</b>Left Team</div><div class="box"><b id="cR">0</b>Right Team</div><div class="box"><b id="cT">0</b>Total</div></div>
-<div class="flex"><div class="box"><b id="cStock">0</b>कुल स्टॉक</div><div class="box"><b id="cProd">0</b>प्रोडक्ट</div><div class="box"><b id="cLow">0</b>कम स्टॉक</div></div>
-<div class="flex"><div class="box"><b id="cDP">₹0</b>कुल DP</div><div class="box"><b id="cMRP">₹0</b>कुल MRP</div></div>
-<div class="ana" id="homePAR" style="margin-top:7px"></div>
-<p>आज का टारगेट: <b>1 Planning + 3 Action + 1 Reporting</b></p>
-<button class="btn" onclick="show('par')">आज की PAR भरें →</button></div>
-<div class="card"><h2>मोटिवेशन</h2><p><b>“सिस्टम से काम करोगे, तो सक्सेस भी सिस्टम से आएगी।”</b> - डॉ. अभिमन्यु विश्वास</p></div></div>
-<div id="team" class="page hidden">
-<div class="card" id="addMemberCard"><h2>👥 नया मेंबर + फोटो</h2><div class="countBox"></div>
+<div class="card"><h2>💾 कितनी जगह भरी, कितनी खाली</h2><div id="storageBox"></div></div>
+<div class="card"><h2>🔍 सब जगह सर्च करें</h2><input id="homeSearch" class="searchBox" placeholder="नाम / ID / मोबाइल / Rank / लीडर / प्रोडक्ट सर्च करें..." oninput="render()"><div id="homeSearchResult"></div></div>
+<div class="card"><h2>नमस्ते, <span id="homeName"></span> 🙏 <button class="editBtn" id="homeEditBtn" onclick="editHomeName()">✏️</button></h2><p class="small" id="homeRole"></p>
+<div class="flex"><div class="box"><b id="leftCount">0</b>Left Team</div><div class="box"><b id="rightCount">0</b>Right Team</div><div class="box"><b id="totalCount">0</b>Total</div></div>
+<div class="flex"><div class="box"><b id="totalStock">0</b>कुल स्टॉक</div><div class="box"><b id="totalItems">0</b>प्रोडक्ट</div><div class="box"><b id="lowStockCount">0</b>कम स्टॉक</div></div>
+<div class="flex"><div class="box"><b id="homeTotalDP">₹0</b>कुल DP वैल्यू</div><div class="box"><b id="homeTotalMRP">₹0</b>कुल MRP वैल्यू</div></div>
+<p>आज का टारगेट: <b>1 Planning + 3 Action + 1 Reporting</b></p><button class="btn" onclick="show('par',null)">आज की PAR भरें →</button></div>
+<div class="card"><h2>मोटिवेशन</h2><p><b>“सिस्टम से काम करोगे, तो सक्सेस भी सिस्टम से आएगी।”</b> - डॉ. अभिमन्यु विश्वास</p></div>
+</div>
+<div id="team" class="page hidden"><div class="card" id="addMemberCard"><h2>👥 नया मेंबर + फोटो</h2><div id="teamCountBox"></div>
 <input id="mName" placeholder="मेंबर नाम"><input id="mId" placeholder="मेंबर ID"><input id="mMobile" placeholder="मोबाइल">
-<select id="mRank"><option value="">👑 Rank चुनें - No Rank</option><option>Star</option><option>Bronze</option><option>Silver</option><option>Pearl</option><option>Gold</option><option>Ruby</option><option>Diamond</option></select>
+<input id="mRank" placeholder="👑 Rank - जैसे Star, Silver, Gold"><input id="mLeader" placeholder="लीडर का नाम - जिसके नीचे है">
 <select id="mSide"><option>Left</option><option>Right</option></select>
-<label class="small">फोटो चुनें (न डालो तो नाम के अक्षर आएंगे):</label><input id="mPhoto" type="file" accept="image/*">
+<label class="small">फोटो चुनें:</label><input id="mPhoto" type="file" accept="image/*">
 <button class="btn btn2" onclick="addMember()">💾 मेंबर सेव करें</button></div>
-<div class="card"><h2>टीम लिस्ट - सारे लीडर का हिसाब</h2>
-<input id="teamSearch" class="search" placeholder="🔍 नाम / ID / मोबाइल / Rank / Left / Right सर्च करें..." oninput="render()">
-<button class="btn" onclick="copyText(allMembersText())">📋 सभी मेंबर कॉपी करें</button>
-<button class="btn btnW" onclick="waText(allMembersText())">📲 सभी मेंबर WhatsApp पर भेजें</button>
-<button class="clear" onclick="clearAll('members')">🗑️ टीम पूरा डिलीट</button><div id="memberList"></div></div></div>
-<div id="leader" class="page hidden"><div class="card"><h2>👑 लीडर हिसाब</h2><div class="countBox"></div>
-<input id="leaderSearch" class="search" placeholder="🔍 लीडर / Rank / ID / मोबाइल / आदमी का नाम सर्च करें..." oninput="render()">
-<button class="btn" onclick="copyText(allLeadersText())">📋 सभी लीडर कॉपी करें</button>
-<button class="btn btnW" onclick="waText(allLeadersText())">📲 सभी लीडर WhatsApp पर भेजें</button>
-<p class="small">लीडर के नाम पर दबाएं, उसके Left-Right के आदमी खुलेंगे।</p><div id="leaderList"></div></div></div>
-<div id="par" class="page hidden">
-<div class="card"><h2>📋 PAR - Planning, Action, Reporting</h2>
-<select id="pType"><option value="Daily">📅 रोज की PAR</option><option value="Weekly">📅 सप्ताह की PAR</option><option value="Monthly">📅 महीने की PAR</option><option value="Yearly">📅 साल की PAR</option></select>
-<textarea id="pPlan" placeholder="Planning लिखें..."></textarea><textarea id="pAction" placeholder="Action लिखें..."></textarea><textarea id="pReport" placeholder="Reporting लिखें..."></textarea>
-<button class="btn" onclick="savePAR()">💾 PAR सेव करें</button>
-<button class="btn btnW" onclick="waText(parText(user.name,today(),pPlan.value,pAction.value,pReport.value,pType.value))">📲 WhatsApp पर भेजें</button>
-<button class="btn" onclick="copyText(parText(user.name,today(),pPlan.value,pAction.value,pReport.value,pType.value))">📋 कॉपी करें</button></div>
-<div class="card"><h2>📊 PAR एनालिसिस</h2><div class="ana" id="parAna"></div>
-<div id="parFilters" style="margin:6px 0"></div>
-<input id="parSearch" class="search" placeholder="🔍 नाम / तारीख / Planning / Action सर्च करें..." oninput="render()"></div>
-<div class="card"><h2>पिछली PAR</h2><button class="clear" onclick="clearAll('pars')">🗑️ PAR पूरा डिलीट</button><div id="parList"></div></div></div>
-<div id="training" class="page hidden"><div class="card"><h2>🎓 ट्रेनिंग</h2>
-<div class="admin"><input id="trainTitle" placeholder="ट्रेनिंग का शीर्षक"><input id="trainLink" placeholder="ट्रेनिंग का लिंक"><textarea id="trainNote" placeholder="नोट लिखें..."></textarea>
-<button class="btn" onclick="addItem('trains',{title:trainTitle.value.trim(),link:fix(trainLink.value),note:trainNote.value.trim()},'trainTitle,trainLink,trainNote')">💾 ट्रेनिंग सेव करें</button></div>
-<input id="trainSearch" class="search" placeholder="🔍 ट्रेनिंग नाम / नोट सर्च करें..." oninput="render()">
-<button class="clear" onclick="clearAll('trains')">🗑️ ट्रेनिंग पूरा डिलीट</button><div id="trainList"></div></div></div>
-<div id="meeting" class="page hidden"><div class="card"><h2>🎥 Zoom मीटिंग</h2>
-<div class="admin"><input id="meetTitle" placeholder="मीटिंग का नाम"><input id="meetLink" placeholder="Zoom लिंक या पूरा मैसेज डालें">
+<div class="card"><h2>टीम लिस्ट</h2><input id="teamSearch" class="searchBox" placeholder="🔍 टीम सर्च करें..." oninput="render()">
+<button class="clearBtn" onclick="clearAll('members')">🗑️ टीम पूरा डिलीट</button><div id="memberList"></div></div></div>
+<div id="leader" class="page hidden"><div class="card"><h2>👑 लीडर हिसाब</h2><div id="leaderTotalBox"></div>
+<input id="leaderSearch" class="searchBox" placeholder="🔍 लीडर सर्च करें..." oninput="render()"><div id="leaderList"></div></div></div>
+<div id="par" class="page hidden"><div class="card"><h2>📋 PAR</h2>
+<select id="pType"><option>Daily</option><option>Weekly</option><option>Monthly</option><option>Yearly</option></select>
+<textarea id="pPlan" rows="3" placeholder="Planning लिखें..."></textarea><textarea id="pAction" rows="3" placeholder="Action लिखें..."></textarea><textarea id="pReport" rows="3" placeholder="Reporting लिखें..."></textarea>
+<button class="btn" onclick="savePAR()">💾 PAR सेव करें</button><button class="btn btnW" onclick="waText(parText())">📲 PAR WhatsApp पर भेजें</button>
+<button class="btn" onclick="copyText(parText())">📋 PAR कॉपी करें</button></div>
+<div class="card"><h2>📊 PAR एनालिसिस</h2><div id="parAna" class="anaBox"></div>
+<input id="parSearch" class="searchBox" placeholder="🔍 PAR सर्च करें..." oninput="render()"></div>
+<div class="card"><h2>पिछली PAR</h2><button class="clearBtn" onclick="clearAll('pars')">🗑️ PAR पूरा डिलीट</button><div id="parList"></div></div></div>
+<div id="training" class="page hidden"><div class="card"><h2>🎓 ट्रेनिंग</h2><div id="adminTrain">
+<input id="trainTitle" placeholder="ट्रेनिंग का शीर्षक"><input id="trainLink" placeholder="ट्रेनिंग का लिंक"><textarea id="trainText" rows="2" placeholder="नोट लिखें..."></textarea>
+<button class="btn" onclick="addTraining()">💾 ट्रेनिंग सेव करें</button></div>
+<input id="trainSearch" class="searchBox" placeholder="🔍 ट्रेनिंग सर्च करें..." oninput="render()">
+<button class="clearBtn" onclick="clearAll('trains')">🗑️ ट्रेनिंग पूरा डिलीट</button><div id="trainList"></div></div></div>
+<div id="meeting" class="page hidden"><div class="card"><h2>🎥 Zoom मीटिंग</h2><div id="adminMeeting">
+<input id="meetTitle" placeholder="मीटिंग का नाम"><input id="meetLink" placeholder="Zoom लिंक">
 <div class="flex"><input id="meetDate" type="date"><input id="meetTime" type="time" value="19:00"></div>
-<select id="meetAlarm"><option value="1440">अलार्म: 1 दिन पहले</option><option value="180">अलार्म: 3 घंटा पहले</option><option value="60" selected>अलार्म: 1 घंटा पहले</option><option value="30">अलार्म: 30 मिनट पहले</option><option value="10">अलार्म: 10 मिनट पहले</option></select>
 <button class="btn btn2" onclick="addMeeting()">💾 मीटिंग सेव करें</button></div>
-<input id="meetSearch" class="search" placeholder="🔍 मीटिंग नाम / तारीख सर्च करें..." oninput="render()">
-<button class="clear" onclick="clearAll('meetings')">🗑️ मीटिंग पूरा डिलीट</button><div id="meetList"></div></div></div>
-<div id="travel" class="page hidden"><div class="card"><h2>🚆 यात्रा</h2>
-<div class="admin"><input id="travelPlace" placeholder="कहां जाना है"><textarea id="travelNote" placeholder="काम क्या है, किससे मिलना है..."></textarea>
+<input id="meetSearch" class="searchBox" placeholder="🔍 मीटिंग सर्च करें..." oninput="render()">
+<button class="clearBtn" onclick="clearAll('meetings')">🗑️ मीटिंग पूरा डिलीट</button><div id="meetList"></div></div></div>
+<div id="travel" class="page hidden"><div class="card"><h2>🚆 यात्रा</h2><div id="adminTravel">
+<input id="travelPlace" placeholder="कहां जाना है"><textarea id="travelNote" rows="2" placeholder="काम क्या है..."></textarea>
 <div class="flex"><input id="travelDate" type="date"><input id="travelTime" type="time" value="09:00"></div>
-<select id="travelAlarm"><option value="1440">अलार्म: 1 दिन पहले</option><option value="180">अलार्म: 3 घंटा पहले</option><option value="60" selected>अलार्म: 1 घंटा पहले</option><option value="30">अलार्म: 30 मिनट पहले</option><option value="10">अलार्म: 10 मिनट पहले</option></select>
 <button class="btn btn2" onclick="addTravel()">💾 यात्रा सेव करें</button></div>
-<input id="travelSearch" class="search" placeholder="🔍 जगह / काम / तारीख सर्च करें..." oninput="render()">
-<button class="clear" onclick="clearAll('travels')">🗑️ यात्रा पूरा डिलीट</button><div id="travelList"></div></div></div>
-<div id="product" class="page hidden">
-<div class="card"><h2>🌿 प्रोडक्ट + स्टॉक हिसाब</h2>
-<div class="admin"><input id="prodName" placeholder="प्रोडक्ट का नाम"><textarea id="prodDesc" placeholder="फायदे लिखें..."></textarea>
+<input id="travelSearch" class="searchBox" placeholder="🔍 यात्रा सर्च करें..." oninput="render()">
+<button class="clearBtn" onclick="clearAll('travels')">🗑️ यात्रा पूरा डिलीट</button><div id="travelList"></div></div></div>
+<div id="product" class="page hidden"><div class="card"><h2>🌿 प्रोडक्ट + स्टॉक</h2><div id="adminProd">
+<input id="prodName" placeholder="प्रोडक्ट का नाम"><textarea id="prodDesc" rows="2" placeholder="फायदे लिखें..."></textarea>
 <div class="flex"><input id="prodDP" type="number" placeholder="DP रेट ₹"><input id="prodMRP" type="number" placeholder="MRP रेट ₹"></div>
 <div class="flex"><input id="prodBV" type="number" placeholder="BV"><input id="prodStock" type="number" placeholder="शुरुआती स्टॉक"></div>
 <button class="btn btn2" onclick="addProduct()">💾 प्रोडक्ट सेव करें</button></div>
 <button class="btn btnW" onclick="copyText(stockText(false))">📋 पूरा स्टॉक कॉपी करें</button>
 <button class="btn" onclick="copyText(stockText(true))">📋 मौजूदा प्रोडक्ट कॉपी करें</button>
-<div class="total" id="prodTotal"></div>
-<input id="prodSearch" class="search" placeholder="🔍 प्रोडक्ट नाम / फायदे सर्च करें..." oninput="render()">
-<button class="clear" onclick="clearAll('prods')">🗑️ प्रोडक्ट पूरा डिलीट</button><div id="prodList"></div></div>
-<div class="card"><h2>🧾 स्टॉक हिसाब</h2>
-<input id="stockSearch" class="search" placeholder="🔍 प्रोडक्ट / नाम / तारीख सर्च करें..." oninput="render()">
-<button class="clear" onclick="clearAll('stockLog')">🗑️ सारा हिसाब साफ करें</button><div id="stockList"></div></div></div>
+<div class="prodTotalBox">💰 कुल माल : DP <span id="prodGrandDP">₹0</span> | MRP <span id="prodGrandMRP">₹0</span> | <span id="prodGrandQty">0</span> पीस | BV <span id="prodGrandBV">0</span> | लाभ <span id="prodGrandProfit">₹0</span></div>
+<input id="prodSearch" class="searchBox" placeholder="🔍 प्रोडक्ट सर्च करें..." oninput="render()">
+<button class="clearBtn" onclick="clearAll('prods')">🗑️ प्रोडक्ट पूरा डिलीट</button><div id="prodList"></div></div>
+<div class="card"><h2>🧾 स्टॉक हिसाब</h2><div id="stockLog"></div></div></div>
 <div id="order" class="page hidden"><div class="card"><h2>🛒 प्रोडक्ट ऑर्डर</h2>
-<input id="orderSearch" class="search" placeholder="🔍 ऑर्डर के लिए प्रोडक्ट सर्च करें..." oninput="render()">
-<div id="orderSelect"></div>
-<button class="btn btn2" onclick="addOrder()">💾 टिक किए हुए ऑर्डर में सेव करें</button>
-<div class="total" id="orderTotal"></div>
-<input id="orderListSearch" class="search" placeholder="🔍 सेव किए ऑर्डर में सर्च करें..." oninput="render()">
+<input id="orderSearch" class="searchBox" placeholder="🔍 प्रोडक्ट सर्च करें..." oninput="render()"><div id="orderSelectList"></div>
+<button class="btn btn2" onclick="addTickedOrder()">💾 टिक किए हुए ऑर्डर में सेव करें</button>
+<div class="prodTotalBox">🧾 ऑर्डर टोटल : <span id="orderGrandQty">0</span> पीस | DP <span id="orderGrandDP">₹0</span> | MRP <span id="orderGrandMRP">₹0</span> | BV <span id="orderGrandBV">0</span></div>
 <button class="btn btnW" onclick="copyOrder()">📋 ऑर्डर कॉपी करें</button>
-<button class="clear" onclick="clearAll('orders')">🗑️ सारा ऑर्डर साफ करें</button><div id="orderList"></div></div></div>
-<div id="analysis" class="page hidden">
-<div class="card"><h2>📊 एनालिसिस</h2>
-<input id="anaSearch" class="search" placeholder="🔍 लीडर / Rank सर्च करें..." oninput="render()">
-<div class="ana" id="fullAna"></div>
-<button class="btn" onclick="copyText(anaText())">📋 रिपोर्ट कॉपी करें</button>
-<button class="btn btnW" onclick="waText(anaText())">📲 WhatsApp पर भेजें</button></div>
-<div class="card"><h2>💾 बैकअप</h2><p class="small">बैकअप कॉपी करके WhatsApp पर रख लें। नया फोन आए तो नीचे डालने से सारा हिसाब वापस आ जाएगा।</p>
-<button class="btn btn2" onclick="copyBackup()">📋 बैकअप कॉपी करें</button>
-<textarea id="restoreBox" placeholder="बैकअप यहां डालें..."></textarea>
+<button class="clearBtn" onclick="clearOrder()">🗑️ सारा ऑर्डर साफ करें</button><div id="orderList"></div></div></div>
+<div id="analysis" class="page hidden"><div class="card"><h2>📊 एनालिसिस</h2><div id="fullAna" class="anaBox"></div>
+<button class="btn" onclick="copyText(anaText())">📋 एनालिसिस कॉपी करें</button>
+<button class="btn btnW" onclick="waText(anaText())">📲 एनालिसिस WhatsApp पर भेजें</button></div>
+<div class="card"><h2>💾 बैकअप</h2><button class="btn btn2" onclick="copyBackup()">📋 बैकअप कॉपी करें</button>
+<textarea id="restoreBox" rows="4" placeholder="बैकअप यहां डालें..."></textarea>
 <button class="btn" style="background:#ff9800;color:#000" onclick="restoreBackup()">📥 बैकअप वापस डालें</button>
-<button class="clear" onclick="delAll()">🗑️ सारा डेटा पूरा डिलीट</button></div></div>
-<div id="pages" class="page hidden"><div class="card"><h2>➕ मेरे पेज</h2>
-<div class="admin"><input id="pageTitle" placeholder="नए पेज का नाम"><textarea id="pageContent" placeholder="पेज की जानकारी..."></textarea>
-<button class="btn btn2" onclick="addItem('pages',{title:pageTitle.value.trim(),content:pageContent.value},'pageTitle,pageContent')">💾 पेज सेव करें</button></div>
-<input id="pageSearch" class="search" placeholder="🔍 पेज नाम / जानकारी सर्च करें..." oninput="render()">
-<button class="clear" onclick="clearAll('pages')">🗑️ पेज पूरा डिलीट</button><div id="pageList"></div></div></div>
+<button class="clearBtn" onclick="delEverything()">🗑️ सारा डेटा पूरा डिलीट</button></div></div>
+<div id="pages" class="page hidden"><div class="card"><h2>➕ मेरे पेज</h2><div id="adminPage">
+<input id="pageTitle" placeholder="नए पेज का नाम"><textarea id="pageContent" rows="4" placeholder="पेज की जानकारी..."></textarea>
+<button class="btn btn2" onclick="addPage()">💾 पेज सेव करें</button></div>
+<input id="pageSearch" class="searchBox" placeholder="🔍 पेज सर्च करें..." oninput="render()">
+<button class="clearBtn" onclick="clearAll('pages')">🗑️ पेज पूरा डिलीट</button><div id="customPages"></div></div></div>
 </div>
 <script>
-function logoSVG(n){return `<svg viewBox="0 0 120 120" width="82" height="82"><defs><path id="lp${n}" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/><radialGradient id="lg${n}"><stop offset="0%" stop-color="#0b5ed7"/><stop offset="100%" stop-color="#041d42"/></radialGradient><linearGradient id="gd${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe98a"/><stop offset="55%" stop-color="#d4af37"/><stop offset="100%" stop-color="#9a7414"/></linearGradient></defs><circle cx="60" cy="60" r="58" fill="url(#lg${n})" stroke="url(#gd${n})" stroke-width="3"/><circle cx="60" cy="60" r="37" fill="none" stroke="#d4af37" stroke-width="1.2"/><text fill="#f5d76e" font-size="10" font-weight="700"><textPath href="#lp${n}">बिना अनुमति कॉपी वर्जित • दंड का प्रावधान •</textPath></text><text x="60" y="40" text-anchor="middle" fill="#f5d76e" font-size="14" font-weight="900">Dr. A.B.</text><path d="M42 44 L78 44 L78 66 Q78 82 60 90 Q42 82 42 66 Z" fill="#062a5e" stroke="url(#gd${n})" stroke-width="2.5"/><path d="M58 50 Q44 42 38 48 Q47 50 50 54 Q43 53 40 57 Q50 58 58 56 Z" fill="url(#gd${n})"/><path d="M62 50 Q76 42 82 48 Q73 50 70 54 Q77 53 80 57 Q70 58 62 56 Z" fill="url(#gd${n})"/><line x1="60" y1="49" x2="60" y2="72" stroke="url(#gd${n})" stroke-width="2.5"/><circle cx="60" cy="48" r="3" fill="url(#gd${n})"/><text x="60" y="84" text-anchor="middle" fill="#f5d76e" font-size="13" font-weight="900">GL</text><path d="M34 88 L86 88 L82 100 L38 100 Z" fill="url(#gd${n})"/><text x="60" y="97.5" text-anchor="middle" fill="#062a5e" font-size="10" font-weight="900" letter-spacing="1">Founder</text></svg>`}
-document.getElementById('logo1').innerHTML=logoSVG(1);document.getElementById('logo2').innerHTML=logoSVG(2);
-let D={};const KEYS={members:'ytm_members',pars:'ytm_par',trains:'ytm_train',meetings:'ytm_meetings',travels:'ytm_travel',pages:'ytm_pages',prods:'ytm_prods',stockLog:'ytm_stock_log',orders:'ytm_orders'};
-Object.keys(KEYS).forEach(k=>D[k]=JSON.parse(localStorage.getItem(KEYS[k])||'[]'));
-if(localStorage.getItem(KEYS.trains)===null)D.trains=[{title:'1. DASS-1 ट्रेनिंग',link:'',note:''},{title:'2. PAR ट्रेनिंग',link:'',note:''},{title:'3. GL300 ट्रेनिंग',link:'',note:''}];
-D.trains=D.trains.map(t=>typeof t=='string'?{title:t,link:'',note:''}:t);
-let user=JSON.parse(localStorage.getItem('ytm_user')||'null'),tempPhoto='',parFilter='All',openLeader=-1;
-const $=id=>document.getElementById(id),q=id=>($(id)?.value||'').toLowerCase().trim(),today=()=>new Date().toLocaleDateString('hi-IN');
-const save=k=>localStorage.setItem(KEYS[k],JSON.stringify(D[k])),admin=()=>user&&user.role=='Admin';
-const RANKS=['','Star','Bronze','Silver','Pearl','Gold','Ruby','Diamond'];
-function chooseRank(cur){let v=prompt('Rank का नंबर लिखें:\n0 = No Rank\n1 = Star\n2 = Bronze\n3 = Silver\n4 = Pearl\n5 = Gold\n6 = Ruby\n7 = Diamond',Math.max(0,RANKS.indexOf(cur||'')));if(v===null)return null;let n=parseInt(v);return RANKS[n]!==undefined?RANKS[n]:(cur||'')}
-function fix(l){l=(l||'').trim();let m=l.match(/https?:\/\/[^\s]+/);if(m)return m[0];return l?'https://'+l.replace(/\s+/g,''):''}
-function zoomWeb(l){l=fix(l);let m=l.match(/^(https?:\/\/[^\/]+)\/j\/(\d+)(\?pwd=[^\s&]+)?/);return m?m[1]+'/wc/'+m[2]+'/join'+(m[3]||''):l}
-function toast(m){$('toast').innerText=m;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1200)}
+function G(id){return document.getElementById(id)}
+function V(id){return G(id).value.trim()}
+function Q(id){return V(id).toLowerCase()}
+function load(k,d){try{return JSON.parse(localStorage.getItem(k)||d)}catch(e){return JSON.parse(d)}}
+let members=load('ytm_members','[]'),pars=load('ytm_par','[]'),meetings=load('ytm_meetings','[]'),travels=load('ytm_travel','[]'),pages=load('ytm_pages','[]'),prods=load('ytm_prods','[]'),stockLog=load('ytm_stock_log','[]'),orders=load('ytm_orders','[]');
+let trains=load('ytm_train','null');
+if(!trains)trains=[{title:'1. DASS-1 - डेली एक्शन सक्सेस सिस्टम',link:'',note:''},{title:'2. PAR ट्रेनिंग',link:'',note:''},{title:'3. GL300 ट्रेनिंग',link:'',note:''}];
+trains=trains.map(function(t){return typeof t==='string'?{title:t,link:'',note:''}:t});
+let currentUser=load('ytm_user','null'),tempPhoto='';
+const keys={members:'ytm_members',pars:'ytm_par',trains:'ytm_train',meetings:'ytm_meetings',travels:'ytm_travel',pages:'ytm_pages',prods:'ytm_prods',stockLog:'ytm_stock_log',orders:'ytm_orders'};
+function save(k){let a={members:members,pars:pars,trains:trains,meetings:meetings,travels:travels,pages:pages,prods:prods,stockLog:stockLog,orders:orders}[k];localStorage.setItem(keys[k],JSON.stringify(a))}
+function toast(m){G('toast').innerText=m;G('toast').style.display='block';setTimeout(function(){G('toast').style.display='none'},1200)}
+function copyText(t){if(navigator.clipboard)navigator.clipboard.writeText(t);toast('✅ कॉपी हो गया')}
 function waText(t){window.open('https://api.whatsapp.com/send?text='+encodeURIComponent(t),'_blank')}
-function copyText(t){navigator.clipboard?.writeText(t).then(()=>toast('✅ कॉपी हो गया')).catch(()=>prompt('कॉपी करें:',t))||prompt('कॉपी करें:',t)}
+function fixLink(l){l=(l||'').trim();if(l&&l.indexOf('http')!==0)l='https://'+l;return l}
+function storageInfo(){let used=0;for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);used+=(k.length+(localStorage.getItem(k)||'').length)*2}let usedMB=used/1024/1024,totalMB=Math.max(5,Math.ceil(usedMB));return{usedMB:usedMB,freeMB:Math.max(0,totalMB-usedMB),totalMB:totalMB,percent:Math.min(100,usedMB/totalMB*100)}}
+function renderStorage(){let s=storageInfo();G('storageBox').innerHTML='<div class="flex"><div class="box"><b>'+s.usedMB.toFixed(2)+' MB</b>भरी जगह</div><div class="box"><b>'+s.freeMB.toFixed(2)+' MB</b>खाली जगह</div><div class="box"><b>'+s.totalMB.toFixed(2)+' MB</b>Total जगह</div></div><div class="storageBg"><div class="storageFill" style="width:'+s.percent.toFixed(1)+'%"></div></div><div class="small"><b>'+s.percent.toFixed(1)+'% भरा है</b></div>'}
 function initials(n){let w=(n||'?').trim().split(/\s+/);return w.length>1?w[0][0]+w[1][0]:(w[0]||'?').slice(0,2)}
-function avatar(m){return m.photo?`<img src="${m.photo}">`:`<div class="avatar">${initials(m.name)}</div>`}
-function rank(m){return m.rank?` <span class="rank">👑 ${m.rank}</span>`:''}
-function people(name){return D.members.filter(m=>(m.leader||'')==name)}
-function memberText(m){return `👤 *${m.name}*${m.rank?' 👑 '+m.rank:''}\nID: ${m.id||'-'}\n📞 मोबाइल: ${m.mobile||'-'}\nSide: ${m.side||'-'}${m.leader?'\nलीडर: '+m.leader:''}${m.date?'\nजॉइन: '+m.date:''}`}
-function allMembersText(){if(!D.members.length)return 'टीम खाली है';return `*GL300 USS - YTM INDIA - मेरी टीम*\n*Founder:* Dr. A.B.\n*नाम:* ${user.name}\n*तारीख:* ${today()}\n*कुल:* ${D.members.length}\n----------------\n`+D.members.map((m,i)=>(i+1)+'. '+memberText(m)).join('\n----------------\n')}
-function allLeadersText(){if(!D.members.length)return 'टीम खाली है';return `*GL300 USS - YTM INDIA - लीडर हिसाब*\n*Founder:* Dr. A.B.\n*नाम:* ${user.name}\n*तारीख:* ${today()}\n----------------\n`+D.members.map((m,i)=>leaderText(i)).join('\n----------------\n')}
-function storage(){let b=0;for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);b+=(k.length+(localStorage.getItem(k)||'').length)*2}let used=b/1048576,total=Math.max(5,Math.ceil(used)),free=Math.max(0,total-used);return{used,free,total}}
-function doLogin(){if(!loginName.value||!loginMobile.value)return alert('नाम और मोबाइल भरें');user={role:loginRole.value,name:loginName.value,id:loginId.value,mobile:loginMobile.value};localStorage.setItem('ytm_user',JSON.stringify(user));init()}
+function avatar(m){return m.photo?'<img src="'+m.photo+'">':'<div class="avatar">'+initials(m.name)+'</div>'}
+function rank(m){return m.rank?' <span class="rankBadge">👑 '+m.rank+'</span>':''}
+function leaderPeople(name){return members.filter(function(m){return (m.leader||'')===name})}
+function clearAll(k){if(!confirm('पूरा डिलीट करें?'))return;if(k==='members')members=[];if(k==='pars')pars=[];if(k==='trains')trains=[];if(k==='meetings')meetings=[];if(k==='travels')travels=[];if(k==='pages')pages=[];if(k==='prods')prods=[];save(k);render();toast('✅ डिलीट हो गया')}
+G('mPhoto').addEventListener('change',function(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){tempPhoto=ev.target.result};r.readAsDataURL(f)});
+function doLogin(){if(!V('loginName')||!V('loginMobile')){alert('नाम और मोबाइल भरें');return}currentUser={role:V('loginRole'),name:V('loginName'),id:V('loginId'),mobile:V('loginMobile')};localStorage.setItem('ytm_user',JSON.stringify(currentUser));initApp()}
 function logout(){localStorage.removeItem('ytm_user');location.reload()}
-function editHome(){let n=prompt('नाम बदलें',user.name);if(n?.trim()){user.name=n.trim();localStorage.setItem('ytm_user',JSON.stringify(user));init()}}
-const NAV=[['home','🏠 होम'],['team','👥 टीम'],['leader','👑 लीडर हिसाब'],['par','📋 PAR'],['training','🎓 ट्रेनिंग'],['meeting','🎥 Zoom मीटिंग'],['travel','🚆 यात्रा'],['product','🌿 प्रोडक्ट'],['order','🛒 प्रोडक्ट ऑर्डर'],['analysis','📊 एनालिसिस'],['pages','➕ पेज']];
-function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('#nav button').forEach((b,i)=>b.classList.toggle('active',NAV[i][0]==id));window.scrollTo(0,0)}
-function init(){if(!user)return;$('loginBox').classList.add('hidden');$('appBox').classList.remove('hidden');$('nav').innerHTML=NAV.map(n=>`<button onclick="show('${n[0]}')">${n[1]}</button>`).join('');$('userLine').innerText=user.role+' | '+user.name+' | ID: '+user.id;$('homeName').innerText=user.name;let d=new Date().toISOString().slice(0,10);meetDate.value=d;travelDate.value=d;if(!admin())document.querySelectorAll('.admin,#addMemberCard').forEach(e=>e.style.display='none');show('home');render()}
-function clearAll(k){if(!D[k].length)return alert('कुछ नहीं है');if(!confirm('पूरा डिलीट करें?')||!confirm('पक्का? वापस नहीं आएगा।'))return;D[k]=[];save(k);render();toast('✅ पूरा डिलीट हो गया')}
-function delItem(k,i){if(confirm('डिलीट करें?')){D[k].splice(i,1);save(k);render()}}
-function addItem(k,obj,clear){if(!Object.values(obj)[0])return alert('नाम लिखें');D[k].push(obj);save(k);clear.split(',').forEach(id=>$(id).value='');render();toast('✅ सेव हो गया')}
-function editFields(obj,fields){for(let f of fields){let v=prompt(f[1],obj[f[0]]||'');if(v===null)return false;obj[f[0]]=f[2]?f[2](v):v.trim()}return true}
-mPhoto.onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=ev=>tempPhoto=ev.target.result;r.readAsDataURL(f)};
-function addMember(){if(!mName.value.trim()||!mMobile.value)return alert('नाम और मोबाइल भरें');D.members.push({name:mName.value.trim(),id:mId.value,mobile:mMobile.value,rank:mRank.value,leader:'',side:mSide.value,photo:tempPhoto,date:today()});save('members');tempPhoto='';['mName','mId','mMobile','mRank','mPhoto'].forEach(id=>$(id).value='');render();toast('✅ मेंबर सेव हो गया')}
-function editMember(i){let m=D.members[i],old=m.name;if(!editFields(m,[['name','नाम'],['id','ID'],['mobile','मोबाइल'],['side','Left या Right',v=>v.toLowerCase().startsWith('r')?'Right':'Left']]))return;let r=chooseRank(m.rank);if(r===null)return;m.rank=r;D.members.forEach(x=>{if(x.leader==old)x.leader=m.name});save('members');render();toast('✅ सेव हो गया')}
-function addPerson(i,side){let name=prompt(D.members[i].name+' के '+side+' में आदमी का नाम');if(!name?.trim())return;let mobile=prompt('मोबाइल','');if(mobile===null)return;let id=prompt('ID','');if(id===null)return;let r=chooseRank('');if(r===null)return;D.members.push({name:name.trim(),id,mobile,rank:r,leader:D.members[i].name,side,photo:'',date:today()});save('members');openLeader=i;render();toast('✅ सेव हो गया')}
-function leaderText(i){let m=D.members[i],a=people(m.name),L=a.filter(x=>x.side=='Left'),R=a.filter(x=>x.side=='Right');return `👑 *${m.name}*${m.rank?' ('+m.rank+')':''}\nID: ${m.id||'-'} | 📞 ${m.mobile||'-'}\nLeft: ${L.length} - ${L.map(x=>x.name).join(', ')}\nRight: ${R.length} - ${R.map(x=>x.name).join(', ')}\nTotal: ${a.length}`}
-function parText(by,date,plan,action,report,type){let l={Daily:'रोज',Weekly:'सप्ताह',Monthly:'महीने',Yearly:'साल'}[type]||'रोज';return `*GL300 USS - YTM INDIA - ${l} की PAR*\n*Founder:* Dr. A.B.\n*नाम:* ${by}\n*तारीख:* ${date}\n*Planning:* ${plan}\n*Action:* ${action}\n*Reporting:* ${report}`}
-function savePAR(){if(!pPlan.value&&!pAction.value&&!pReport.value)return alert('कुछ तो लिखें');D.pars.unshift({by:user.name,date:today(),plan:pPlan.value,action:pAction.value,report:pReport.value,type:pType.value});save('pars');pPlan.value=pAction.value=pReport.value='';render();toast('✅ PAR सेव हो गई')}
-function addMeeting(){if(!meetTitle.value.trim()||!meetDate.value)return alert('नाम और तारीख डालें');D.meetings.push({title:meetTitle.value.trim(),link:fix(meetLink.value),date:meetDate.value,time:meetTime.value,alarm:+meetAlarm.value});save('meetings');meetTitle.value=meetLink.value='';render();toast('✅ सेव हो गया')}
-function addTravel(){if(!travelPlace.value.trim()||!travelDate.value)return alert('जगह और तारीख डालें');D.travels.push({place:travelPlace.value.trim(),note:travelNote.value,date:travelDate.value,time:travelTime.value,alarm:+travelAlarm.value});save('travels');travelPlace.value=travelNote.value='';render();toast('✅ सेव हो गया')}
-function alarm(title,date,time,mins,detail){let d=new Date(date+'T'+time),a=new Date(d-mins*60000),f=x=>x.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('⏰ '+title)+'&dates='+f(a)+'/'+f(new Date(a.getTime()+900000))+'&details='+encodeURIComponent(detail||''),'_blank');alert('Calendar में सेव जरूर करें, तभी अलार्म बजेगा।')}
-function addProduct(){if(!prodName.value)return alert('प्रोडक्ट का नाम लिखें');D.prods.push({name:prodName.value,desc:prodDesc.value,dp:+prodDP.value||0,mrp:+prodMRP.value||0,bv:+prodBV.value||0,stock:+prodStock.value||0});save('prods');['prodName','prodDesc','prodDP','prodMRP','prodBV','prodStock'].forEach(id=>$(id).value='');render();toast('✅ सेव हो गया')}
-function changeStock(i,type){let qty=+$('qty'+i).value||0,p=D.prods[i];if(qty<=0)return alert('मात्रा भरें');if(type=='OUT'&&qty>p.stock)return alert('इतना स्टॉक नहीं है! बचा है: '+p.stock);p.stock+=type=='IN'?qty:-qty;D.stockLog.unshift({name:p.name,qty,type,date:new Date().toLocaleString('hi-IN'),by:user.name,after:p.stock});save('prods');save('stockLog');render()}
-function stockText(only){let list=D.prods.filter(p=>!only||p.stock>0);return `*GL300 USS - ${only?'मौजूदा प्रोडक्ट':'मेरा स्टॉक'}*\n*Founder:* Dr. A.B.\n*नाम:* ${user.name}\n*तारीख:* ${today()}\n----------------\n`+(list.map((p,i)=>`${i+1}. ${p.name} - ${p.stock} - DP ₹${p.dp} | MRP ₹${p.mrp}`).join('\n')||'कोई प्रोडक्ट नहीं')+'\n----------------\nऑर्डर के लिए संपर्क करें'}
-function addOrder(){let added=0;D.prods.forEach((p,i)=>{let c=$('tick'+i);if(!c?.checked)return;let qty=+$('oq'+i).value||0;if(qty<=0)return;let o=D.orders.find(x=>x.name==p.name);if(o){o.qty+=qty;o.dp=p.dp;o.mrp=p.mrp;o.bv=p.bv}else D.orders.push({name:p.name,qty,dp:p.dp,mrp:p.mrp,bv:p.bv});added++});if(!added)return alert('पहले टिक करें और मात्रा डालें');save('orders');render();toast('✅ ऑर्डर सेव हो गया')}
-function copyOrder(){if(!D.orders.length)return alert('ऑर्डर खाली है');let t=k=>D.orders.reduce((s,o)=>s+o.qty*o[k],0);copyText(`*GL300 USS - प्रोडक्ट ऑर्डर*\n*Founder:* Dr. A.B.\n*नाम:* ${user.name}\n*तारीख:* ${today()}\n----------------\n`+D.orders.map((o,i)=>`${i+1}. ${o.name} - ${o.qty} - DP ₹${o.qty*o.dp} | MRP ₹${o.qty*o.mrp} | BV ${o.qty*o.bv}`).join('\n')+`\n----------------\n*कुल:* ${D.orders.reduce((s,o)=>s+o.qty,0)} | *DP:* ₹${t('dp')} | *MRP:* ₹${t('mrp')} | *BV:* ${t('bv')}`)}
-function anaText(){let s=storage(),L=D.members.filter(m=>m.side=='Left').length,R=D.members.length-L;return `*GL300 USS - एनालिसिस*\n*Founder:* Dr. A.B.\n*नाम:* ${user.name}\nभरी ${s.used.toFixed(2)} MB | खाली ${s.free.toFixed(2)} MB\nटीम: ${D.members.length} | Left ${L} | Right ${R}\n`+D.members.map(m=>{let a=people(m.name);return `👑 ${m.name}${m.rank?' ('+m.rank+')':''}: Left ${a.filter(x=>x.side=='Left').length} | Right ${a.filter(x=>x.side=='Right').length} | Total ${a.length}`}).join('\n')}
-function copyBackup(){let b={};Object.values(KEYS).forEach(k=>b[k]=localStorage.getItem(k));copyText(JSON.stringify(b))}
-function restoreBackup(){try{let b=JSON.parse(restoreBox.value);Object.keys(b).forEach(k=>b[k]!==null&&localStorage.setItem(k,b[k]));alert('✅ बैकअप वापस आ गया');location.reload()}catch(e){alert('बैकअप सही नहीं है')}}
-function delAll(){if(confirm('सारा डेटा डिलीट करें?')&&confirm('पक्का?')){Object.values(KEYS).forEach(k=>localStorage.removeItem(k));location.reload()}}
-function personRow(m,side){let i=D.members.indexOf(m);return `<div class="person"><span style="flex:1"><b>${side=='Left'?'⬅️':'➡️'} ${m.name}</b>${rank(m)} <span class="small">ID: ${m.id||'-'} | 📞 ${m.mobile||'-'}</span></span>${m.mobile?`<a href="tel:${m.mobile}"><button class="b green">📞</button></a>`:''}<button class="b" onclick="copyText(memberText(D.members[${i}]))">📋</button><button class="b wa" onclick="waText(memberText(D.members[${i}]))">📲</button>${admin()?`<button class="b edit" onclick="editMember(${i})">✏️</button><button class="b del" onclick="delItem('members',${i})">🗑️</button>`:''}</div>`}
-function simpleList(el,items,html){$(el).innerHTML=items.length?items.map(html).join(''):'<p class="small">कुछ नहीं मिला।</p>'}
+function editHomeName(){let n=prompt('नाम बदलें',currentUser.name);if(!n)return;currentUser.name=n;localStorage.setItem('ytm_user',JSON.stringify(currentUser));initApp()}
+function initApp(){if(!currentUser)return;G('loginBox').classList.add('hidden');G('appBox').classList.remove('hidden');G('userLine').innerText=currentUser.role+' | '+currentUser.name+' | ID: '+currentUser.id;G('homeName').innerText=currentUser.name;G('homeRole').innerText=currentUser.role+' लॉगिन | YTM INDIA';let today=new Date().toISOString().slice(0,10);G('meetDate').value=today;G('travelDate').value=today;if(currentUser.role==='Member'){['addMemberCard','adminTrain','adminPage','adminProd','adminMeeting','adminTravel','homeEditBtn'].forEach(function(id){G(id).style.display='none'})}render()}
+function show(id,btn){document.querySelectorAll('.page').forEach(function(p){p.classList.add('hidden')});G(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('active')});if(btn)btn.classList.add('active');window.scrollTo(0,0)}
+function addMember(){if(!V('mName')||!V('mMobile')){alert('नाम और मोबाइल भरें');return}members.push({name:V('mName'),id:V('mId'),mobile:V('mMobile'),rank:V('mRank'),leader:V('mLeader'),side:V('mSide'),photo:tempPhoto});save('members');tempPhoto='';render();toast('✅ मेंबर जुड़ गया')}
+function delMember(i){if(confirm('डिलीट करें?')){members.splice(i,1);save('members');render()}}
+function editMember(i){let m=members[i];let n=prompt('नाम',m.name);if(n===null)return;m.name=n;m.rank=prompt('Rank',m.rank||'')||'';m.leader=prompt('लीडर का नाम',m.leader||'')||'';m.mobile=prompt('मोबाइल',m.mobile||'')||'';save('members');render()}
+function parText(){return '*GL300 USS - PAR*\n*नाम:* '+currentUser.name+'\n*Planning:* '+V('pPlan')+'\n*Action:* '+V('pAction')+'\n*Reporting:* '+V('pReport')}
+function savePAR(){pars.unshift({type:V('pType'),plan:V('pPlan'),action:V('pAction'),report:V('pReport'),by:currentUser.name,date:new Date().toLocaleDateString('hi-IN')});save('pars');render();toast('✅ PAR सेव हो गई')}
+function delItem(k,i){if(!confirm('डिलीट करें?'))return;let a={pars:pars,trains:trains,meetings:meetings,travels:travels,pages:pages,prods:prods}[k];a.splice(i,1);save(k);render()}
+function addTraining(){if(!V('trainTitle'))return;trains.push({title:V('trainTitle'),link:fixLink(V('trainLink')),note:V('trainText')});save('trains');render();toast('✅ ट्रेनिंग सेव')}
+function addMeeting(){meetings.unshift({title:V('meetTitle'),link:fixLink(V('meetLink')),date:V('meetDate'),time:V('meetTime')});save('meetings');render();toast('✅ मीटिंग सेव')}
+function addTravel(){travels.unshift({place:V('travelPlace'),note:V('travelNote'),date:V('travelDate'),time:V('travelTime')});save('travels');render();toast('✅ यात्रा सेव')}
+function addPage(){if(!V('pageTitle'))return;pages.unshift({title:V('pageTitle'),content:V('pageContent')});save('pages');render();toast('✅ पेज जुड़ गया')}
+function addProduct(){if(!V('prodName'))return;prods.push({name:V('prodName'),desc:V('prodDesc'),dp:Number(V('prodDP'))||0,mrp:Number(V('prodMRP'))||0,bv:Number(V('prodBV'))||0,stock:Number(V('prodStock'))||0});save('prods');render();toast('✅ प्रोडक्ट सेव')}
+function changeStock(i,d){prods[i].stock=Math.max(0,(Number(prods[i].stock)||0)+d);stockLog.unshift({name:prods[i].name,change:d,date:new Date().toLocaleDateString('hi-IN')});save('prods');save('stockLog');render()}
+function stockText(only){let list=only?prods.filter(function(p){return p.stock>0}):prods;let t='*GL300 USS - स्टॉक*\n*नाम:* '+currentUser.name+'\n';list.forEach(function(p,i){t+=(i+1)+'. '+p.name+' - '+p.stock+' - DP ₹'+p.dp+' | MRP ₹'+p.mrp+'\n'});return t}
+function addTickedOrder(){let added=0;prods.forEach(function(p,i){let cb=G('tick'+i);if(!cb||!cb.checked)return;let qty=Number(G('oq'+i).value)||0;if(qty<=0)return;let old=orders.find(function(o){return o.name===p.name});if(old)old.qty+=qty;else orders.push({name:p.name,qty:qty,dp:p.dp,mrp:p.mrp,bv:p.bv});added++});if(!added){alert('पहले टिक करें');return}save('orders');render();toast('✅ ऑर्डर सेव')}
+function delOrder(i){orders.splice(i,1);save('orders');render()}
+function clearOrder(){if(confirm('सारा ऑर्डर साफ करें?')){orders=[];save('orders');render()}}
+function copyOrder(){let t='*GL300 USS - ऑर्डर*\n*नाम:* '+currentUser.name+'\n';orders.forEach(function(o,i){t+=(i+1)+'. '+o.name+' - '+o.qty+' - DP ₹'+(o.qty*o.dp)+'\n'});copyText(t)}
+function anaText(){let s=storageInfo();return '*GL300 USS - एनालिसिस*\n*नाम:* '+currentUser.name+'\nजगह भरी '+s.usedMB.toFixed(2)+' MB | खाली '+s.freeMB.toFixed(2)+' MB\nटीम '+members.length+' | PAR '+pars.length+' | प्रोडक्ट '+prods.length}
+function copyBackup(){let b={};Object.values(keys).forEach(function(k){b[k]=localStorage.getItem(k)});copyText(JSON.stringify(b))}
+function restoreBackup(){try{let b=JSON.parse(V('restoreBox'));Object.keys(b).forEach(function(k){if(b[k]!==null)localStorage.setItem(k,b[k])});alert('✅ बैकअप आ गया');location.reload()}catch(e){alert('बैकअप सही नहीं है')}}
+function delEverything(){if(confirm('सारा डेटा डिलीट करें?')){Object.values(keys).forEach(function(k){localStorage.removeItem(k)});location.reload()}}
 function render(){
-let s=storage();$('storageBox').innerHTML=`भरी ${s.used.toFixed(2)} MB | खाली ${s.free.toFixed(2)} MB`;
-let L=D.members.filter(m=>m.side=='Left').length,R=D.members.length-L;cL.innerText=L;cR.innerText=R;cT.innerText=D.members.length;
-let tot=D.prods.reduce((a,p)=>a+p.stock,0),gDP=D.prods.reduce((a,p)=>a+p.stock*p.dp,0),gMRP=D.prods.reduce((a,p)=>a+p.stock*p.mrp,0),gBV=D.prods.reduce((a,p)=>a+p.stock*p.bv,0);
-cStock.innerText=tot;cProd.innerText=D.prods.length;cLow.innerText=D.prods.filter(p=>p.stock<=5).length;cDP.innerText='₹'+gDP.toLocaleString('en-IN');cMRP.innerText='₹'+gMRP.toLocaleString('en-IN');
-let count=`<div class="bar">Left ${L} | Right ${R} | Total ${D.members.length} | ${L<R?'⚠️ Left में '+(R-L)+' कम':R<L?'⚠️ Right में '+(L-R)+' कम':'✅ बराबर'}</div>`;document.querySelectorAll('.countBox').forEach(e=>e.innerHTML=count);
-let hq=q('homeSearch');
-if(!hq)$('homeResult').innerHTML='<p class="small">नाम लिखते ही सब जगह से आ जाएगा।</p>';
-else{let r='';D.members.filter(m=>(m.name+m.id+m.mobile+m.side+(m.rank||'')).toLowerCase().includes(hq)).forEach(m=>{let a=people(m.name),i=D.members.indexOf(m);r+=`<div class="row">${avatar(m)}<div style="flex:1"><b>👑 ${m.name}</b>${rank(m)} (${m.side})<br><span class="small">ID: ${m.id} | 📞 ${m.mobile} | नीचे L${a.filter(x=>x.side=='Left').length} R${a.filter(x=>x.side=='Right').length}</span></div><a href="tel:${m.mobile}"><button class="b green">📞</button></a><button class="b" onclick="copyText(memberText(D.members[${i}]))">📋</button><button class="b wa" onclick="waText(memberText(D.members[${i}]))">📲</button></div>`});
-D.prods.filter(p=>(p.name+p.desc).toLowerCase().includes(hq)).forEach(p=>r+=`<div class="row"><b>🌿 ${p.name}</b><span class="small">स्टॉक ${p.stock} | DP ₹${p.dp} | MRP ₹${p.mrp}</span></div>`);
-D.trains.filter(t=>(t.title+t.note).toLowerCase().includes(hq)).forEach(t=>r+=`<div class="row"><b>🎓 ${t.title}</b>${t.link?`<a href="${t.link}" target="_blank"><button class="b green">▶️ खोलें</button></a>`:''}</div>`);
-$('homeResult').innerHTML=r||'<p class="small">कुछ नहीं मिला।</p>'}
-simpleList('memberList',D.members.filter(m=>(m.name+m.id+m.mobile+m.side+(m.rank||'')).toLowerCase().includes(q('teamSearch'))),m=>{let i=D.members.indexOf(m),a=people(m.name);return `<div class="row">${avatar(m)}<div style="flex:1"><b>${m.name}</b>${rank(m)} (${m.side})<br><span class="small">ID: ${m.id||'-'} | 📞 ${m.mobile} | नीचे L${a.filter(x=>x.side=='Left').length} R${a.filter(x=>x.side=='Right').length}</span></div><a href="tel:${m.mobile}"><button class="b green">📞</button></a><button class="b" onclick="copyText(memberText(D.members[${i}]))">📋 कॉपी</button><button class="b wa" onclick="waText(memberText(D.members[${i}]))">📲 WhatsApp</button>${admin()?`<button class="b edit" onclick="editMember(${i})">✏️</button><button class="b del" onclick="delItem('members',${i})">🗑️</button>`:''}</div>`});
-simpleList('leaderList',D.members.filter(m=>{let p=people(m.name).map(x=>x.name+x.id+x.mobile+(x.rank||'')).join(' ');return (m.name+(m.rank||'')+m.id+m.mobile+m.side+p).toLowerCase().includes(q('leaderSearch'))}),m=>{let i=D.members.indexOf(m),a=people(m.name),aL=a.filter(x=>x.side=='Left'),aR=a.filter(x=>x.side=='Right'),open=openLeader==i;
-return `<div class="row" style="display:block"><div style="display:flex;gap:7px;align-items:center;cursor:pointer" onclick="openLeader=openLeader==${i}?-1:${i};render()">${avatar(m)}<div style="flex:1"><b>👑 ${m.name}</b>${rank(m)}<br><span class="small">ID: ${m.id||'-'} | 📞 ${m.mobile||'-'} | खुद ${m.side}</span><div style="font-weight:900"><span style="color:#198754">Left ${aL.length}</span> | <span style="color:#fd7e14">Right ${aR.length}</span> | Total ${a.length} ${open?'▲':'▼'}</div></div><a href="tel:${m.mobile}" onclick="event.stopPropagation()"><button class="b green">📞</button></a><button class="b" onclick="event.stopPropagation();copyText(memberText(D.members[${i}]))">📋</button><button class="b wa" onclick="event.stopPropagation();waText(memberText(D.members[${i}]))">📲</button>${admin()?`<button class="b edit" onclick="event.stopPropagation();editMember(${i})">✏️ एडिट</button><button class="b del" onclick="event.stopPropagation();delItem('members',${i})">🗑️</button>`:''}</div>${open?`<div style="border-top:1px solid #eee;margin-top:6px;padding-top:6px"><b style="color:#198754">⬅️ Left - ${aL.length} लोग</b>${aL.length?aL.map(x=>personRow(x,'Left')).join(''):'<div class="small">कोई नहीं है</div>'}<b style="color:#fd7e14">➡️ Right - ${aR.length} लोग</b>${aR.length?aR.map(x=>personRow(x,'Right')).join(''):'<div class="small">कोई नहीं है</div>'}<div style="margin-top:6px">${admin()?`<button class="b green" onclick="addPerson(${i},'Left')">💾 + Left आदमी सेव करें</button><button class="b orange" onclick="addPerson(${i},'Right')">💾 + Right आदमी सेव करें</button>`:''}<button class="b" onclick="copyText(leaderText(${i}))">📋 कॉपी</button><button class="b wa" onclick="waText(leaderText(${i}))">📲 WhatsApp</button></div></div>`:''}</div>`});
-let pc={Daily:0,Weekly:0,Monthly:0,Yearly:0};D.pars.forEach(p=>pc[p.type||'Daily']++);
-let parAna=`कुल PAR <b>${D.pars.length}</b> | रोज <b>${pc.Daily}</b> | सप्ताह <b>${pc.Weekly}</b> | महीना <b>${pc.Monthly}</b> | साल <b>${pc.Yearly}</b>`;$('parAna').innerHTML=parAna;$('homePAR').innerHTML='📊 PAR: '+parAna;
-$('parFilters').innerHTML=[['All','सभी'],['Daily','📅 रोज'],['Weekly','📅 सप्ताह'],['Monthly','📅 महीना'],['Yearly','📅 साल']].map(f=>`<button class="filter ${parFilter==f[0]?'active':''}" onclick="parFilter='${f[0]}';render()">${f[1]}</button>`).join(' ');
-simpleList('parList',D.pars.filter(p=>(parFilter=='All'||(p.type||'Daily')==parFilter)&&(p.plan+p.action+p.report+p.by+p.date).toLowerCase().includes(q('parSearch'))),p=>{let i=D.pars.indexOf(p);return `<div class="row" style="display:block"><b>${p.by} - ${p.date}</b> <span class="badge">${p.type||'Daily'}</span><br>Planning: ${p.plan}<br>Action: ${p.action}<br>Reporting: ${p.report}<div><button class="b wa" onclick="waText(parText(D.pars[${i}].by,D.pars[${i}].date,D.pars[${i}].plan,D.pars[${i}].action,D.pars[${i}].report,D.pars[${i}].type))">📲</button><button class="b" onclick="copyText(parText(D.pars[${i}].by,D.pars[${i}].date,D.pars[${i}].plan,D.pars[${i}].action,D.pars[${i}].report,D.pars[${i}].type))">📋</button><button class="b edit" onclick="if(editFields(D.pars[${i}],[['plan','Planning'],['action','Action'],['report','Reporting']])){save('pars');render()}">✏️</button><button class="b del" onclick="delItem('pars',${i})">🗑️</button></div></div>`});
-simpleList('trainList',D.trains.filter(t=>(t.title+t.note).toLowerCase().includes(q('trainSearch'))),t=>{let i=D.trains.indexOf(t);return `<div class="row" style="display:block"><b>${t.title}</b>${t.note?`<br><span class="small">${t.note}</span>`:''}<div>${t.link?`<a href="${t.link}" target="_blank"><button class="b green">▶️ खोलें</button></a>`:''}<button class="b" onclick="copyText(D.trains[${i}].title+'\\n'+D.trains[${i}].link)">📋 कॉपी</button><button class="b wa" onclick="waText(D.trains[${i}].title+'\\n'+D.trains[${i}].link)">📲 WhatsApp</button>${admin()?`<button class="b edit" onclick="if(editFields(D.trains[${i}],[['title','शीर्षक'],['link','लिंक',fix],['note','नोट']])){save('trains');render()}">✏️</button><button class="b del" onclick="delItem('trains',${i})">🗑️</button>`:''}</div></div>`});
-simpleList('meetList',D.meetings.filter(m=>(m.title+m.date+m.time).toLowerCase().includes(q('meetSearch'))),m=>{let i=D.meetings.indexOf(m);return `<div class="row" style="display:block"><b>🎥 ${m.title}</b> <span class="small">📅 ${m.date} 🕐 ${m.time}</span><div>${m.link?`<a href="${zoomWeb(m.link)}" target="_blank"><button class="b green">▶️ Zoom खोलें</button></a>`:''}<button class="b" onclick="copyText('🎥 '+D.meetings[${i}].title+'\\n'+D.meetings[${i}].date+' '+D.meetings[${i}].time+'\\n'+fix(D.meetings[${i}].link))">📋 कॉपी</button><button class="b wa" onclick="waText('🎥 '+D.meetings[${i}].title+'\\n'+D.meetings[${i}].date+' '+D.meetings[${i}].time+'\\n'+fix(D.meetings[${i}].link))">📲 WhatsApp</button><button class="b" style="background:#6f42c1" onclick="alarm('Zoom - '+D.meetings[${i}].title,D.meetings[${i}].date,D.meetings[${i}].time,D.meetings[${i}].alarm,fix(D.meetings[${i}].link))">⏰ अलार्म</button>${admin()?`<button class="b edit" onclick="if(editFields(D.meetings[${i}],[['title','नाम'],['link','लिंक',fix],['date','तारीख'],['time','टाइम']])){save('meetings');render()}">✏️</button><button class="b del" onclick="delItem('meetings',${i})">🗑️</button>`:''}</div></div>`});
-simpleList('travelList',D.travels.filter(t=>(t.place+t.note+t.date).toLowerCase().includes(q('travelSearch'))),t=>{let i=D.travels.indexOf(t);return `<div class="row" style="display:block"><b>🚆 ${t.place}</b> <span class="small">📅 ${t.date} 🕐 ${t.time}</span>${t.note?'<br>'+t.note:''}<div><button class="b" onclick="copyText('🚆 '+D.travels[${i}].place+'\\n'+D.travels[${i}].date+' '+D.travels[${i}].time+'\\n'+D.travels[${i}].note)">📋 कॉपी</button><button class="b wa" onclick="waText('🚆 '+D.travels[${i}].place+'\\n'+D.travels[${i}].date+' '+D.travels[${i}].time+'\\n'+D.travels[${i}].note)">📲 WhatsApp</button><button class="b" style="background:#6f42c1" onclick="alarm('यात्रा - '+D.travels[${i}].place,D.travels[${i}].date,D.travels[${i}].time,D.travels[${i}].alarm,D.travels[${i}].note)">⏰ अलार्म</button>${admin()?`<button class="b edit" onclick="if(editFields(D.travels[${i}],[['place','जगह'],['note','काम'],['date','तारीख'],['time','टाइम']])){save('travels');render()}">✏️</button><button class="b del" onclick="delItem('travels',${i})">🗑️</button>`:''}</div></div>`});
-$('prodTotal').innerHTML=`💰 कुल माल: DP <span>₹${gDP.toLocaleString('en-IN')}</span> | MRP <span>₹${gMRP.toLocaleString('en-IN')}</span> | <span>${tot}</span> पीस | BV <span>${gBV}</span> | लाभ <span>₹${(gMRP-gDP).toLocaleString('en-IN')}</span>`;
-simpleList('prodList',D.prods.filter(p=>(p.name+p.desc).toLowerCase().includes(q('prodSearch'))),p=>{let i=D.prods.indexOf(p);return `<div class="row" style="display:block"><div style="display:flex;justify-content:space-between"><div><b>${p.name}</b><br><span class="small">${p.desc||''}</span></div><div style="text-align:right"><b style="font-size:19px">${p.stock}</b><div class="small">पीस बचा ${p.stock<=5?'⚠️ कम है':'✅ ठीक है'}</div></div></div><div class="rate">DP ₹${p.dp} | MRP ₹${p.mrp} | BV ${p.bv}<br>टोटल DP ₹${p.stock*p.dp} | MRP ₹${p.stock*p.mrp} | BV ${p.stock*p.bv} | लाभ ₹${p.stock*(p.mrp-p.dp)}</div><div class="qty"><input id="qty${i}" type="number" value="1"><button class="b green" onclick="changeStock(${i},'IN')">+ जमा</button><button class="b del" onclick="changeStock(${i},'OUT')">- माइनस</button>${admin()?`<button class="b edit" onclick="editProduct(${i})">✏️</button><button class="b del" onclick="delItem('prods',${i})">🗑️</button>`:''}</div></div>`});
-simpleList('stockList',D.stockLog.map((x,i)=>({...x,i})).filter(x=>(x.name+x.by+x.date).toLowerCase().includes(q('stockSearch'))),x=>`<div class="row"><div style="flex:1"><b>${x.type=='IN'?'➕ जमा':'➖ माइनस'} ${x.name} - ${x.qty} पीस</b><br><span class="small">${x.date} | ${x.by} | बचा: ${x.after}</span></div><button class="b del" onclick="delItem('stockLog',${x.i})">🗑️</button></div>`);
-let tick={};D.prods.forEach((p,i)=>{if($('tick'+i))tick[i]={c:$('tick'+i).checked,v:$('oq'+i).value}});
-simpleList('orderSelect',D.prods.map((p,i)=>({...p,i})).filter(p=>(p.name+p.desc).toLowerCase().includes(q('orderSearch'))),p=>`<div class="tick"><input type="checkbox" id="tick${p.i}" ${tick[p.i]?.c?'checked':''}><div style="flex:1"><b>${p.name}</b> <span class="small">DP ₹${p.dp} | MRP ₹${p.mrp} | BV ${p.bv}</span></div><input type="number" id="oq${p.i}" value="${tick[p.i]?.v||1}"></div>`);
-let oq=D.orders.reduce((a,o)=>a+o.qty,0),odp=D.orders.reduce((a,o)=>a+o.qty*o.dp,0),omrp=D.orders.reduce((a,o)=>a+o.qty*o.mrp,0),obv=D.orders.reduce((a,o)=>a+o.qty*o.bv,0);
-$('orderTotal').innerHTML=`🧾 ऑर्डर: <span>${oq}</span> पीस | DP <span>₹${odp}</span> | MRP <span>₹${omrp}</span> | BV <span>${obv}</span>`;
-simpleList('orderList',D.orders.map((o,i)=>({...o,i})).filter(o=>o.name.toLowerCase().includes(q('orderListSearch'))),o=>`<div class="row" style="display:block"><b>${o.i+1}. ${o.name}</b><div class="rate">${o.qty} पीस: DP ₹${o.qty*o.dp} | MRP ₹${o.qty*o.mrp} | BV ${o.qty*o.bv}</div><div class="qty"><button class="b del" onclick="orderQty(${o.i},-1)">- कम</button><input type="number" value="${o.qty}" onchange="orderQty(${o.i},0,this.value)"><button class="b green" onclick="orderQty(${o.i},1)">+ ज्यादा</button><button class="b edit" onclick="if(editFields(D.orders[${o.i}],[['name','नाम'],['qty','मात्रा',v=>+v||1]])){save('orders');render()}">✏️</button><button class="b del" onclick="delItem('orders',${o.i})">🗑️</button></div></div>`);
-$('fullAna').innerHTML=`<span style="font-size:12px">भरी ${s.used.toFixed(2)} MB | खाली ${s.free.toFixed(2)} MB</span><br>👥 <b>टीम:</b> ${D.members.length} | Left ${L} | Right ${R}<br>`+D.members.filter(m=>(m.name+(m.rank||'')).toLowerCase().includes(q('anaSearch'))).map(m=>{let a=people(m.name);return `👑 <b>${m.name}${m.rank?' ('+m.rank+')':''}:</b> Left ${a.filter(x=>x.side=='Left').length} | Right ${a.filter(x=>x.side=='Right').length} | Total ${a.length}`}).join('<br>')+`<br>📋 PAR ${D.pars.length} | 🎓 ट्रेनिंग ${D.trains.length} | 🎥 मीटिंग ${D.meetings.length} | 🚆 यात्रा ${D.travels.length}<br>🌿 प्रोडक्ट ${D.prods.length} | स्टॉक ${tot} | DP ₹${gDP} | MRP ₹${gMRP} | BV ${gBV}<br>🛒 ऑर्डर ${oq} पीस | DP ₹${odp}`;
-simpleList('pageList',D.pages.filter(p=>(p.title+p.content).toLowerCase().includes(q('pageSearch'))),p=>{let i=D.pages.indexOf(p);return `<div class="row" style="display:block"><b>${p.title}</b><br>${p.content}${admin()?`<div><button class="b edit" onclick="if(editFields(D.pages[${i}],[['title','नाम'],['content','जानकारी']])){save('pages');render()}">✏️</button><button class="b del" onclick="delItem('pages',${i})">🗑️</button></div>`:''}</div>`});
+renderStorage();
+let L=members.filter(function(m){return m.side==='Left'}).length,R=members.length-L;
+G('leftCount').innerText=L;G('rightCount').innerText=R;G('totalCount').innerText=members.length;
+let tot=prods.reduce(function(s,p){return s+(Number(p.stock)||0)},0);
+let gDP=prods.reduce(function(s,p){return s+p.stock*p.dp},0),gMRP=prods.reduce(function(s,p){return s+p.stock*p.mrp},0),gBV=prods.reduce(function(s,p){return s+p.stock*p.bv},0);
+G('totalStock').innerText=tot;G('totalItems').innerText=prods.length;G('lowStockCount').innerText=prods.filter(function(p){return p.stock<=2}).length;
+G('homeTotalDP').innerText='₹'+gDP;G('homeTotalMRP').innerText='₹'+gMRP;
+G('prodGrandDP').innerText='₹'+gDP;G('prodGrandMRP').innerText='₹'+gMRP;G('prodGrandQty').innerText=tot;G('prodGrandBV').innerText=gBV;G('prodGrandProfit').innerText='₹'+(gMRP-gDP);
+let count='<div class="countBar">Left '+L+' | Right '+R+' | Total '+members.length+'</div>';
+G('teamCountBox').innerHTML=count;G('leaderTotalBox').innerHTML=count;
+let hq=Q('homeSearch'),hr='';
+if(hq){members.filter(function(m){return (m.name+' '+m.id+' '+m.mobile+' '+(m.rank||'')+' '+(m.leader||'')).toLowerCase().indexOf(hq)>-1}).forEach(function(m){hr+='<div class="member">'+avatar(m)+'<div style="flex:1"><b>'+m.name+'</b>'+rank(m)+' ('+m.side+')<br><span class="small">ID: '+m.id+' | 📞 '+m.mobile+'</span></div></div>'});
+prods.filter(function(p){return p.name.toLowerCase().indexOf(hq)>-1}).forEach(function(p){hr+='<div class="member"><b>🌿 '+p.name+'</b> स्टॉक '+p.stock+'</div>'})}
+G('homeSearchResult').innerHTML=hq?(hr||'<p class="small">कुछ नहीं मिला</p>'):'<p class="small">नाम लिखते ही सब जगह से आ जाएगा।</p>';
+let tq=Q('teamSearch');
+G('memberList').innerHTML=members.map(function(m,i){if((m.name+' '+m.id+' '+m.mobile+' '+(m.rank||'')+' '+m.side).toLowerCase().indexOf(tq)===-1)return '';return '<div class="member">'+avatar(m)+'<div style="flex:1"><b>'+m.name+'</b>'+rank(m)+' ('+m.side+')<br><span class="small">ID: '+m.id+' | 📞 '+m.mobile+(m.leader?' | लीडर: '+m.leader:'')+'</span></div><a href="tel:'+m.mobile+'"><button class="greenBtn">📞</button></a><button class="editBtn" onclick="editMember('+i+')">✏️</button><button class="delBtn" onclick="delMember('+i+')">🗑️</button></div>'}).join('')||'<p class="small">अभी कोई मेंबर नहीं है।</p>';
+let lq=Q('leaderSearch');
+G('leaderList').innerHTML=members.map(function(m){let a=leaderPeople(m.name);if((m.name+' '+(m.rank||'')).toLowerCase().indexOf(lq)===-1)return '';return '<div class="member">'+avatar(m)+'<div style="flex:1"><b>👑 '+m.name+'</b>'+rank(m)+'<br><span class="small">नीचे Left '+a.filter(function(x){return x.side==='Left'}).length+' | Right '+a.filter(function(x){return x.side==='Right'}).length+' | Total '+a.length+'</span></div></div>'}).join('')||'<p class="small">अभी कोई लीडर नहीं है।</p>';
+let pc={Daily:0,Weekly:0,Monthly:0,Yearly:0};pars.forEach(function(p){if(pc[p.type]!==undefined)pc[p.type]++});
+G('parAna').innerHTML='कुल PAR: <b>'+pars.length+'</b> | रोज '+pc.Daily+' | सप्ताह '+pc.Weekly+' | महीना '+pc.Monthly+' | साल '+pc.Yearly;
+let pq=Q('parSearch');
+G('parList').innerHTML=pars.map(function(p,i){if((p.plan+' '+p.action+' '+p.date).toLowerCase().indexOf(pq)===-1)return '';return '<div class="member"><div style="flex:1"><b>'+p.type+' - '+p.date+'</b><br>Planning: '+p.plan+'<br>Action: '+p.action+'<br>Reporting: '+p.report+'</div><button class="delBtn" onclick="delItem(\'pars\','+i+')">🗑️</button></div>'}).join('');
+let trq=Q('trainSearch');
+G('trainList').innerHTML=trains.map(function(t,i){if(t.title.toLowerCase().indexOf(trq)===-1)return '';return '<div class="member"><div style="flex:1"><b>🎓 '+t.title+'</b><br><span class="small">'+(t.note||'')+'</span></div>'+(t.link?'<a href="'+t.link+'" target="_blank"><button class="greenBtn">▶️ खोलें</button></a>':'')+'<button class="delBtn" onclick="delItem(\'trains\','+i+')">🗑️</button></div>'}).join('');
+G('meetList').innerHTML=meetings.map(function(m,i){return '<div class="member"><div style="flex:1"><b>🎥 '+m.title+'</b><br><span class="small">'+m.date+' '+m.time+'</span></div>'+(m.link?'<a href="'+m.link+'" target="_blank"><button class="greenBtn">▶️ Join</button></a>':'')+'<button class="delBtn" onclick="delItem(\'meetings\','+i+')">🗑️</button></div>'}).join('');
+G('travelList').innerHTML=travels.map(function(t,i){return '<div class="member"><div style="flex:1"><b>🚆 '+t.place+'</b><br><span class="small">'+t.date+' '+t.time+' | '+t.note+'</span></div><button class="delBtn" onclick="delItem(\'travels\','+i+')">🗑️</button></div>'}).join('');
+let prq=Q('prodSearch');
+G('prodList').innerHTML=prods.map(function(p,i){if(p.name.toLowerCase().indexOf(prq)===-1)return '';return '<div class="member"><div style="flex:1"><b>🌿 '+p.name+'</b> - स्टॉक <b>'+p.stock+'</b><br><span class="small">'+(p.desc||'')+'<br>DP ₹'+p.dp+' | MRP ₹'+p.mrp+' | BV '+p.bv+'</span><br><button class="greenBtn" onclick="changeStock('+i+',1)">+1</button><button class="delBtn" onclick="changeStock('+i+',-1)">-1</button><button class="delBtn" onclick="delItem(\'prods\','+i+')">🗑️</button></div></div>'}).join('')||'<p class="small">अभी कोई प्रोडक्ट नहीं है।</p>';
+G('stockLog').innerHTML=stockLog.slice(0,50).map(function(s){return '<div class="small">'+s.date+' - '+s.name+' : '+(s.change>0?'+':'')+s.change+'</div>'}).join('');
+let oq=Q('orderSearch');
+G('orderSelectList').innerHTML=prods.map(function(p,i){if(p.name.toLowerCase().indexOf(oq)===-1)return '';return '<div class="tickRow"><input type="checkbox" id="tick'+i+'"><div style="flex:1"><b>'+p.name+'</b><br><span class="small">DP ₹'+p.dp+' | स्टॉक '+p.stock+'</span></div><input type="number" id="oq'+i+'" value="1"></div>'}).join('');
+let oqty=orders.reduce(function(s,o){return s+o.qty},0);
+G('orderGrandQty').innerText=oqty;G('orderGrandDP').innerText='₹'+orders.reduce(function(s,o){return s+o.qty*o.dp},0);G('orderGrandMRP').innerText='₹'+orders.reduce(function(s,o){return s+o.qty*o.mrp},0);G('orderGrandBV').innerText=orders.reduce(function(s,o){return s+o.qty*o.bv},0);
+G('orderList').innerHTML=orders.map(function(o,i){return '<div class="member"><div style="flex:1"><b>'+o.name+'</b> - '+o.qty+' पीस<br><span class="small">DP ₹'+(o.qty*o.dp)+'</span></div><button class="delBtn" onclick="delOrder('+i+')">🗑️</button></div>'}).join('');
+G('fullAna').innerHTML='टीम: <b>'+members.length+'</b> (Left '+L+' Right '+R+')<br>PAR: '+pars.length+' | ट्रेनिंग: '+trains.length+'<br>प्रोडक्ट: '+prods.length+' | स्टॉक: '+tot+'<br>DP ₹'+gDP+' | MRP ₹'+gMRP+' | BV '+gBV;
+let pgq=Q('pageSearch');
+G('customPages').innerHTML=pages.map(function(p,i){if((p.title+' '+p.content).toLowerCase().indexOf(pgq)===-1)return '';return '<div class="member"><div style="flex:1"><b>'+p.title+'</b><br>'+p.content+'</div><button class="delBtn" onclick="delItem(\'pages\','+i+')">🗑️</button></div>'}).join('');
 }
-function editProduct(i){let old=D.prods[i].name;if(!editFields(D.prods[i],[['name','प्रोडक्ट नाम'],['desc','फायदे'],['dp','DP रेट',v=>+v||0],['mrp','MRP रेट',v=>+v||0],['bv','BV',v=>+v||0]]))return;D.orders.forEach(o=>{if(o.name==old){o.name=D.prods[i].name;o.dp=D.prods[i].dp;o.mrp=D.prods[i].mrp;o.bv=D.prods[i].bv}});save('prods');save('orders');render();toast('✅ सेव हो गया')}
-function orderQty(i,d,v){D.orders[i].qty=v!==undefined?+v||0:D.orders[i].qty+d;if(D.orders[i].qty<=0)D.orders.splice(i,1);save('orders');render()}
-if(user)init();
-</script></body></html>
+if(currentUser)initApp();
+</script>
+</body>
+</html>
