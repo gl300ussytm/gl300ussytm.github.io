@@ -307,5 +307,72 @@ setTimeout(()=>box.value='',500);
 });
 });
 },700);
-</script></body>
+<script>
+(function(){
+let bar=document.createElement('div');
+bar.style.cssText='position:sticky;top:60px;z-index:9;background:#fff3e0;border:2px solid #ff9800;border-radius:12px;padding:10px;margin:10px;font-weight:700;line-height:1.7';
+bar.innerHTML='🧮 <b>सेव करने से पहले हिसाब</b><br>टारगेट DP ₹ <input id="calcTgtDP" type="number" value="5000" style="width:90px;padding:6px;border:1px solid #ccc;border-radius:8px"> टारगेट MRP ₹ <input id="calcTgtMRP" type="number" value="10000" style="width:90px;padding:6px;border:1px solid #ccc;border-radius:8px"><div id="calcOut"></div>';
+const G=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}},S=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const prods=()=>G('ytm_prods',[]);
+const findProd=n=>prods().find(p=>n.toLowerCase().includes(String(p.name).toLowerCase()));
+const refresh=()=>{try{render()}catch(e){location.reload()}};
+setInterval(()=>{
+let btn=[...document.querySelectorAll('button')].find(b=>b.textContent.includes('टिक किए हुए'));
+if(btn&&!bar.isConnected)btn.before(bar);
+if(btn){
+let dp=0,mrp=0,bv=0,pcs=0;
+document.querySelectorAll('input[type=checkbox]').forEach(cb=>{
+let row=cb.closest('div');while(row&&!row.querySelector('input[type=number]'))row=row.parentElement;
+if(!row)return;
+let p=findProd(row.textContent);
+if(p&&!row.dataset.mrpDone){row.dataset.mrpDone=1;let d=document.createElement('div');d.style.cssText='font-size:13px;color:#555';d.textContent='DP ₹'+(+p.dp||0)+' | MRP ₹'+(+p.mrp||0)+' | BV '+(+p.bv||0);cb.after(d)}
+if(!cb.checked)return;
+let q=+row.querySelector('input[type=number]').value||0;
+dp+=q*(p?+p.dp||0:0);mrp+=q*(p?+p.mrp||0:0);bv+=q*(p?+p.bv||0:0);pcs+=q;
+});
+let tDP=+document.getElementById('calcTgtDP').value||0,tMRP=+document.getElementById('calcTgtMRP').value||0;
+let m1=dp<tDP?'🔴 DP में ₹'+(tDP-dp)+' कम है':dp>tDP?'🟠 DP में ₹'+(dp-tDP)+' ज्यादा हो गया':'✅ DP बिल्कुल बराबर हो गया';
+let m2=mrp<tMRP?'🔴 MRP में ₹'+(tMRP-mrp)+' कम है':mrp>tMRP?'🟠 MRP में ₹'+(mrp-tMRP)+' ज्यादा हो गया':'✅ MRP बिल्कुल बराबर हो गया';
+document.getElementById('calcOut').innerHTML='चुना हुआ: <b>'+pcs+' पीस | DP ₹'+dp+' | MRP ₹'+mrp+' | BV '+bv+'</b><br>'+m1+'<br>'+m2;
+}
+document.querySelectorAll('button').forEach(b=>{
+let t=b.textContent.trim();
+if((t.includes('+ जमा')||t.includes('- कम')||t.includes('- माइनस'))&&!b.dataset.qtyDone){
+b.dataset.qtyDone=1;
+let row=b.closest('.it')||b.parentElement.parentElement;
+let p=row?findProd(row.textContent):null;
+if(p&&row&&!row.dataset.bvDone){row.dataset.bvDone=1;let d=document.createElement('div');d.style.cssText='font-size:13px;color:#555;font-weight:700';d.textContent='DP ₹'+(+p.dp||0)+' | MRP ₹'+(+p.mrp||0)+' | BV '+(+p.bv||0);b.before(d)}
+if(t.includes('+ जमा')){
+let q=document.createElement('input');q.type='number';q.value=1;q.min=1;q.className='bulkQty';
+q.style.cssText='width:75px;padding:9px;border:2px solid #198754;border-radius:8px;text-align:center;font-weight:800;margin-right:5px';
+b.before(q);
+}
+b.addEventListener('click',e=>{
+let box=row?row.querySelector('.bulkQty'):null,q=box?+box.value||1:1;
+if(q<=1)return;
+e.preventDefault();e.stopImmediatePropagation();
+let list=prods(),prod=findProd(row.textContent);if(!prod)return;
+let real=list.find(x=>x.name==prod.name),isIn=t.includes('+');
+if(!isIn&&q>(+real.stock||0)){alert('इतना स्टॉक नहीं है! बचा है: '+real.stock);return}
+real.stock=(+real.stock||0)+(isIn?q:-q);S('ytm_prods',list);
+let log=G('ytm_stock_log',[]),user=G('ytm_user',{});
+log.unshift({name:real.name,qty:q,type:isIn?'IN':'OUT',date:new Date().toLocaleString('hi-IN'),by:user.name||'',after:real.stock});
+S('ytm_stock_log',log);refresh();
+},true);
+}
+});
+let hist=[...document.querySelectorAll('.it')].filter(x=>x.textContent.includes('बचा:'));
+hist.forEach((h,i)=>{
+if(h.dataset.delDone)return;h.dataset.delDone=1;
+if(i==0){let c=document.createElement('button');c.textContent='🗑️ सारा हिसाब एक साथ साफ करें';
+c.style.cssText='background:#dc3545;color:#fff;border:0;padding:10px;border-radius:10px;width:100%;font-weight:800;margin:5px 0';
+c.onclick=()=>{if(confirm('सारा हिसाब साफ करें?')){S('ytm_stock_log',[]);refresh()}};h.before(c)}
+let d=document.createElement('button');d.textContent='🗑️';
+d.style.cssText='background:#dc3545;color:#fff;border:0;padding:7px 10px;border-radius:8px;margin-left:8px';
+d.onclick=()=>{if(!confirm('ये लाइन मिटा दूं?'))return;let log=G('ytm_stock_log',[]);log.splice(i,1);S('ytm_stock_log',log);refresh()};
+h.appendChild(d);
+});
+},600);
+})();
+</script></script></body>
 </html>
