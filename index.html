@@ -592,5 +592,80 @@ h.appendChild(d);
 },500);
 })();
 </script>
+<script>
+(function(){
+if(window.__ytmFinal2)return;window.__ytmFinal2=1;
+try{
+let l=JSON.parse(localStorage.getItem('ytm_prods')||'[]'),bad=0;
+l.forEach(p=>{if(p.bv===undefined||p.bv===null||isNaN(+p.bv)){p.bv=0;bad=1}});
+if(bad){localStorage.setItem('ytm_prods',JSON.stringify(l));if(!sessionStorage.getItem('bvfix')){sessionStorage.setItem('bvfix','1');location.reload()}}
+}catch(e){}
+const G=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}};
+const S=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const prods=()=>G('ytm_prods',[]);
+const findP=t=>prods().find(p=>String(t).toLowerCase().includes(String(p.name).toLowerCase()));
+const histKey=()=>{for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);try{let v=JSON.parse(localStorage.getItem(k));if(Array.isArray(v)&&v.length&&JSON.stringify(v).includes('Lady fit'))return k}catch(e){}}return 'ytm_stock_log'};
+setInterval(()=>{
+document.querySelectorAll('button').forEach(b=>{
+if(b.textContent.trim()=='+1'){
+let row=b;
+for(let i=0;i<5&&row;i++){
+let ins=row.querySelectorAll?row.querySelectorAll('input[type=number]'):[];
+if(ins.length==2&&row.textContent.length<250){
+ins.forEach(e=>e.remove());
+row.querySelectorAll('span').forEach(s=>{if(s.textContent.trim()=='BV')s.remove()});
+break;
+}
+row=row.parentElement;
+}
+}
+});
+let save=[...document.querySelectorAll('button')].find(b=>b.textContent.includes('टिक किए हुए'));
+let bar=document.getElementById('calc9');
+if(save&&!bar){
+bar=document.createElement('div');bar.id='calc9';
+bar.style.cssText='position:fixed;left:8px;right:8px;top:105px;z-index:9999;background:#fff3e0;border:2px solid #ff9800;border-radius:12px;padding:10px;font-weight:700;line-height:1.5;font-size:15px;box-shadow:0 4px 18px rgba(0,0,0,.35)';
+bar.innerHTML='🧮 <b>सेव करने से पहले हिसाब</b><br>टारगेट DP ₹ <input id="tDP9" type="number" value="5000" style="width:85px;padding:6px;border:1px solid #ccc;border-radius:8px"> टारगेट MRP ₹ <input id="tMRP9" type="number" value="10000" style="width:85px;padding:6px;border:1px solid #ccc;border-radius:8px"><div id="cOut9"></div>';
+document.body.appendChild(bar);
+}
+if(bar){
+if(save&&save.offsetParent!==null){bar.style.display='block';bar.style.top='105px';bar.style.bottom='auto';document.body.style.paddingTop='215px';document.body.style.paddingBottom=''}
+else{bar.style.display='none';document.body.style.paddingTop=''}
+}
+if(save&&bar&&save.offsetParent!==null){
+let dp=0,mrp=0,bv=0,pcs=0;
+document.querySelectorAll('input[type=checkbox]').forEach(cb=>{
+let row=cb;
+for(let i=0;i<6&&row;i++){
+if(row.querySelector&&row.querySelector('input[type=number]'))break;
+row=row.parentElement;
+}
+if(!row||!cb.checked||!row.querySelector('input[type=number]'))return;
+let p=findP(row.textContent);
+let q=+row.querySelector('input[type=number]').value||0;
+dp+=q*(p?+p.dp||0:0);mrp+=q*(p?+p.mrp||0:0);bv+=q*(p?+p.bv||0:0);pcs+=q;
+});
+let t1=+document.getElementById('tDP9').value||0,t2=+document.getElementById('tMRP9').value||0;
+let m1=dp<t1?'🔴 DP में ₹'+(t1-dp)+' कम है':dp>t1?'🟠 DP में ₹'+(dp-t1)+' ज्यादा हो गया':'✅ DP बिल्कुल बराबर हो गया';
+let m2=mrp<t2?'🔴 MRP में ₹'+(t2-mrp)+' कम है':mrp>t2?'🟠 MRP में ₹'+(mrp-t2)+' ज्यादा हो गया':'✅ MRP बिल्कुल बराबर हो गया';
+document.getElementById('cOut9').innerHTML='चुना हुआ: <b>'+pcs+' पीस | DP ₹'+dp+' | MRP ₹'+mrp+' | BV '+bv+'</b><br>'+m1+'<br>'+m2;
+}
+let lines=[...document.querySelectorAll('div,li,p,span')].filter(e=>e.children.length==0&&/^\d{2}\/\d{2}\/\d{4} - .+ : [+-]/.test(e.textContent.trim()));
+lines.forEach((h,i)=>{
+if(h.dataset.del9)return;h.dataset.del9=1;
+if(i==0&&!document.getElementById('clearHist9')){
+let c=document.createElement('button');c.id='clearHist9';c.textContent='🗑️ सारा हिसाब एक साथ साफ करें';
+c.style.cssText='background:#dc3545;color:#fff;border:0;padding:10px;border-radius:10px;width:100%;font-weight:800;margin:5px 0';
+c.onclick=()=>{if(confirm('सारा हिसाब साफ करें?')){S(histKey(),[]);location.reload()}};
+h.before(c);
+}
+let d=document.createElement('button');d.textContent='🗑️';
+d.style.cssText='background:#dc3545;color:#fff;border:0;padding:2px 8px;border-radius:6px;margin-left:8px';
+d.onclick=()=>{if(!confirm('ये लाइन मिटा दूं?'))return;let k=histKey(),log=G(k,[]);log.splice(i,1);S(k,log);location.reload()};
+h.appendChild(d);
+});
+},300);
+})();
+</script>
 </body>
 </html>
