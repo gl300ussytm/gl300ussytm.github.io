@@ -6,12 +6,14 @@
 *{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#eef3ff;color:#123}
 header{background:linear-gradient(135deg,#0b3d91,#1976d2);color:#fff;padding:14px;text-align:center;position:relative}
 header h2{margin:0;font-size:19px}header p{margin:4px 0 0}
-#pencil{position:absolute;right:12px;top:12px;background:#ffffff33;border:0;border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer}
+#icons{position:absolute;right:10px;top:10px}
+#icons button{background:#ffffff33;border:0;border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer;margin-left:4px}
 #tabs{display:flex;overflow-x:auto;background:#fff;position:sticky;top:0;z-index:9;box-shadow:0 2px 6px #0002}
 #tabs button{border:0;background:#fff;padding:12px 13px;white-space:nowrap;font-weight:bold;cursor:pointer}
 #tabs button.on{background:#1976d2;color:#fff}
 main{padding:12px;max-width:800px;margin:auto}.card{background:#fff;border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 2px 8px #0001}
 input,select,textarea{width:100%;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:9px;font-size:16px}
+input[type=radio]{width:auto}
 button.btn{background:#e3edfb;color:#0b3d91;border:1px solid #b9d0f2;padding:10px 12px;border-radius:9px;margin:4px 2px;font-weight:bold;cursor:pointer}
 button.g{background:#e2f2e6;color:#1e6b34;border-color:#a9d8b5}button.r{background:#fde7e7;color:#b71c1c;border-color:#f2b8b8}
 button.o{background:#fff1de;color:#9a5600;border-color:#f5cf9e}button.gr{background:#eceff1;color:#37474f;border-color:#cfd8dc}
@@ -37,6 +39,7 @@ img.ph{width:100%;border-radius:12px;margin:6px 0}
 <header id="head"></header><div id="tabs"></div><main id="app"></main>
 <script>
 const COMPANY="YTM INDIA | ग्रेट लीडर उड़ान सक्सेस सिस्टम";
+const RANKS=['Star','Bronze','Silver','Pearl','Gold','Ruby','Diamond'];
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const today=()=>new Date().toISOString().slice(0,10);
 const daysLeft=d=>d?Math.ceil((new Date(d)-new Date(today()))/864e5):null;
@@ -45,24 +48,46 @@ if(n<0)return'🔴 तारीख निकल गई, '+(-n)+' दिन ऊ�
 let y=Math.floor(n/365),m=Math.floor((n%365)/30),dd=n-y*365-m*30;
 let s=(y?y+' साल ':'')+(m?m+' महीने ':'')+(dd?dd+' दिन':'');
 return'🎯 '+d+' तक<br>📅 '+n+' दिन बचे हैं<br>📅 '+(s||'आज ही')+' बचे हैं'}
-let seed={profile:{name:"Abhimanyu Vishwas",id:"GL300",rank:"GOLD LEADER"},list:[],invites:[],
+let seed={profile:{name:"Abhimanyu Vishwas",id:"GL300",rank:"Gold"},list:[],invites:[],
 followups:[{name:"Bhagat ji",mobile:"8349686614",by:"Ab",result:"जुड़ गया",note:"डॉक्टर प्रसनजीत सर को पेमेंट देंगे आधार कार्ड देंगे आईडी एक्टिव करेंगे नेपाल जाएंगे",date:"2026-12-29",next:"2026-12-29",nextTime:"10:00",shown:"प्लान दिखाया"}],
-team:[{name:"Aalomati ray",id:"YTM171779",mobile:"7354379210",side:"Left",rank:"pearl",status:"Active",la:56,ra:245,leader:"Abhimanyu"},{name:"Ghnsyam kushwah",mobile:"9977716694",side:"Left",rank:"silver",status:"Active",la:0,ra:0,leader:"Alomati ray"}],
+team:[{name:"Aalomati ray",id:"YTM171779",mobile:"7354379210",side:"Left",rank:"Pearl",status:"Active",la:56,ra:245,leader:"Abhimanyu"},{name:"Ghnsyam kushwah",mobile:"9977716694",side:"Left",rank:"Silver",status:"Active",la:0,ra:0,leader:"Alomati ray"}],
 training:[],zoom:[{title:"Zoom",link:"https://us05web.zoom.us/j/83509730968?pwd=uENiefw5Xi2Uw9d4nbumsEM6H1KNUo.1",date:"2026-12-26",time:"20:40",alarm:60}],
 products:"Rakt sodhk|3|125|250|0;Multifitup|1|125|250|0;Liv Tonic|5|125|250|0;Livcid|5|125|250|0;Sy - Vaat bhasma|1|250|500|125;Malt - Neurosakti malt|0|1500|3000|0;Sy - Neurosakti prwahi 500ml|4|750|1500|0;Sy - Immuty plus|1|750|1500|0;Sy - seeborkhthorn|11|750|1500|375;Sy- LD - Tar|3|250|500|0;Sy- Tulsi - cc|16|60|120|0;Sy - pilent|8|125|250|0;Tab - Lucco|8|250|500|0;Tab - pilent|6|250|500|0;Tab - Ambrocid|6|250|500|125;Tab - Ambroliv|1|250|500|125;Tab - Dai - Ambro|1|250|500|125;Tab - Normal - am|3|250|500|0;Tab - Tairo -am|0|250|500|0;Tab - Vatbhsma|0|350|700|0;Tab - Bone helth|2|350|700|0;Tab - Calciambro|5|250|500|0;Tab - Mhasudarsan|0|250|500|0;Tab - Giloy|1|250|500|0;Tab - Ayush kwath|0|250|500|125;Tab- Garcenia combogia|0|500|1000|0;Sy - Alkafin|7|125|250|0;Cap- Stonoamrit|6|350|700|0;Tab - Dermy|1|250|500|0;Pow - Eczigo|0|300|600|0;Pow - Twinappal|0|500|1000|0;Drop - Panchtulsi|1|150|300|0;Drop- OQIVA Alkline|0|175|350|75;Dentashin 120|18|80|120|0;Dentashin plus 300|2|150|300|0;Sudha ped|4|80|99|0;Cap - Uricid|5|350|700|0;Tab - Colesty|3|250|500|0;Drop- Eye amrut|0|1000|2000|500;Sy - Hridurakshk|1|1000|2000|500;Cap - fitslim|1|300|600|0;Ojet oil|1|125|175|0;Jeevan amrit rus|1|750|1500|375;Imuno 24|1|550|1100|250;Onion shampoo|1|350|700|0;Srivenu oil|2|250|500|0;Tab - Hair grow|9|250|500|0;Tab - Thaira am|3|250|500|0;Kbz|4|250|500|0;Sy - Neuro sy|2|250|500|0".split(';').map(x=>{let a=x.split('|');return{name:a[0],stock:+a[1],dp:+a[2],mrp:+a[3],bv:+a[4],desc:''}}),
 retail:[],yatra:[{place:"Color dam",note:"Picnic",date:"2026-12-31",time:"06:00",alarm:60}],goals:[],dreams:[],
-custom:[{title:"प्रोडक्ट ऑर्डर",fields:["आईडी नंबर","नाम","अकाउंट नंबर"],items:[]}]};
+custom:[{title:"प्रोडक्ट ऑर्डर",fields:["आईडी नंबर","नाम","अकाउंट नंबर"],items:[],home:false}]};
 let D=JSON.parse(localStorage.getItem('ytm2')||'null')||seed;
 ['profile','dreams','goals','custom'].forEach(k=>{if(!D[k])D[k]=seed[k]});
-D.custom.forEach(c=>{if(!c.fields)c.fields=['शीर्षक','नोट']});
+D.custom.forEach(c=>{if(!c.fields)c.fields=['शीर्षक','नोट'];
+if(c.home===undefined)c.home=/रैंक|rank|ट्रिप|trip/i.test(c.title)});
 const save=()=>localStorage.setItem('ytm2',JSON.stringify(D));save();
-let editProfile=false;
-function head(){$('head').innerHTML=`<button id="pencil" onclick="editProfile=!editProfile;go('home')">✏️</button><h2>${COMPANY}</h2><p>Admin | ${esc(D.profile.name)} | ID: ${esc(D.profile.id)}</p><p>${esc(D.profile.rank||'')}</p>`}
+let editProfile=false,panel=-1;
+function pageIcon(c){return /ट्रिप|trip/i.test(c.title)?'✈️':/रैंक|rank/i.test(c.title)?'🏆':'📌'}
+function togglePanel(i){panel=panel==i?-1:i;cur='home';render();window.scrollTo(0,0)}
+function head(){let icons=`<button onclick="editProfile=!editProfile;go('home')">✏️</button>`+
+D.custom.map((c,i)=>c.home?`<button title="${esc(c.title)}" onclick="togglePanel(${i})">${pageIcon(c)}</button>`:'').join('');
+$('head').innerHTML=`<div id="icons">${icons}</div><h2>${COMPANY}</h2><p>Admin | ${esc(D.profile.name)} | ID: ${esc(D.profile.id)}</p><p>${esc(D.profile.rank||'')}</p>`}
+function sideLine(o,side,label){let comp=null,baki=null;
+Object.entries(o).forEach(([k,v])=>{let s=k.toLowerCase();
+if(s.includes(side)){if(/complete|पूरे|पुरा|हुआ/.test(s))comp=+String(v).replace(/[^\d.]/g,'')||0;
+if(/baki|बाकी/.test(s))baki=+String(v).replace(/[^\d.]/g,'')||0}});
+if(comp===null&&baki===null)return'';
+comp=comp||0;baki=baki||0;let pc=comp+baki?Math.round(comp/(comp+baki)*100):0;
+return `<div>${label}: <b>${comp}</b> पूरे | <b>${baki}</b> बाकी <b>${pc}%</b></div><div class="bar"><i class="${pc<40?'low':''}" style="width:${pc}%"></i></div>`}
+function homePanel(){if(panel<0||!D.custom[panel])return'';
+let c=D.custom[panel],o=c.items[0];
+if(!o)return `<div class="card"><h3>${pageIcon(c)} ${esc(c.title)}</h3><p>अभी इसमें कुछ सेव नहीं है</p><button class="btn" onclick="go('custom${panel}')">पेज खोलें</button></div>`;
+let lines=sideLine(o,'left','⬅️ Left')+sideLine(o,'right','➡️ Right');
+return `<div class="card"><h3>${pageIcon(c)} ${esc(c.title)}</h3>
+${lines||`<div>${esc(txt(o)).replace(/\n/g,'<br>')}</div>`}
+${lines?`<div class="small">${esc(txt(o)).replace(/\n/g,'<br>')}</div>`:''}
+<button class="btn" onclick="go('custom${panel}')">पेज खोलें</button>
+<button class="btn gr" onclick="copy(txt(D.custom[${panel}].items[0]))">📋 कॉपी</button>
+<button class="btn g" onclick="wa(txt(D.custom[${panel}].items[0]))">💬 WhatsApp</button></div>`}
 const P={
 list:{t:'📋 लिस्ट',f:[['name','नाम'],['mobile','मोबाइल'],['type','प्रकार','sel',['Hot','Warm','Cold']],['note','नोट']]},
 invites:{t:'📩 इनवाइट',f:[['name','नाम'],['mobile','मोबाइल'],['date','तारीख','date'],['time','समय','time'],['place','जगह/Zoom'],['result','रिजल्ट','sel',['बाकी है','आया','नहीं आया','जुड़ गया']],['note','नोट']]},
 followups:{t:'🔁 फॉलोअप',f:[['name','नाम'],['mobile','मोबाइल'],['by','लीडर का नाम (जिसने फॉलोअप करवाया)'],['shown','क्या दिखाया'],['result','रिजल्ट'],['date','तारीख','date'],['next','अगली तारीख','date'],['nextTime','समय','time'],['note','नोट']]},
-team:{t:'👥 टीम',f:[['name','नाम'],['id','ID'],['mobile','मोबाइल'],['side','Side','sel',['Left','Right']],['rank','Rank'],['status','Status','sel',['Active','Inactive']],['leader','Leader'],['la','Left Active','number'],['ra','Right Active','number'],['date','जुड़ने की तारीख','date']]},
+team:{t:'👥 टीम',f:[['name','नाम'],['id','ID'],['mobile','मोबाइल'],['side','Side','sel',['Left','Right']],['rank','Rank','sel',RANKS],['status','Status','sel',['Active','Inactive']],['leader','Leader'],['la','Left Active','number'],['ra','Right Active','number'],['date','जुड़ने की तारीख','date']]},
 training:{t:'🎓 ट्रेनिंग',f:[['title','शीर्षक'],['cat','हिस्सा','sel',['रिजल्ट','मोटिवेशन','ट्रेनिंग','प्रोडक्ट','प्लान','अन्य']],['type','प्रकार','sel',['वीडियो','Zoom','PDF','ऑडियो','लिंक']],['link','YouTube/Facebook/Zoom/PDF लिंक'],['trainer','ट्रेनर'],['note','नोट']]},
 zoom:{t:'🎥 Zoom',f:[['title','मीटिंग नाम'],['link','Zoom लिंक'],['mid','मीटिंग ID'],['pass','पासवर्ड'],['host','होस्ट'],['date','तारीख','date'],['time','समय','time'],['alarm','अलार्म मिनट पहले','number'],['repeat','दोहराएँ','sel',['नहीं','रोज़','हफ्ते में एक बार']]]},
 products:{t:'🌿 प्रोडक्ट',f:[['name','प्रोडक्ट नाम'],['dp','DP','number'],['mrp','MRP','number'],['bv','BV','number'],['stock','स्टॉक','number'],['expiry','एक्सपायरी','date'],['desc','फायदे/नोट']]},
@@ -76,7 +101,7 @@ function tabs(){let h=`<button class="${cur=='home'?'on':''}" onclick="go('home'
 h+=`<button class="${cur=='order'?'on':''}" onclick="go('order')">🛒 ऑर्डर</button><button class="${cur=='retail'?'on':''}" onclick="go('retail')">💰 रिटेल</button>
 <button class="${cur=='yatra'?'on':''}" onclick="go('yatra')">✈️ यात्रा</button>
 <button class="${cur=='analysis'?'on':''}" onclick="go('analysis')">📊 एनालिसिस</button>`;
-D.custom.forEach((c,i)=>h+=`<button class="${cur=='custom'+i?'on':''}" onclick="go('custom${i}')">📌 ${esc(c.title)}</button>`);
+D.custom.forEach((c,i)=>h+=`<button class="${cur=='custom'+i?'on':''}" onclick="go('custom${i}')">${pageIcon(c)} ${esc(c.title)}</button>`);
 h+=`<button class="${cur=='newpage'?'on':''}" onclick="go('newpage')">➕ नया पेज</button>`;$('tabs').innerHTML=h}
 function go(k){cur=k;edit=-1;query='';tempPhoto='';render();window.scrollTo(0,0)}
 function txt(o){return Object.entries(o).filter(([k,v])=>v!==''&&v!=null&&k!='photo').map(([k,v])=>k+': '+v).join('\n')}
@@ -116,7 +141,7 @@ function form(k){let o=edit>=0?D[k][edit]:{};let hasMobile=P[k].f.some(f=>f[0]==
 return `<div class="card"><h3>${P[k].t}</h3>
 ${hasMobile?`<button class="btn" style="width:100%;font-size:17px" onclick="pickContact('${k}')">📇 फोनबुक से नाम नंबर चुनें</button>`:''}
 ${k=='followups'?'<div id="fuinfo"></div>':''}`+P[k].f.map(([n,l,t,op])=>
-t=='sel'?`<label>${l}</label><select id="f_${n}">${op.map(x=>`<option ${o[n]==x?'selected':''}>${x}</option>`).join('')}</select>`
+t=='sel'?`<label>${l}</label><select id="f_${n}">${op.map(x=>`<option ${String(o[n]||'').toLowerCase().includes(x.toLowerCase())?'selected':''}>${x}</option>`).join('')}</select>`
 :`<input id="f_${n}" type="${t||'text'}" placeholder="${l}" value="${esc(o[n]||'')}" ${k=='followups'&&(n=='name'||n=='mobile')?'oninput="fuCheck()"':''}>`).join('')+
 `<button class="btn g" style="width:100%;font-size:18px" onclick="saveItem('${k}')">💾 सेव करें</button>
 ${k=='list'||k=='products'?`<textarea id="bulk" rows="5" placeholder="एक साथ कई डालें, हर लाइन में एक${k=='products'?' : नाम,DP,MRP,BV,स्टॉक':' : नाम,मोबाइल'}"></textarea><button class="btn o" onclick="bulk('${k}')">📥 सभी एक साथ सेव करें</button>`:''}</div>`}
@@ -157,30 +182,46 @@ if(!R){alert('इस फोन में बोलकर लिखना नह�
 let r=new R();r.lang='hi-IN';r.onresult=e=>{$(id).value=e.results[0][0].transcript};r.start();alert('🎤 बोलिए...')}
 function newPage(){return `<div class="card"><h3>➕ नया पेज बनाइए</h3>
 <label>1️⃣ पेज का नाम लिखिए या बोलिए</label>
-<input id="npname" placeholder="जैसे: प्रोडक्ट ऑर्डर">
+<input id="npname" placeholder="जैसे: रैंक / ट्रिप टारगेट / प्रोडक्ट ऑर्डर">
 <button class="btn o" onclick="mic('npname')">🎤 बोलकर लिखें</button>
 <label>2️⃣ कौन-कौन से बॉक्स चाहिए, कॉमा लगाकर लिखिए या बोलिए</label>
-<textarea id="npfields" rows="3" placeholder="जैसे: आईडी नंबर, नाम, अकाउंट नंबर, मोबाइल, रकम"></textarea>
+<textarea id="npfields" rows="3" placeholder="जैसे: Left Complete, Left Baki, Right Complete, Right Baki"></textarea>
 <button class="btn o" onclick="mic('npfields')">🎤 बोलकर लिखें</button>
 <div class="small">बोलते समय हर बॉक्स के बाद "कॉमा" बोलिए, या बाद में खुद कॉमा लगा दीजिए। जितने नाम लिखेंगे, उतने बॉक्स बन जाएँगे।</div>
+<label>3️⃣ होम पेज पर दिखाएँ?</label><br>
+<label><input type="radio" name="nphome" value="1"> हाँ, दिखाओ (ऊपर छोटा निशान बनेगा)</label><br>
+<label><input type="radio" name="nphome" value="0" checked> नहीं, मत दिखाओ</label><br>
 <button class="btn g" style="width:100%;font-size:18px" onclick="makePage()">✅ पेज बनाइए</button></div>`}
 function makePage(){let name=$('npname').value.trim();
 let fields=$('npfields').value.split(/[,،\n]/).map(x=>x.trim()).filter(Boolean);
 if(!name){alert('पेज का नाम लिखिए');return}
 if(!fields.length)fields=['शीर्षक','नोट'];
-D.custom.push({title:name,fields:fields,items:[]});save();go('custom'+(D.custom.length-1));alert('पेज बन गया ✅ '+fields.length+' बॉक्स आए हैं')}
+let home=document.querySelector('input[name=nphome]:checked').value=='1';
+D.custom.push({title:name,fields:fields,items:[],home:home});save();go('custom'+(D.custom.length-1));alert('पेज बन गया ✅ '+fields.length+' बॉक्स आए हैं')}
+function editPage(i){let c=D.custom[i];
+let name=prompt('पेज का नाम',c.title);if(name===null)return;if(name.trim())c.title=name.trim();
+c.home=confirm('होम पेज पर दिखाएँ?\nOK = हाँ दिखाओ\nCancel = नहीं दिखाओ');
+let fields=[];
+for(let f of c.fields){let nf=prompt('बॉक्स का नाम बदलिए\n(खाली छोड़ेंगे तो ये बॉक्स हट जाएगा)',f);
+if(nf===null){fields.push(f);continue}
+if(nf.trim()){fields.push(nf.trim());
+if(nf.trim()!=f)c.items.forEach(o=>{o[nf.trim()]=o[f];delete o[f]})}}
+c.fields=fields.length?fields:['शीर्षक'];
+save();render();alert('पेज एडिट हो गया ✅')}
 function customPage(i){let c=D.custom[i],o=edit>=0?c.items[edit]:{};
-return `<div class="card"><h3>📌 ${esc(c.title)}</h3>
+return `<div class="card"><h3>${pageIcon(c)} ${esc(c.title)}</h3>
 ${c.fields.map((f,j)=>`<label>${esc(f)}</label><input id="cf${j}" placeholder="${esc(f)}" value="${esc(o[f]||'')}">`).join('')}
 <button class="btn g" style="width:100%;font-size:18px" onclick="saveCustom(${i})">💾 सेव करें</button>
 ${srch('🔍 सर्च','render()')}
 <button class="btn gr" onclick="copy(D.custom[${i}].items.map(txt).join('\\n---\\n'))">📋 सभी कॉपी</button>
 <button class="btn g" onclick="wa(D.custom[${i}].items.map(txt).join('\\n---\\n'))">💬 सभी WhatsApp</button>
+<button class="btn o" onclick="editPage(${i})">✏️ पेज एडिट करें</button>
 <button class="btn o" onclick="addField(${i})">➕ इसमें नया बॉक्स जोड़ें</button>
-<button class="btn r" onclick="if(confirm('ये पेज हटाएँ?')){D.custom.splice(${i},1);save();go('home')}">🗑️ पेज हटाएँ</button>
+<button class="btn r" onclick="if(confirm('ये पेज हटाएँ?')){D.custom.splice(${i},1);panel=-1;save();go('home')}">🗑️ पेज हटाएँ</button>
 ${c.items.map((x,j)=>[x,j]).filter(([x])=>txt(x).toLowerCase().includes(query.toLowerCase())).map(([x,j])=>`<div class="item">
 <span class="quick"><button onclick="copy(txt(D.custom[${i}].items[${j}]))">📋</button><button onclick="wa(txt(D.custom[${i}].items[${j}]))">💬</button></span>
 <div>${esc(txt(x)).replace(/\n/g,'<br>')}</div>
+${sideLine(x,'left','⬅️ Left')}${sideLine(x,'right','➡️ Right')}
 <button class="btn gr" onclick="copy(txt(D.custom[${i}].items[${j}]))">📋 कॉपी</button>
 <button class="btn g" onclick="wa(txt(D.custom[${i}].items[${j}]))">💬 WhatsApp</button>
 <button class="btn o" onclick="edit=${j};render()">✏️ एडिट</button>
@@ -250,9 +291,10 @@ let due=[...D.followups.filter(x=>x.next&&x.next<=today()).map(x=>'🔁 फॉ�
 ...D.invites.filter(x=>x.date==today()).map(x=>'📩 इनवाइट: '+x.name),
 ...D.zoom.filter(x=>x.date==today()).map(x=>'🎥 Zoom: '+x.title+' '+x.time),
 ...D.yatra.filter(x=>x.date>=today()).slice(0,2).map(x=>'✈️ यात्रा: '+x.place+' '+x.date)];
-return `${editProfile?`<div class="card"><input id="pn" placeholder="पूरा नाम" value="${esc(D.profile.name)}">
+return `${homePanel()}
+${editProfile?`<div class="card"><input id="pn" placeholder="पूरा नाम" value="${esc(D.profile.name)}">
 <input id="pi" placeholder="ID" value="${esc(D.profile.id)}">
-<input id="pr" placeholder="Rank" value="${esc(D.profile.rank||'')}">
+<label>Rank</label><select id="pr">${RANKS.map(r=>`<option ${String(D.profile.rank||'').toLowerCase().includes(r.toLowerCase())?'selected':''}>${r}</option>`).join('')}</select>
 <button class="btn g" style="width:100%" onclick="saveProfile()">💾 सेव करें</button>
 <div class="small">${COMPANY} (फिक्स रहेगा) | 💾 जगह: ${(JSON.stringify(D).length/1024).toFixed(1)} KB</div></div>`:''}
 <div class="card"><h3>🔥 ${mot}</h3><div class="srch"><input id="hsq" placeholder="🔍 नाम या प्रोडक्ट सर्च करें" oninput="homeSearch(this.value)"><button onclick="document.getElementById('hsq').value='';homeSearch('')">✖</button></div><div id="hs"></div></div>
@@ -325,7 +367,9 @@ function analysis(){return `<div class="card"><h3>📊 एनालिसिस<
 <button class="btn" onclick="copy(JSON.stringify(D))">📋 बैकअप कॉपी करें (सारा डेटा)</button>
 <button class="btn o" onclick="restore()">📂 बैकअप वापस डालें</button>
 <button class="btn r" onclick="if(confirm('सारा डेटा डिलीट?')&&confirm('पक्का?')){localStorage.removeItem('ytm2');location.reload()}">🗑️ सारा डेटा डिलीट</button></div>`}
-function restore(){let s=prompt('बैकअप पेस्ट करें');if(s){try{D=JSON.parse(s);['profile','dreams','goals','custom'].forEach(k=>{if(!D[k])D[k]=seed[k]});D.custom.forEach(c=>{if(!c.fields)c.fields=['शीर्षक','नोट']});save();render();alert('हो गया ✅')}catch(e){alert('गलत बैकअप')}}}
+function restore(){let s=prompt('बैकअप पेस्ट करें');if(s){try{D=JSON.parse(s);['profile','dreams','goals','custom'].forEach(k=>{if(!D[k])D[k]=seed[k]});
+D.custom.forEach(c=>{if(!c.fields)c.fields=['शीर्षक','नोट'];if(c.home===undefined)c.home=/रैंक|rank|ट्रिप|trip/i.test(c.title)});
+save();render();alert('हो गया ✅')}catch(e){alert('गलत बैकअप')}}}
 function render(){head();tabs();let h='';
 if(cur=='home')h=home();else if(cur=='dreams')h=dreamsPage();else if(cur=='goals')h=goalsPage();
 else if(cur=='newpage')h=newPage();else if(cur=='order')h=order();else if(cur=='retail')h=retail();
