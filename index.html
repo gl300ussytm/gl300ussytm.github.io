@@ -40,6 +40,11 @@ const COMPANY="YTM INDIA | ग्रेट लीडर उड़ान सक�
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const today=()=>new Date().toISOString().slice(0,10);
 const daysLeft=d=>d?Math.ceil((new Date(d)-new Date(today()))/864e5):null;
+function remain(d){if(!d)return'';let n=daysLeft(d);
+if(n<0)return'🔴 तारीख निकल गई, '+(-n)+' दिन ऊपर हो गए';
+let y=Math.floor(n/365),m=Math.floor((n%365)/30),dd=n-y*365-m*30;
+let s=(y?y+' साल ':'')+(m?m+' महीने ':'')+(dd?dd+' दिन':'');
+return'🎯 '+d+' तक<br>📅 '+n+' दिन बचे हैं<br>📅 '+(s||'आज ही')+' बचे हैं'}
 let seed={profile:{name:"Abhimanyu Vishwas",id:"GL300",rank:"GOLD LEADER"},list:[],invites:[],
 followups:[{name:"Bhagat ji",mobile:"8349686614",by:"Ab",result:"जुड़ गया",note:"डॉक्टर प्रसनजीत सर को पेमेंट देंगे आधार कार्ड देंगे आईडी एक्टिव करेंगे नेपाल जाएंगे",date:"2026-12-29",next:"2026-12-29",nextTime:"10:00",shown:"प्लान दिखाया"}],
 team:[{name:"Aalomati ray",id:"YTM171779",mobile:"7354379210",side:"Left",rank:"pearl",status:"Active",la:56,ra:245,leader:"Abhimanyu"},{name:"Ghnsyam kushwah",mobile:"9977716694",side:"Left",rank:"silver",status:"Active",la:0,ra:0,leader:"Alomati ray"}],
@@ -97,7 +102,7 @@ ${m?`<a href="tel:${m}"><button class="btn">📞 कॉल</button></a>`:''}
 ${o.link?`<a target="_blank" href="${esc(o.link)}"><button class="btn o">▶️ खोलें</button></a>`:''}
 <button class="btn o" onclick="edit=${i};render()">✏️ एडिट</button>
 <button class="btn r" onclick="del('${k}',${i})">🗑️ डिलीट</button>`}
-function quick(k,i,o){return `<span class="quick"><button title="कॉपी" onclick="copy(txt(D['${k}'][${i}]))">📋</button><button title="WhatsApp" onclick="wa(txt(D['${k}'][${i}]),'${o.mobile||''}')">💬</button><button title="सेव" onclick="save();alert('सेव हो गया ✅')">💾</button></span>`}
+function quick(k,i,o){return `<span class="quick"><button title="कॉपी" onclick="copy(txt(D['${k}'][${i}]))">📋</button><button title="WhatsApp" onclick="wa(txt(D['${k}'][${i}]),'${o.mobile||''}')">💬</button></span>`}
 function del(k,i){if(confirm('डिलीट करें?')){D[k].splice(i,1);save();render()}}
 function delAll(k){if(confirm('पूरा डिलीट करें?')&&confirm('पक्का?')){D[k]=[];save();render()}}
 function form(k){let o=edit>=0?D[k][edit]:{};return `<div class="card"><h3>${P[k].t}</h3>
@@ -126,7 +131,7 @@ ${k=='products'?`<div class="big ${o.stock<=2?'low':''}">${o.stock}<small>स्
 ${k=='followups'?`<div class="red">🔁 कुल ${fuCount(o.name,o.mobile)} बार फॉलोअप किया गया${o.by?' | 👑 लीडर: '+esc(o.by):''}</div>`:''}
 ${k=='products'?`<div class="${o.stock<=2?'red':''}">DP ₹${o.dp} | MRP ₹${o.mrp} | BV ${o.bv}<br>कुल DP ₹${o.stock*o.dp} | कुल MRP ₹${o.stock*o.mrp} | कुल BV ${o.stock*o.bv}</div>
 <button class="btn g" onclick="stock(${i},1)">+1</button><button class="btn g" onclick="stock(${i},5)">+5</button><button class="btn g" onclick="stock(${i},10)">+10</button><button class="btn o" onclick="stock(${i},-1)">-1</button>
-<span class="quick"><button onclick="copy(txt(D.products[${i}]))">📋</button><button onclick="wa(txt(D.products[${i}]))">💬</button><button onclick="save();alert('सेव हो गया ✅')">💾</button></span>`:''}
+<span class="quick"><button onclick="copy(txt(D.products[${i}]))">📋</button><button onclick="wa(txt(D.products[${i}]))">💬</button></span>`:''}
 <div class="small">${esc(txt(o)).replace(/\n/g,'<br>')}</div>
 ${k=='list'?`<button class="btn" onclick="toInvite(${i})">➡️ इनवाइट में भेजें</button>`:''}${btns(k,i,o)}</div>`).join(''):'<p>कुछ नहीं मिला</p>'}
 function renderList(k){let arr=D[k].map((o,i)=>[o,i]).filter(([o])=>txt(o).toLowerCase().includes(query.toLowerCase()));$('lst').innerHTML=items(k,arr)}
@@ -165,7 +170,7 @@ ${srch('🔍 सर्च','render()')}
 <button class="btn o" onclick="addField(${i})">➕ इसमें नया बॉक्स जोड़ें</button>
 <button class="btn r" onclick="if(confirm('ये पेज हटाएँ?')){D.custom.splice(${i},1);save();go('home')}">🗑️ पेज हटाएँ</button>
 ${c.items.map((x,j)=>[x,j]).filter(([x])=>txt(x).toLowerCase().includes(query.toLowerCase())).map(([x,j])=>`<div class="item">
-<span class="quick"><button onclick="copy(txt(D.custom[${i}].items[${j}]))">📋</button><button onclick="wa(txt(D.custom[${i}].items[${j}]))">💬</button><button onclick="save();alert('सेव हो गया ✅')">💾</button></span>
+<span class="quick"><button onclick="copy(txt(D.custom[${i}].items[${j}]))">📋</button><button onclick="wa(txt(D.custom[${i}].items[${j}]))">💬</button></span>
 <div>${esc(txt(x)).replace(/\n/g,'<br>')}</div>
 <button class="btn gr" onclick="copy(txt(D.custom[${i}].items[${j}]))">📋 कॉपी</button>
 <button class="btn g" onclick="wa(txt(D.custom[${i}].items[${j}]))">💬 WhatsApp</button>
@@ -178,20 +183,20 @@ function dreamsPage(){let o=edit>=0?D.dreams[edit]:{};
 return `<div class="card dream"><h3>🌟 मेरा सपना लिखिए</h3>
 <input id="dt" placeholder="सपने का नाम, जैसे अपना घर" value="${esc(o.title||'')}">
 <textarea id="dn" rows="5" placeholder="यहाँ अपना सपना अपने शब्दों में लिखिए, जितना बड़ा चाहें...">${esc(o.note||'')}</textarea>
-<label>कब तक पूरा करना है</label><input id="dd" type="date" value="${o.date||''}">
+<label>कब तक पूरा करना है (खाली छोड़ सकते हैं)</label><input id="dd" type="date" value="${o.date||''}">
 <label>📷 गैलरी से फोटो लगाइए</label><input type="file" accept="image/*" onchange="pickPhoto(this)"><div id="prev">${o.photo?`<img class="ph" src="${o.photo}">`:''}</div>
 <button class="btn g" style="width:100%;font-size:18px" onclick="saveDream()">💾 सपना सेव करें</button></div>
 <div class="card"><button class="btn gr" onclick="copy(dreamText())">📋 सभी सपने कॉपी</button>
 <button class="btn g" onclick="wa(dreamText())">💬 WhatsApp</button>
 ${D.dreams.map((d,i)=>`<div class="item dream"><b>🌟 ${esc(d.title)}</b>
 ${d.photo?`<img class="ph" src="${d.photo}">`:''}<div>${esc(d.note||'').replace(/\n/g,'<br>')}</div>
-<div class="small">${d.date?'🎯 '+d.date+' तक | '+daysLeft(d.date)+' दिन बचे':''}</div>
+<div class="small">${d.start?'🌱 शुरुआत: '+d.start+' | सपना देखे '+(-daysLeft(d.start))+' दिन हो गए<br>':''}${remain(d.date)}</div>
 <button class="btn gr" onclick="copy(txt(D.dreams[${i}]))">📋 कॉपी</button>
 <button class="btn o" onclick="edit=${i};tempPhoto='';render()">✏️ एडिट</button>
 <button class="btn r" onclick="del('dreams',${i})">🗑️ डिलीट</button></div>`).join('')||'<p>अभी कोई सपना नहीं लिखा। ऊपर पहला सपना लिखिए ✍️</p>'}</div>`}
-function saveDream(){let o={title:$('dt').value,note:$('dn').value,date:$('dd').value,photo:tempPhoto||(edit>=0?D.dreams[edit].photo:'')};
+function saveDream(){let o={title:$('dt').value,note:$('dn').value,date:$('dd').value,start:edit>=0&&D.dreams[edit].start?D.dreams[edit].start:today(),photo:tempPhoto||(edit>=0?D.dreams[edit].photo:'')};
 if(edit>=0)D.dreams[edit]=o;else D.dreams.unshift(o);edit=-1;tempPhoto='';save();render();alert('सपना सेव हो गया 🌟')}
-function dreamText(){return COMPANY+'\n'+D.profile.name+' के सपने 🌟\n'+D.dreams.map(d=>'🌟 '+d.title+'\n'+(d.note||'')+(d.date?'\n'+d.date+' तक':'')).join('\n---\n')}
+function dreamText(){return COMPANY+'\n'+D.profile.name+' के सपने 🌟\n'+D.dreams.map(d=>'🌟 '+d.title+'\n'+(d.note||'')+(d.date?'\n'+d.date+' तक, '+daysLeft(d.date)+' दिन बचे':'')).join('\n---\n')}
 const PERIODS=['3 महीने','6 महीने','1 साल','3 साल'];
 const GTYPES=['🏆 रैंक','✈️ ट्रिप','💰 इनकम','👑 लीडर','👥 टीम','📩 इनवाइट','🛒 रिटेल इनकम','✍️ हाथ से'];
 function goalNow(g){if(g.type=='👥 टीम')return D.team.length;if(g.type=='📩 इनवाइट')return D.invites.length;
@@ -199,8 +204,9 @@ if(g.type=='🛒 रिटेल इनकम')return D.retail.reduce((s,r)=>s+r
 function goalCard(g,i){let now=goalNow(g),pc=g.target?Math.min(100,Math.round(now/g.target*100)):0,dl=daysLeft(g.date),baki=Math.max(0,(g.target||0)-now);
 let msg=pc>=100?'🎉 पूरा हो गया! बधाई हो!':dl!=null&&dl<0?'🔴 तारीख निकल गई, '+baki+' बाकी है':dl!=null&&dl>0?'रोज़ '+(baki/dl).toFixed(1)+' करना पड़ेगा':'';
 return `<div class="item"><b>${esc(g.type)} : ${esc(g.title)}</b>
-<div>${now} / ${g.target} = <b>${pc}%</b> ${dl!=null?'| '+dl+' दिन बचे':''}</div>
+<div>${now} / ${g.target} = <b>${pc}%</b></div>
 <div class="bar"><i class="${pc<40?'low':''}" style="width:${pc}%"></i></div>
+<div class="small">${remain(g.date)}</div>
 <div class="${pc>=100?'green':pc<40?'red':''}">${msg}</div>
 ${g.photo?`<img class="ph" src="${g.photo}">`:''}
 <button class="btn gr" onclick="copy(txt(D.goals[${i}]))">📋 कॉपी</button>
@@ -242,7 +248,7 @@ return `${editProfile?`<div class="card"><input id="pn" placeholder="पूर�
 <div class="small">${COMPANY} (फिक्स रहेगा) | 💾 जगह: ${(JSON.stringify(D).length/1024).toFixed(1)} KB</div></div>`:''}
 <div class="card"><h3>🔥 ${mot}</h3><div class="srch"><input id="hsq" placeholder="🔍 नाम या प्रोडक्ट सर्च करें" oninput="homeSearch(this.value)"><button onclick="document.getElementById('hsq').value='';homeSearch('')">✖</button></div><div id="hs"></div></div>
 ${due.length?`<div class="card"><h3>📌 आज का काम</h3>${due.map(d=>`<div class="item">${esc(d)}</div>`).join('')}</div>`:''}
-${D.dreams.length?`<div class="card dream" onclick="go('dreams')"><h3>🌟 मेरा सपना</h3><b>${esc(D.dreams[0].title)}</b><div>${esc(D.dreams[0].note||'')}</div></div>`:''}
+${D.dreams.length?`<div class="card dream" onclick="go('dreams')"><h3>🌟 मेरा सपना</h3><b>${esc(D.dreams[0].title)}</b><div>${esc(D.dreams[0].note||'')}</div><div class="small">${remain(D.dreams[0].date)}</div></div>`:''}
 ${D.goals.length?`<div class="card" onclick="go('goals')"><h3>🎯 गोल एनालिसिस</h3>${goalAnalysis()}</div>`:''}
 <div class="grid">
 <div class="stat" onclick="go('team')">👥 टीम<br><b>${D.team.length}</b></div>
@@ -268,7 +274,7 @@ ${D.products.map((p,i)=>[p,i]).filter(([p])=>p.name.toLowerCase().includes(query
 <button class="btn o" onclick="oq(${i},-1)">➖1</button>
 <input class="qtyin" type="number" value="${orderQty[i]||0}" onchange="orderQty[${i}]=Math.max(0,+this.value||0);render()">
 <button class="btn g" onclick="oq(${i},1)">+1</button><button class="btn g" onclick="oq(${i},5)">+5</button><button class="btn g" onclick="oq(${i},10)">+10</button>
-<span class="quick"><button onclick="copy(txt(D.products[${i}]))">📋</button><button onclick="wa(txt(D.products[${i}]))">💬</button><button onclick="save();alert('सेव हो गया ✅')">💾</button></span></div>`).join('')}
+<span class="quick"><button onclick="copy(txt(D.products[${i}]))">📋</button><button onclick="wa(txt(D.products[${i}]))">💬</button></span></div>`).join('')}
 <button class="btn gr" onclick="copy(orderText())">📋 ऑर्डर कॉपी</button>
 <button class="btn g" onclick="wa(orderText())">💬 WhatsApp ऑर्डर</button>
 <button class="btn" onclick="saveOrder()">💾 सेव करें (स्टॉक बढ़ेगा)</button>
@@ -292,7 +298,7 @@ return `<div class="card"><h3>💰 रिटेल</h3><div>आज मुना�
 <button class="btn gr" onclick="copy(D.retail.map(txt).join('\\n---\\n'))">📋 सभी कॉपी</button>
 <button class="btn r" onclick="delAll('retail')">🗑️ पूरा डिलीट</button>
 ${D.retail.map((r,i)=>[r,i]).filter(([r])=>txt(r).toLowerCase().includes(query.toLowerCase())).map(([r,i])=>`<div class="item">
-<span class="quick"><button onclick="copy(txt(D.retail[${i}]))">📋</button><button onclick="wa(txt(D.retail[${i}]),'${r.mobile||''}')">💬</button><button onclick="save();alert('सेव हो गया ✅')">💾</button></span>
+<span class="quick"><button onclick="copy(txt(D.retail[${i}]))">📋</button><button onclick="wa(txt(D.retail[${i}]),'${r.mobile||''}')">💬</button></span>
 <b>${esc(r.product)} x ${r.qty}</b>
 <div class="small">${r.date} | ग्राहक ${esc(r.customer||'')} | बिक्री ₹${r.amount} | <span class="green">मुनाफा ₹${r.profit}</span></div>
 <button class="btn gr" onclick="copy(txt(D.retail[${i}]))">📋 कॉपी</button>
