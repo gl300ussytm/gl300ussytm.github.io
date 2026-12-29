@@ -848,5 +848,38 @@ function patch(){
 setInterval(patch,700);patch();
 })();
 </script>
+<script>
+(function(){
+function el(id){return document.getElementById(id)}
+var RANKS=['Star','Bronze','Silver','Pearl','Gold','Ruby','Diamond'];
+function fix(){
+ /* Rank सूची, टीम पेज */
+ document.querySelectorAll('input[placeholder*="Rank"]').forEach(function(inp){
+  var sel=document.createElement('select');sel.id=inp.id;sel.className=inp.className;
+  sel.innerHTML='<option value="">👑 Rank चुनें</option>'+RANKS.map(function(r){return '<option>'+r+'</option>'}).join('');
+  inp.replaceWith(sel);
+ });
+ /* सेव बटन हर पेज में दिखाओ */
+ document.querySelectorAll('button').forEach(function(b){
+  var t=b.innerText.trim();
+  if(t.indexOf('सेव')>-1){b.style.display='inline-block';b.style.visibility='visible'}
+  /* शब्द वाले बटन छोटे आइकॉन */
+  var map={'📞 कॉल':'📞','कॉल':'📞','📋 कॉपी':'📋','कॉपी':'📋','📲 भेजें':'📲','भेजें':'📲','🗑️ डिलीट':'🗑️','डिलीट':'🗑️','एडिट':'✏️'};
+  if(map[t])b.innerText=map[t];
+  /* पुराना नीचे वाला एडिट हटाओ, गोल नारंगी ✏️ रहेगा */
+  if(t==='एडिट'||t==='✏️ एडिट')b.style.display='none';
+ });
+ document.querySelectorAll('[id^="admin"]').forEach(function(d){d.style.display='block'});
+ /* सारा स्टॉक बटन ऊपर लाओ */
+ document.querySelectorAll('button').forEach(function(b){
+  if(b.innerText.indexOf('सारा स्टॉक')>-1&&!b.dataset.glTop){
+   b.dataset.glTop=1;var card=b.closest('.card');
+   if(card){var h=card.querySelector('h2');if(h)h.after(b)}
+  }
+ });
+}
+setInterval(fix,700);fix();
+})();
+</script>
 </body>
 </html>
