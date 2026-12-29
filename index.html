@@ -726,5 +726,127 @@ save();draw();
 };
 })();
 </script>
+<script>
+(function(){
+var RANKS=['Star','Bronze','Silver','Pearl','Gold','Ruby','Diamond'];
+var st=document.createElement('style');
+st.innerHTML='.btn,.clearBtn{width:auto!important;display:inline-block;padding:7px 12px;font-size:13px;border-radius:20px;margin:3px 2px}.editBtn,.delBtn,.greenBtn,.blueBtn,.waBtn{min-width:32px;height:32px;padding:0 6px;border-radius:16px;font-size:14px}';
+document.head.appendChild(st);
+function el(id){return document.getElementById(id)}
+function toast2(m){if(typeof toast==='function')toast(m)}
+window.renderStorage=function(){var s=storageInfo();var b=el('storageBox');if(!b)return;var card=b.closest('.card');if(card){card.style.padding='5px 9px';var h=card.querySelector('h2');if(h)h.style.display='none'}b.innerHTML='<span style="font-size:12px;font-weight:800">💾 जगह: '+s.usedMB.toFixed(2)+' MB भरी | '+s.freeMB.toFixed(2)+' MB खाली | '+s.totalMB.toFixed(2)+' MB ('+s.percent.toFixed(1)+'%)</span><div style="height:5px;background:#ddd;border-radius:3px;margin-top:3px"><div style="height:5px;background:#198754;border-radius:3px;width:'+s.percent.toFixed(1)+'%"></div></div>'};
+var mr=el('mRank');
+if(mr&&mr.tagName==='INPUT'){var sel=document.createElement('select');sel.id='mRank';sel.innerHTML='<option value="">👑 Rank चुनें</option>'+RANKS.map(function(r){return '<option>'+r+'</option>'}).join('');mr.replaceWith(sel)}
+window.glRank=function(i){var m=members[i];var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;display:flex;align-items:center;justify-content:center';d.innerHTML='<div style="background:#fff;padding:16px;border-radius:12px;width:85%;max-width:320px"><b>👑 '+m.name+' - Rank चुनें</b><select id="glRankSel" style="width:100%;padding:10px;margin:10px 0;border:1px solid #999;border-radius:9px"><option value="">Rank चुनें</option>'+RANKS.map(function(r){return '<option'+(m.rank===r?' selected':'')+'>'+r+'</option>'}).join('')+'</select><div style="display:flex;gap:8px"><button id="glRankSave" style="flex:1;background:#198754;color:#fff;border:0;padding:10px;border-radius:9px;font-weight:800">💾 सेव</button><button id="glRankCancel" style="flex:1;background:#eee;border:0;padding:10px;border-radius:9px;font-weight:800">बंद करें</button></div></div>';document.body.appendChild(d);d.querySelector('#glRankCancel').onclick=function(){d.remove()};d.querySelector('#glRankSave').onclick=function(){m.rank=d.querySelector('#glRankSel').value;save('members');d.remove();render();toast2('✅ Rank सेव हो गया')}};
+window.glEditTrack=function(key,i){var a=arr(key)[i];var n=prompt('नाम',a.name);if(n===null)return;a.name=n;a.mobile=prompt('मोबाइल',a.mobile||'')||'';a.result=prompt('रिजल्ट',a.result||'')||'';a.note=prompt('वार्तालाप / नोट',a.note||'')||'';save(key);render();toast2('✅ सेव हो गया')};
+window.glEditPAR=function(i){var p=pars[i];var a=prompt('Planning',p.plan||'');if(a===null)return;p.plan=a;p.action=prompt('Action',p.action||'')||'';p.report=prompt('Reporting',p.report||'')||'';save('pars');render();toast2('✅ PAR सेव हो गई')};
+window.glCopyPAR=function(i){var p=pars[i];copyText('*GL300 USS - PAR*\n*'+p.type+' - '+p.date+'*\n*Planning:* '+p.plan+'\n*Action:* '+p.action+'\n*Reporting:* '+p.report)};
+window.glCopyItem=function(kind,i){
+ if(kind==='train'){var x=trains[i];copyText('*🎓 ट्रेनिंग*\n'+x.title+'\n'+(x.note||'')+'\n'+(x.link||''))}
+ if(kind==='meet'){var x=meetings[i];copyText('*🎥 Zoom मीटिंग*\n'+x.title+'\nतारीख: '+(x.date||'')+' '+(x.time||'')+'\n'+(x.link||''))}
+ if(kind==='travel'){var x=travels[i];copyText('*🚆 यात्रा*\n'+x.place+'\nतारीख: '+(x.date||'')+' '+(x.time||'')+'\n'+(x.note||''))}
+};
+window.glEditItem=function(kind,i){
+ if(kind==='train'){var x=trains[i];var n=prompt('ट्रेनिंग का नाम',x.title);if(n===null)return;x.title=n;x.link=prompt('लिंक',x.link||'')||'';x.note=prompt('नोट',x.note||'')||'';save('trains')}
+ if(kind==='meet'){var x=meetings[i];var n=prompt('मीटिंग का नाम',x.title);if(n===null)return;x.title=n;x.link=prompt('Zoom लिंक',x.link||'')||'';x.date=prompt('तारीख',x.date||'')||'';x.time=prompt('समय',x.time||'')||'';save('meetings')}
+ if(kind==='travel'){var x=travels[i];var n=prompt('कहाँ जाना है',x.place);if(n===null)return;x.place=n;x.date=prompt('तारीख',x.date||'')||'';x.time=prompt('समय',x.time||'')||'';x.note=prompt('नोट',x.note||'')||'';save('travels')}
+ render();toast2('✅ सेव हो गया');
+};
+window.glCopyAll=function(kind){
+ if(kind==='train')copyText('*GL300 USS - ट्रेनिंग*\n'+trains.map(function(x,i){return (i+1)+'. '+x.title+' '+(x.link||'')}).join('\n'));
+ if(kind==='meet')copyText('*GL300 USS - Zoom मीटिंग*\n'+meetings.map(function(x,i){return (i+1)+'. '+x.title+' '+(x.date||'')+' '+(x.time||'')+' '+(x.link||'')}).join('\n'));
+ if(kind==='travel')copyText('*GL300 USS - यात्रा*\n'+travels.map(function(x,i){return (i+1)+'. '+x.place+' '+(x.date||'')+' '+(x.time||'')}).join('\n'));
+};
+window.glStockAll=function(){
+ var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;overflow:auto;padding:16px';
+ d.innerHTML='<div style="background:#fff;padding:16px;border-radius:12px;max-width:420px;margin:auto"><b>🌿 सारा स्टॉक एक साथ बदलें</b>'+prods.map(function(p,i){return '<div style="display:flex;gap:8px;align-items:center;margin:8px 0"><span style="flex:1">'+p.name+'</span><input id="glSt'+i+'" type="number" value="'+p.stock+'" style="width:80px;padding:8px;border:1px solid #999;border-radius:8px"></div>'}).join('')+'<div style="display:flex;gap:8px"><button id="glStSave" style="flex:1;background:#198754;color:#fff;border:0;padding:11px;border-radius:9px;font-weight:800">💾 सब सेव</button><button id="glStCancel" style="flex:1;background:#eee;border:0;padding:11px;border-radius:9px;font-weight:800">बंद करें</button></div></div>';
+ document.body.appendChild(d);
+ d.querySelector('#glStCancel').onclick=function(){d.remove()};
+ d.querySelector('#glStSave').onclick=function(){prods.forEach(function(p,i){p.stock=Number(d.querySelector('#glSt'+i).value)||0});save('prods');d.remove();render();toast2('✅ सारा स्टॉक सेव हो गया')};
+};
+var goals=[];try{goals=JSON.parse(localStorage.getItem('ytm_goals')||'[]')}catch(e){}
+var editI=-1;
+function saveG(){localStorage.setItem('ytm_goals',JSON.stringify(goals))}
+var nav=document.querySelector('nav');
+if(nav&&!el('goal')){var gb=document.createElement('button');gb.innerText='🎯 लक्ष्य';gb.onclick=function(){show('goal',this)};nav.appendChild(gb)}
+if(!el('goal')){
+ var page=document.createElement('div');page.id='goal';page.className='page hidden';
+ page.innerHTML='<div class="card"><h2>🎯 मेरा लक्ष्य / गोल</h2>'
+ +'<select id="gPeriod"><option>3 महीने का गोल</option><option>1 साल का गोल</option><option>3 साल का गोल</option></select>'
+ +'<select id="gType"><option>👑 Rank</option><option>💰 आमदनी</option><option>👥 टीम मेंबर</option><option>📩 इनवाइट</option><option>🌿 प्रोडक्ट बिक्री</option><option>🚗 गाड़ी-घर / सपना</option><option>✍️ और कुछ</option></select>'
+ +'<input id="gTitle" placeholder="गोल लिखें - जैसे Gold Rank / 100 मेंबर">'
+ +'<input id="gTarget" type="number" placeholder="कितना चाहिए - संख्या में, जैसे 100">'
+ +'<input id="gNow" type="number" placeholder="अभी कितना है - जैसे 20">'
+ +'<label class="small">किस तारीख तक:</label><input id="gDate" type="date">'
+ +'<input id="gWhy" placeholder="क्यों चाहिए - एक लाइन">'
+ +'<button class="btn btn2" id="gSave">💾 गोल सेव करें</button> <button class="btn" id="gCopyAll">📋 सभी गोल कॉपी</button></div>'
+ +'<div class="card"><h2>मेरे गोल</h2><div id="gList"></div></div>';
+ el('appBox').appendChild(page);
+}
+function nowOf(g){if(g.type.indexOf('टीम')>-1)return members.length;if(g.type.indexOf('इनवाइट')>-1)return invites.length;return Number(g.now)||0}
+function goalText(g){var n=nowOf(g),tg=Number(g.target)||0,pc=tg?Math.min(100,Math.round(n/tg*100)):0;return '🎯 *'+g.period+'*\n'+g.type+': '+g.title+'\nअभी '+n+' / '+tg+' ('+pc+'%)\nतारीख तक: '+(g.date||'-')+'\nक्यों: '+(g.why||'-')}
+function drawG(){
+ var colors={'3 महीने का गोल':'#198754','1 साल का गोल':'#0b5ed7','3 साल का गोल':'#7b1fa2'};
+ var icons={'3 महीने का गोल':'🟢','1 साल का गोल':'🔵','3 साल का गोल':'🟣'};
+ if(!goals.length){el('gList').innerHTML='<p class="small">अभी कोई गोल नहीं है। ऊपर पहला गोल सेव करें।</p>';return}
+ el('gList').innerHTML=goals.map(function(g,i){
+  var n=nowOf(g),tg=Number(g.target)||0,pc=tg?Math.min(100,Math.round(n/tg*100)):0;
+  var left=Math.max(0,tg-n),days='',perDay='';
+  if(g.date){var d=Math.ceil((new Date(g.date)-new Date())/86400000);days=d>=0?d+' दिन बचे':'तारीख निकल गई';if(d>0&&left>0)perDay=' | रोज़ '+(left/d).toFixed(1)+' करना है'}
+  var today=new Date().toISOString().slice(0,10);
+  return '<div class="member" style="display:block;border-left:6px solid '+colors[g.period]+'"><b>'+icons[g.period]+' '+g.period+': '+g.type+'</b><br><b>'+g.title+'</b>'
+  +'<div style="height:8px;background:#ddd;border-radius:4px;margin:6px 0"><div style="height:8px;border-radius:4px;background:'+colors[g.period]+';width:'+pc+'%"></div></div>'
+  +'<span class="small">'+pc+'% पूरा | अभी '+n+' / '+tg+' | बचा '+left+' | '+days+perDay+(g.why?'<br>क्यों: '+g.why:'')+(g.streak?'<br>🔥 लगातार '+g.streak+' दिन काम किया':'')+'</span>'
+  +'<div><button class="greenBtn" data-g="tick" data-i="'+i+'">'+(g.lastTick===today?'✅ आज हो गया':'✓ आज काम किया')+'</button> <button class="blueBtn" data-g="copy" data-i="'+i+'">📋</button> <button class="editBtn" data-g="edit" data-i="'+i+'">✏️</button> <button class="delBtn" data-g="del" data-i="'+i+'">🗑️</button></div></div>';
+ }).join('');
+}
+if(el('gSave')){
+ el('gSave').onclick=function(){
+  var g={period:el('gPeriod').value,type:el('gType').value,title:el('gTitle').value.trim(),target:el('gTarget').value,now:el('gNow').value,date:el('gDate').value,why:el('gWhy').value.trim(),streak:0,lastTick:''};
+  if(!g.title){alert('गोल लिखें');return}
+  if(editI>-1){g.streak=goals[editI].streak||0;g.lastTick=goals[editI].lastTick||'';goals[editI]=g;editI=-1;el('gSave').innerText='💾 गोल सेव करें'}else goals.push(g);
+  saveG();drawG();toast2('✅ गोल सेव हो गया');el('gTitle').value='';el('gTarget').value='';el('gNow').value='';el('gWhy').value='';
+ };
+ el('gCopyAll').onclick=function(){copyText('*GL300 USS - मेरे लक्ष्य*\n\n'+goals.map(goalText).join('\n----------------\n'))};
+ el('gList').onclick=function(e){var b=e.target.closest('button');if(!b)return;var i=Number(b.dataset.i),a=b.dataset.g,g=goals[i];
+  if(a==='copy')copyText(goalText(g));
+  if(a==='del'&&confirm('ये गोल डिलीट करें?')){goals.splice(i,1);saveG();drawG()}
+  if(a==='edit'){editI=i;el('gPeriod').value=g.period;el('gType').value=g.type;el('gTitle').value=g.title;el('gTarget').value=g.target;el('gNow').value=g.now;el('gDate').value=g.date;el('gWhy').value=g.why;el('gSave').innerText='💾 बदलाव सेव करें';window.scrollTo(0,0)}
+  if(a==='tick'){var today=new Date().toISOString().slice(0,10);if(g.lastTick===today)return;var y=new Date(Date.now()-86400000).toISOString().slice(0,10);g.streak=(g.lastTick===y?(g.streak||0)+1:1);g.lastTick=today;saveG();drawG();toast2('🔥 बहुत बढ़िया')}
+ };
+ drawG();
+}
+function addBtns(listId,make){
+ var box=el(listId);if(!box)return;
+ box.querySelectorAll('.member').forEach(function(m,i){
+  if(m.dataset.glDone)return;m.dataset.glDone=1;
+  var html=make(i);if(!html)return;
+  var d=document.createElement('span');d.innerHTML=html;
+  var del=m.querySelector('.delBtn');
+  if(del)del.before(d);else m.appendChild(d);
+ });
+}
+function patch(){
+ if(typeof renderStorage==='function')renderStorage();
+ addBtns('leaderList',function(i){return '<button class="editBtn" style="border-radius:50%" onclick="glRank('+i+')">✏️</button>'});
+ addBtns('invList',function(i){return '<button class="editBtn" onclick="glEditTrack(\'invites\','+i+')">✏️</button>'});
+ addBtns('folList',function(i){return '<button class="editBtn" onclick="glEditTrack(\'followups\','+i+')">✏️</button>'});
+ addBtns('parList',function(i){return '<button class="blueBtn" onclick="glCopyPAR('+i+')">📋</button><button class="editBtn" onclick="glEditPAR('+i+')">✏️</button>'});
+ addBtns('trainList',function(i){return '<button class="blueBtn" onclick="glCopyItem(\'train\','+i+')">📋</button><button class="editBtn" onclick="glEditItem(\'train\','+i+')">✏️</button>'});
+ addBtns('meetList',function(i){return '<button class="blueBtn" onclick="glCopyItem(\'meet\','+i+')">📋</button><button class="editBtn" onclick="glEditItem(\'meet\','+i+')">✏️</button>'});
+ addBtns('travelList',function(i){return '<button class="blueBtn" onclick="glCopyItem(\'travel\','+i+')">📋</button><button class="editBtn" onclick="glEditItem(\'travel\','+i+')">✏️</button>'});
+ [['training','train'],['meeting','meet'],['travel','travel']].forEach(function(x){
+  var pg=el(x[0]);if(pg&&!pg.dataset.glCopyAll){pg.dataset.glCopyAll=1;var b=document.createElement('button');b.className='btn';b.innerText='📋 सभी कॉपी';b.onclick=function(){glCopyAll(x[1])};var card=pg.querySelector('.card');if(card)card.appendChild(b)}
+ });
+ var pp=el('product');
+ if(pp&&!pp.dataset.glStock){pp.dataset.glStock=1;var b2=document.createElement('button');b2.className='btn';b2.innerText='✏️ सारा स्टॉक एक साथ';b2.onclick=glStockAll;var c2=pp.querySelector('.card');if(c2)c2.appendChild(b2)}
+ document.querySelectorAll('#lstPage button').forEach(function(b){
+  var map={'एडिट':'✏️','कॉपी':'📋','हटाएँ':'🗑️','आगे बढ़ाएँ':'➡️'};
+  if(map[b.innerText.trim()])b.innerText=map[b.innerText.trim()];
+ });
+}
+setInterval(patch,700);patch();
+})();
+</script>
 </body>
 </html>
