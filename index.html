@@ -83,6 +83,13 @@ function txt(o){return Object.entries(o).filter(([k,v])=>v!==''&&v!=null&&k!='ph
 function copy(s){navigator.clipboard.writeText(s).then(()=>alert('कॉपी हो गया ✅'))}
 function wa(s,m=''){window.open('https://wa.me/'+(m?'91'+String(m).replace(/\D/g,'').slice(-10):'')+'?text='+encodeURIComponent(s))}
 function srch(ph,fn){return `<div class="srch"><input placeholder="${ph}" value="${esc(query)}" oninput="query=this.value;${fn}"><button onclick="query='';render()">✖</button></div>`}
+async function pickContact(k){
+if(!navigator.contacts||!navigator.contacts.select){alert('इस फोन/ब्राउजर में फोनबुक नहीं खुल रही। Chrome में ऐप खोलकर देखिए');return}
+try{let c=await navigator.contacts.select(['name','tel'],{multiple:false});
+if(c&&c[0]){if($('f_name'))$('f_name').value=(c[0].name&&c[0].name[0])||'';
+if($('f_mobile'))$('f_mobile').value=((c[0].tel&&c[0].tel[0])||'').replace(/\D/g,'').slice(-10);
+if(k=='followups')fuCheck();alert('नाम नंबर आ गया ✅ अब सेव दबाइए')}}
+catch(e){alert('फोनबुक नहीं खुली, इजाजत दीजिए')}}
 function fuCount(name,mobile){return D.followups.filter(x=>(mobile&&x.mobile==mobile)||(name&&x.name&&x.name.toLowerCase()==name.toLowerCase())).length}
 function fuCheck(){let name=$('f_name').value.trim(),mobile=$('f_mobile').value.trim(),box=$('fuinfo');if(!box)return;
 let all=[...D.followups,...D.list,...D.invites,...D.team];
@@ -105,7 +112,9 @@ ${o.link?`<a target="_blank" href="${esc(o.link)}"><button class="btn o">▶️ 
 function quick(k,i,o){return `<span class="quick"><button title="कॉपी" onclick="copy(txt(D['${k}'][${i}]))">📋</button><button title="WhatsApp" onclick="wa(txt(D['${k}'][${i}]),'${o.mobile||''}')">💬</button></span>`}
 function del(k,i){if(confirm('डिलीट करें?')){D[k].splice(i,1);save();render()}}
 function delAll(k){if(confirm('पूरा डिलीट करें?')&&confirm('पक्का?')){D[k]=[];save();render()}}
-function form(k){let o=edit>=0?D[k][edit]:{};return `<div class="card"><h3>${P[k].t}</h3>
+function form(k){let o=edit>=0?D[k][edit]:{};let hasMobile=P[k].f.some(f=>f[0]=='mobile');
+return `<div class="card"><h3>${P[k].t}</h3>
+${hasMobile?`<button class="btn" style="width:100%;font-size:17px" onclick="pickContact('${k}')">📇 फोनबुक से नाम नंबर चुनें</button>`:''}
 ${k=='followups'?'<div id="fuinfo"></div>':''}`+P[k].f.map(([n,l,t,op])=>
 t=='sel'?`<label>${l}</label><select id="f_${n}">${op.map(x=>`<option ${o[n]==x?'selected':''}>${x}</option>`).join('')}</select>`
 :`<input id="f_${n}" type="${t||'text'}" placeholder="${l}" value="${esc(o[n]||'')}" ${k=='followups'&&(n=='name'||n=='mobile')?'oninput="fuCheck()"':''}>`).join('')+
