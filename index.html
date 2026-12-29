@@ -4,23 +4,35 @@
 <title>YTM INDIA Business App</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#eef3ff;color:#123}
-header{background:linear-gradient(135deg,#0b3d91,#1976d2);color:#fff;padding:14px;text-align:center}
+header{background:linear-gradient(135deg,#0b3d91,#1976d2);color:#fff;padding:14px;text-align:center;position:relative}
 header h2{margin:0;font-size:19px}header p{margin:4px 0 0}
+#pencil{position:absolute;right:12px;top:12px;background:#ffffff33;border:0;border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer}
 #tabs{display:flex;overflow-x:auto;background:#fff;position:sticky;top:0;z-index:9;box-shadow:0 2px 6px #0002}
 #tabs button{border:0;background:#fff;padding:12px 13px;white-space:nowrap;font-weight:bold;cursor:pointer}
 #tabs button.on{background:#1976d2;color:#fff}
 main{padding:12px;max-width:800px;margin:auto}.card{background:#fff;border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 2px 8px #0001}
 input,select,textarea{width:100%;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:9px;font-size:16px}
-button.btn{background:#1976d2;color:#fff;border:0;padding:11px 13px;border-radius:9px;margin:4px 2px;font-weight:bold;cursor:pointer}
-button.g{background:#2e9e4f}button.r{background:#d32f2f}button.o{background:#ef7d00}button.gr{background:#607d8b}
+button.btn{background:#e3edfb;color:#0b3d91;border:1px solid #b9d0f2;padding:10px 12px;border-radius:9px;margin:4px 2px;font-weight:bold;cursor:pointer}
+button.g{background:#e2f2e6;color:#1e6b34;border-color:#a9d8b5}button.r{background:#fde7e7;color:#b71c1c;border-color:#f2b8b8}
+button.o{background:#fff1de;color:#9a5600;border-color:#f5cf9e}button.gr{background:#eceff1;color:#37474f;border-color:#cfd8dc}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#fff;border-radius:14px;padding:15px;text-align:center;box-shadow:0 2px 8px #0001;cursor:pointer}
-.stat b{font-size:24px;color:#0b3d91}.item{border:1px solid #dde5f5;border-radius:12px;padding:11px;margin:8px 0;background:#fbfdff}
+.stat b{font-size:24px;color:#0b3d91}.item{border:1px solid #dde5f5;border-radius:12px;padding:11px;margin:8px 0;background:#fbfdff;overflow:hidden}
 .small{font-size:13px;color:#555}.red{color:#d32f2f;font-weight:bold}.green{color:#2e9e4f;font-weight:bold}
 #board{position:sticky;top:45px;z-index:8;background:#0b3d91;color:#fff;border-radius:12px;padding:11px;font-weight:bold;line-height:1.6}
 .bar{height:16px;background:#ddd;border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2e9e4f,#8bc34a)}
 .bar i.low{background:linear-gradient(90deg,#d32f2f,#ef7d00)}
 img.ph{width:100%;border-radius:12px;margin:6px 0}
 .dream{background:linear-gradient(135deg,#fff8e1,#fff);border:2px solid #ffd54f}
+.big{float:right;font-size:38px;font-weight:bold;color:#0b3d91;line-height:1;margin-left:10px;text-align:center}
+.big small{display:block;font-size:11px;color:#555;font-weight:normal}
+.big.low{color:#d32f2f}
+.quick{float:right;margin-left:8px}
+.quick button{background:#fff;border:1px solid #cfd8dc;border-radius:8px;padding:7px 9px;margin:2px;cursor:pointer;font-size:16px}
+.srch{position:relative}
+.srch input{padding-right:52px}
+.srch button{position:absolute;right:8px;top:11px;width:34px;height:34px;border:0;border-radius:50%;background:#eceff1;color:#37474f;font-size:16px;cursor:pointer}
+#fuinfo{background:#fff8e1;border:1px solid #ffd54f;border-radius:10px;padding:9px;margin:6px 0;font-weight:bold;display:none}
+.qtyin{width:72px!important;display:inline-block;text-align:center;font-weight:bold;font-size:18px}
 </style></head><body>
 <header id="head"></header><div id="tabs"></div><main id="app"></main>
 <script>
@@ -39,13 +51,14 @@ let D=JSON.parse(localStorage.getItem('ytm2')||'null')||seed;
 ['profile','dreams','goals','custom'].forEach(k=>{if(!D[k])D[k]=seed[k]});
 D.custom.forEach(c=>{if(!c.fields)c.fields=['शीर्षक','नोट']});
 const save=()=>localStorage.setItem('ytm2',JSON.stringify(D));save();
-function head(){$('head').innerHTML=`<h2>${COMPANY}</h2><p>Admin | ${esc(D.profile.name)} | ID: ${esc(D.profile.id)}</p><p>${esc(D.profile.rank||'')}</p>`}
+let editProfile=false;
+function head(){$('head').innerHTML=`<button id="pencil" onclick="editProfile=!editProfile;go('home')">✏️</button><h2>${COMPANY}</h2><p>Admin | ${esc(D.profile.name)} | ID: ${esc(D.profile.id)}</p><p>${esc(D.profile.rank||'')}</p>`}
 const P={
 list:{t:'📋 लिस्ट',f:[['name','नाम'],['mobile','मोबाइल'],['type','प्रकार','sel',['Hot','Warm','Cold']],['note','नोट']]},
 invites:{t:'📩 इनवाइट',f:[['name','नाम'],['mobile','मोबाइल'],['date','तारीख','date'],['time','समय','time'],['place','जगह/Zoom'],['result','रिजल्ट','sel',['बाकी है','आया','नहीं आया','जुड़ गया']],['note','नोट']]},
-followups:{t:'🔁 फॉलोअप',f:[['name','नाम'],['mobile','मोबाइल'],['by','किसके द्वारा'],['shown','क्या दिखाया'],['result','रिजल्ट'],['date','तारीख','date'],['next','अगली तारीख','date'],['nextTime','समय','time'],['note','नोट']]},
+followups:{t:'🔁 फॉलोअप',f:[['name','नाम'],['mobile','मोबाइल'],['by','लीडर का नाम (जिसने फॉलोअप करवाया)'],['shown','क्या दिखाया'],['result','रिजल्ट'],['date','तारीख','date'],['next','अगली तारीख','date'],['nextTime','समय','time'],['note','नोट']]},
 team:{t:'👥 टीम',f:[['name','नाम'],['id','ID'],['mobile','मोबाइल'],['side','Side','sel',['Left','Right']],['rank','Rank'],['status','Status','sel',['Active','Inactive']],['leader','Leader'],['la','Left Active','number'],['ra','Right Active','number'],['date','जुड़ने की तारीख','date']]},
-training:{t:'🎓 ट्रेनिंग',f:[['title','शीर्षक'],['cat','हिस्सा','sel',['रिजल्ट','मोटिवेशन','ट्रेनिंग','प्रोडक्ट','प्लान','अन्य']],['type','प्रकार','sel',['वीडियो','PDF','ऑडियो','लिंक']],['link','YouTube/Facebook/PDF लिंक'],['trainer','ट्रेनर'],['note','नोट']]},
+training:{t:'🎓 ट्रेनिंग',f:[['title','शीर्षक'],['cat','हिस्सा','sel',['रिजल्ट','मोटिवेशन','ट्रेनिंग','प्रोडक्ट','प्लान','अन्य']],['type','प्रकार','sel',['वीडियो','Zoom','PDF','ऑडियो','लिंक']],['link','YouTube/Facebook/Zoom/PDF लिंक'],['trainer','ट्रेनर'],['note','नोट']]},
 zoom:{t:'🎥 Zoom',f:[['title','मीटिंग नाम'],['link','Zoom लिंक'],['mid','मीटिंग ID'],['pass','पासवर्ड'],['host','होस्ट'],['date','तारीख','date'],['time','समय','time'],['alarm','अलार्म मिनट पहले','number'],['repeat','दोहराएँ','sel',['नहीं','रोज़','हफ्ते में एक बार']]]},
 products:{t:'🌿 प्रोडक्ट',f:[['name','प्रोडक्ट नाम'],['dp','DP','number'],['mrp','MRP','number'],['bv','BV','number'],['stock','स्टॉक','number'],['expiry','एक्सपायरी','date'],['desc','फायदे/नोट']]},
 yatra:{t:'✈️ यात्रा',f:[['place','कहाँ जाना है'],['date','तारीख','date'],['time','समय','time'],['alarm','अलार्म मिनट पहले','number'],['with','किसके साथ'],['vehicle','गाड़ी/साधन'],['expense','खर्चा','number'],['note','नोट']]}
@@ -64,21 +77,37 @@ function go(k){cur=k;edit=-1;query='';tempPhoto='';render();window.scrollTo(0,0)
 function txt(o){return Object.entries(o).filter(([k,v])=>v!==''&&v!=null&&k!='photo').map(([k,v])=>k+': '+v).join('\n')}
 function copy(s){navigator.clipboard.writeText(s).then(()=>alert('कॉपी हो गया ✅'))}
 function wa(s,m=''){window.open('https://wa.me/'+(m?'91'+String(m).replace(/\D/g,'').slice(-10):'')+'?text='+encodeURIComponent(s))}
+function srch(ph,fn){return `<div class="srch"><input placeholder="${ph}" value="${esc(query)}" oninput="query=this.value;${fn}"><button onclick="query='';render()">✖</button></div>`}
+function fuCount(name,mobile){return D.followups.filter(x=>(mobile&&x.mobile==mobile)||(name&&x.name&&x.name.toLowerCase()==name.toLowerCase())).length}
+function fuCheck(){let name=$('f_name').value.trim(),mobile=$('f_mobile').value.trim(),box=$('fuinfo');if(!box)return;
+let all=[...D.followups,...D.list,...D.invites,...D.team];
+let hit=all.find(x=>(mobile.length>=4&&x.mobile&&x.mobile.includes(mobile))||(name.length>=3&&x.name&&x.name.toLowerCase().includes(name.toLowerCase())));
+if(hit){if(!$('f_name').value&&hit.name)$('f_name').value=hit.name;
+if(!$('f_mobile').value&&hit.mobile)$('f_mobile').value=hit.mobile;
+let leader=hit.by||hit.leader||'';
+if(leader&&!$('f_by').value)$('f_by').value=leader;
+let n=fuCount(hit.name,hit.mobile);
+box.style.display='block';
+box.innerHTML='✅ मिल गया: '+esc(hit.name||'')+' '+(hit.mobile||'')+(leader?'<br>👑 लीडर: '+esc(leader):'')+
+'<br>🔁 '+(n?n+' बार फॉलोअप हो गया':'अभी तक फॉलोअप नहीं हुआ');
+}else{box.style.display='none'}}
 function btns(k,i,o){let m=o.mobile||'';return `<button class="btn gr" onclick="copy(txt(D['${k}'][${i}]))">📋 कॉपी</button>
 <button class="btn g" onclick="wa(txt(D['${k}'][${i}]),'${m}')">💬 WhatsApp</button>
 ${m?`<a href="tel:${m}"><button class="btn">📞 कॉल</button></a>`:''}
 ${o.link?`<a target="_blank" href="${esc(o.link)}"><button class="btn o">▶️ खोलें</button></a>`:''}
 <button class="btn o" onclick="edit=${i};render()">✏️ एडिट</button>
 <button class="btn r" onclick="del('${k}',${i})">🗑️ डिलीट</button>`}
+function quick(k,i,o){return `<span class="quick"><button title="कॉपी" onclick="copy(txt(D['${k}'][${i}]))">📋</button><button title="WhatsApp" onclick="wa(txt(D['${k}'][${i}]),'${o.mobile||''}')">💬</button><button title="सेव" onclick="save();alert('सेव हो गया ✅')">💾</button></span>`}
 function del(k,i){if(confirm('डिलीट करें?')){D[k].splice(i,1);save();render()}}
 function delAll(k){if(confirm('पूरा डिलीट करें?')&&confirm('पक्का?')){D[k]=[];save();render()}}
-function form(k){let o=edit>=0?D[k][edit]:{};return `<div class="card"><h3>${P[k].t}</h3>`+P[k].f.map(([n,l,t,op])=>
+function form(k){let o=edit>=0?D[k][edit]:{};return `<div class="card"><h3>${P[k].t}</h3>
+${k=='followups'?'<div id="fuinfo"></div>':''}`+P[k].f.map(([n,l,t,op])=>
 t=='sel'?`<label>${l}</label><select id="f_${n}">${op.map(x=>`<option ${o[n]==x?'selected':''}>${x}</option>`).join('')}</select>`
-:`<input id="f_${n}" type="${t||'text'}" placeholder="${l}" value="${esc(o[n]||'')}">`).join('')+
+:`<input id="f_${n}" type="${t||'text'}" placeholder="${l}" value="${esc(o[n]||'')}" ${k=='followups'&&(n=='name'||n=='mobile')?'oninput="fuCheck()"':''}>`).join('')+
 `<button class="btn g" style="width:100%;font-size:18px" onclick="saveItem('${k}')">💾 सेव करें</button>
 ${k=='list'||k=='products'?`<textarea id="bulk" rows="5" placeholder="एक साथ कई डालें, हर लाइन में एक${k=='products'?' : नाम,DP,MRP,BV,स्टॉक':' : नाम,मोबाइल'}"></textarea><button class="btn o" onclick="bulk('${k}')">📥 सभी एक साथ सेव करें</button>`:''}</div>`}
 function saveItem(k){let o={};P[k].f.forEach(([n,,t])=>o[n]=t=='number'?+($('f_'+n).value||0):$('f_'+n).value);
-if(o.mobile&&edit<0&&D[k].some(x=>x.mobile==o.mobile)&&!confirm('ये नंबर पहले से है, फिर भी सेव करें?'))return;
+if(o.mobile&&edit<0&&k!='followups'&&D[k].some(x=>x.mobile==o.mobile)&&!confirm('ये नंबर पहले से है, फिर भी सेव करें?'))return;
 if(edit>=0)D[k][edit]=o;else D[k].unshift(o);edit=-1;save();render();alert('सेव हो गया ✅')}
 function bulk(k){let n=0;$('bulk').value.split('\n').forEach(l=>{if(!l.trim())return;let a=l.split(/[,|\t]/).map(x=>x.trim());
 if(k=='products')D.products.unshift({name:a[0],dp:+a[1]||0,mrp:+a[2]||0,bv:+a[3]||0,stock:+a[4]||0,desc:''});
@@ -87,19 +116,23 @@ function stockBoard(){let pc=0,dp=0,mrp=0,bv=0,low=0,zero=0;
 D.products.forEach(p=>{pc+=+p.stock||0;dp+=(p.stock||0)*(p.dp||0);mrp+=(p.stock||0)*(p.mrp||0);bv+=(p.stock||0)*(p.bv||0);if(p.stock<=2)low++;if(!p.stock)zero++});
 return{pc,dp,mrp,bv,low,zero,html:`<div id="board">📦 मेरे पास कुल स्टॉक<br>पीस: ${pc} | DP: ₹${dp.toLocaleString('en-IN')}<br>MRP: ₹${mrp.toLocaleString('en-IN')} | BV: ${bv.toLocaleString('en-IN')}<br>⚠️ कम स्टॉक: ${low} प्रोडक्ट | खत्म: ${zero}</div>`}}
 function listPage(k){let arr=D[k].map((o,i)=>[o,i]).filter(([o])=>txt(o).toLowerCase().includes(query.toLowerCase()));
-return (k=='products'?stockBoard().html:'')+form(k)+`<div class="card"><input placeholder="🔍 सर्च करें" value="${esc(query)}" oninput="query=this.value;renderList('${k}')">
+return (k=='products'?stockBoard().html:'')+form(k)+`<div class="card">${srch('🔍 सर्च करें',`renderList('${k}')`)}
 <button class="btn gr" onclick="copy(D['${k}'].map(txt).join('\\n---\\n'))">📋 सभी कॉपी</button>
 <button class="btn g" onclick="wa(D['${k}'].map(txt).join('\\n---\\n'))">💬 सभी WhatsApp</button>
 <button class="btn r" onclick="delAll('${k}')">🗑️ पूरा डिलीट</button><div id="lst">${items(k,arr)}</div></div>`}
-function items(k,arr){return arr.length?arr.map(([o,i])=>`<div class="item"><b>${esc(o.name||o.title||o.place||'')}</b>
-${k=='products'?`<div class="${o.stock<=2?'red':''}">स्टॉक: ${o.stock} | DP ₹${o.dp} | MRP ₹${o.mrp} | BV ${o.bv}<br>कुल DP ₹${o.stock*o.dp} | कुल MRP ₹${o.stock*o.mrp} | कुल BV ${o.stock*o.bv}</div>
-<button class="btn g" onclick="stock(${i},1)">+1</button><button class="btn g" onclick="stock(${i},5)">+5</button><button class="btn g" onclick="stock(${i},10)">+10</button><button class="btn o" onclick="stock(${i},-1)">-1</button>`:''}
+function items(k,arr){return arr.length?arr.map(([o,i])=>`<div class="item">
+${k=='products'?`<div class="big ${o.stock<=2?'low':''}">${o.stock}<small>स्टॉक</small></div>`:quick(k,i,o)}
+<b>${esc(o.name||o.title||o.place||'')}</b>
+${k=='followups'?`<div class="red">🔁 कुल ${fuCount(o.name,o.mobile)} बार फॉलोअप किया गया${o.by?' | 👑 लीडर: '+esc(o.by):''}</div>`:''}
+${k=='products'?`<div class="${o.stock<=2?'red':''}">DP ₹${o.dp} | MRP ₹${o.mrp} | BV ${o.bv}<br>कुल DP ₹${o.stock*o.dp} | कुल MRP ₹${o.stock*o.mrp} | कुल BV ${o.stock*o.bv}</div>
+<button class="btn g" onclick="stock(${i},1)">+1</button><button class="btn g" onclick="stock(${i},5)">+5</button><button class="btn g" onclick="stock(${i},10)">+10</button><button class="btn o" onclick="stock(${i},-1)">-1</button>
+<span class="quick"><button onclick="copy(txt(D.products[${i}]))">📋</button><button onclick="wa(txt(D.products[${i}]))">💬</button><button onclick="save();alert('सेव हो गया ✅')">💾</button></span>`:''}
 <div class="small">${esc(txt(o)).replace(/\n/g,'<br>')}</div>
 ${k=='list'?`<button class="btn" onclick="toInvite(${i})">➡️ इनवाइट में भेजें</button>`:''}${btns(k,i,o)}</div>`).join(''):'<p>कुछ नहीं मिला</p>'}
 function renderList(k){let arr=D[k].map((o,i)=>[o,i]).filter(([o])=>txt(o).toLowerCase().includes(query.toLowerCase()));$('lst').innerHTML=items(k,arr)}
 function stock(i,n){D.products[i].stock=Math.max(0,(+D.products[i].stock||0)+n);save();render()}
 function toInvite(i){let o=D.list[i];D.invites.unshift({name:o.name,mobile:o.mobile,date:today(),result:'बाकी है'});save();alert('इनवाइट में चला गया ✅')}
-function saveProfile(){D.profile={name:$('pn').value,id:$('pi').value,rank:$('pr').value};save();render();alert('नाम बदल गया ✅ पूरे ऐप में यही दिखेगा')}
+function saveProfile(){D.profile={name:$('pn').value,id:$('pi').value,rank:$('pr').value};editProfile=false;save();render();alert('नाम बदल गया ✅ पूरे ऐप में यही दिखेगा')}
 function pickPhoto(inp){let f=inp.files[0];if(!f)return;let img=new Image();
 img.onload=()=>{let c=document.createElement('canvas'),s=Math.min(1,700/img.width);c.width=img.width*s;c.height=img.height*s;
 c.getContext('2d').drawImage(img,0,0,c.width,c.height);tempPhoto=c.toDataURL('image/jpeg',.75);
@@ -126,12 +159,13 @@ function customPage(i){let c=D.custom[i],o=edit>=0?c.items[edit]:{};
 return `<div class="card"><h3>📌 ${esc(c.title)}</h3>
 ${c.fields.map((f,j)=>`<label>${esc(f)}</label><input id="cf${j}" placeholder="${esc(f)}" value="${esc(o[f]||'')}">`).join('')}
 <button class="btn g" style="width:100%;font-size:18px" onclick="saveCustom(${i})">💾 सेव करें</button>
-<input placeholder="🔍 सर्च" value="${esc(query)}" oninput="query=this.value;render()">
+${srch('🔍 सर्च','render()')}
 <button class="btn gr" onclick="copy(D.custom[${i}].items.map(txt).join('\\n---\\n'))">📋 सभी कॉपी</button>
 <button class="btn g" onclick="wa(D.custom[${i}].items.map(txt).join('\\n---\\n'))">💬 सभी WhatsApp</button>
 <button class="btn o" onclick="addField(${i})">➕ इसमें नया बॉक्स जोड़ें</button>
 <button class="btn r" onclick="if(confirm('ये पेज हटाएँ?')){D.custom.splice(${i},1);save();go('home')}">🗑️ पेज हटाएँ</button>
 ${c.items.map((x,j)=>[x,j]).filter(([x])=>txt(x).toLowerCase().includes(query.toLowerCase())).map(([x,j])=>`<div class="item">
+<span class="quick"><button onclick="copy(txt(D.custom[${i}].items[${j}]))">📋</button><button onclick="wa(txt(D.custom[${i}].items[${j}]))">💬</button><button onclick="save();alert('सेव हो गया ✅')">💾</button></span>
 <div>${esc(txt(x)).replace(/\n/g,'<br>')}</div>
 <button class="btn gr" onclick="copy(txt(D.custom[${i}].items[${j}]))">📋 कॉपी</button>
 <button class="btn g" onclick="wa(txt(D.custom[${i}].items[${j}]))">💬 WhatsApp</button>
@@ -201,7 +235,12 @@ let due=[...D.followups.filter(x=>x.next&&x.next<=today()).map(x=>'🔁 फॉ�
 ...D.invites.filter(x=>x.date==today()).map(x=>'📩 इनवाइट: '+x.name),
 ...D.zoom.filter(x=>x.date==today()).map(x=>'🎥 Zoom: '+x.title+' '+x.time),
 ...D.yatra.filter(x=>x.date>=today()).slice(0,2).map(x=>'✈️ यात्रा: '+x.place+' '+x.date)];
-return `<div class="card"><h3>🔥 ${mot}</h3><input placeholder="🔍 नाम या प्रोडक्ट सर्च करें" oninput="homeSearch(this.value)"><div id="hs"></div></div>
+return `${editProfile?`<div class="card"><input id="pn" placeholder="पूरा नाम" value="${esc(D.profile.name)}">
+<input id="pi" placeholder="ID" value="${esc(D.profile.id)}">
+<input id="pr" placeholder="Rank" value="${esc(D.profile.rank||'')}">
+<button class="btn g" style="width:100%" onclick="saveProfile()">💾 सेव करें</button>
+<div class="small">${COMPANY} (फिक्स रहेगा) | 💾 जगह: ${(JSON.stringify(D).length/1024).toFixed(1)} KB</div></div>`:''}
+<div class="card"><h3>🔥 ${mot}</h3><div class="srch"><input id="hsq" placeholder="🔍 नाम या प्रोडक्ट सर्च करें" oninput="homeSearch(this.value)"><button onclick="document.getElementById('hsq').value='';homeSearch('')">✖</button></div><div id="hs"></div></div>
 ${due.length?`<div class="card"><h3>📌 आज का काम</h3>${due.map(d=>`<div class="item">${esc(d)}</div>`).join('')}</div>`:''}
 ${D.dreams.length?`<div class="card dream" onclick="go('dreams')"><h3>🌟 मेरा सपना</h3><b>${esc(D.dreams[0].title)}</b><div>${esc(D.dreams[0].note||'')}</div></div>`:''}
 ${D.goals.length?`<div class="card" onclick="go('goals')"><h3>🎯 गोल एनालिसिस</h3>${goalAnalysis()}</div>`:''}
@@ -213,26 +252,23 @@ ${D.goals.length?`<div class="card" onclick="go('goals')"><h3>🎯 गोल ए
 <div class="stat" onclick="go('products')">📦 स्टॉक DP<br><b>₹${sb.dp.toLocaleString('en-IN')}</b><br>${sb.pc} पीस | BV ${sb.bv}</div>
 <div class="stat" onclick="go('retail')">💰 आज रिटेल मुनाफा<br><b>₹${ret}</b><br>महीना ₹${mon}</div>
 <div class="stat" onclick="go('zoom')">🎥 आज Zoom<br><b>${D.zoom.filter(x=>x.date==today()).length}</b></div>
-<div class="stat" onclick="go('goals')">🎯 गोल<br><b>${D.goals.length}</b></div></div>
-<div class="card"><h3>✏️ मेरा नाम एडिट करें</h3>
-<input id="pn" placeholder="पूरा नाम" value="${esc(D.profile.name)}">
-<input id="pi" placeholder="ID" value="${esc(D.profile.id)}">
-<input id="pr" placeholder="Rank" value="${esc(D.profile.rank||'')}">
-<button class="btn g" style="width:100%" onclick="saveProfile()">💾 नाम सेव करें</button>
-<div class="small">${COMPANY} (फिक्स रहेगा) | 💾 जगह: ${(JSON.stringify(D).length/1024).toFixed(1)} KB</div></div>`}
+<div class="stat" onclick="go('goals')">🎯 गोल<br><b>${D.goals.length}</b></div></div>`}
 function homeSearch(q){if(!q){$('hs').innerHTML='';return}let h='';
-['list','invites','followups','team','products','training'].forEach(k=>D[k].forEach(o=>{if(txt(o).toLowerCase().includes(q.toLowerCase()))
-h+=`<div class="item"><b>${P[k].t}</b><br>${esc(txt(o)).replace(/\n/g,'<br>')}</div>`}));
+['list','invites','followups','team','products','training'].forEach(k=>D[k].forEach((o,i)=>{if(txt(o).toLowerCase().includes(q.toLowerCase()))
+h+=`<div class="item">${quick(k,i,o)}<b>${P[k].t}</b><br>${esc(txt(o)).replace(/\n/g,'<br>')}</div>`}));
 $('hs').innerHTML=h||'कुछ नहीं मिला'}
 let orderQty={};
 function order(){return `<div id="board">🧮 सेव करने से पहले हिसाब<br>चुना हुआ: <span id="op">0</span> पीस | DP ₹<span id="odp">0</span> | MRP ₹<span id="omrp">0</span> | BV <span id="obv">0</span><br>
 टारगेट DP ₹<input id="tdp" type="number" value="5000" style="width:90px;display:inline" oninput="calc()">
 टारगेट MRP ₹<input id="tmrp" type="number" value="10000" style="width:90px;display:inline" oninput="calc()"><br><span id="rem"></span></div>
-<div class="card"><input placeholder="🔍 प्रोडक्ट सर्च" value="${esc(query)}" oninput="query=this.value;render()">
-${D.products.map((p,i)=>[p,i]).filter(([p])=>p.name.toLowerCase().includes(query.toLowerCase())).map(([p,i])=>`<div class="item"><b>${esc(p.name)}</b>
+<div class="card">${srch('🔍 प्रोडक्ट सर्च','render()')}
+${D.products.map((p,i)=>[p,i]).filter(([p])=>p.name.toLowerCase().includes(query.toLowerCase())).map(([p,i])=>`<div class="item">
+<div class="big">${orderQty[i]||0}<small>चुना हुआ</small></div><b>${esc(p.name)}</b>
 <div class="small">स्टॉक ${p.stock} | DP ₹${p.dp} | MRP ₹${p.mrp} | BV ${p.bv}</div>
-<button class="btn o" onclick="oq(${i},-1)">➖</button> <b>${orderQty[i]||0}</b> <button class="btn g" onclick="oq(${i},1)">➕</button>
-<button class="btn gr" onclick="copy(txt(D.products[${i}]))">📋 कॉपी</button></div>`).join('')}
+<button class="btn o" onclick="oq(${i},-1)">➖1</button>
+<input class="qtyin" type="number" value="${orderQty[i]||0}" onchange="orderQty[${i}]=Math.max(0,+this.value||0);render()">
+<button class="btn g" onclick="oq(${i},1)">+1</button><button class="btn g" onclick="oq(${i},5)">+5</button><button class="btn g" onclick="oq(${i},10)">+10</button>
+<span class="quick"><button onclick="copy(txt(D.products[${i}]))">📋</button><button onclick="wa(txt(D.products[${i}]))">💬</button><button onclick="save();alert('सेव हो गया ✅')">💾</button></span></div>`).join('')}
 <button class="btn gr" onclick="copy(orderText())">📋 ऑर्डर कॉपी</button>
 <button class="btn g" onclick="wa(orderText())">💬 WhatsApp ऑर्डर</button>
 <button class="btn" onclick="saveOrder()">💾 सेव करें (स्टॉक बढ़ेगा)</button>
@@ -252,10 +288,12 @@ return `<div class="card"><h3>💰 रिटेल</h3><div>आज मुना�
 <input id="rq" type="number" value="1" placeholder="मात्रा"><input id="rc" placeholder="ग्राहक नाम"><input id="rm" placeholder="ग्राहक मोबाइल">
 <input id="rd" type="date" value="${today()}">
 <button class="btn g" style="width:100%" onclick="saveRetail()">💾 रिटेल सेव करें</button></div>
-<div class="card"><input placeholder="🔍 सर्च" value="${esc(query)}" oninput="query=this.value;render()">
+<div class="card">${srch('🔍 सर्च','render()')}
 <button class="btn gr" onclick="copy(D.retail.map(txt).join('\\n---\\n'))">📋 सभी कॉपी</button>
 <button class="btn r" onclick="delAll('retail')">🗑️ पूरा डिलीट</button>
-${D.retail.map((r,i)=>[r,i]).filter(([r])=>txt(r).toLowerCase().includes(query.toLowerCase())).map(([r,i])=>`<div class="item"><b>${esc(r.product)} x ${r.qty}</b>
+${D.retail.map((r,i)=>[r,i]).filter(([r])=>txt(r).toLowerCase().includes(query.toLowerCase())).map(([r,i])=>`<div class="item">
+<span class="quick"><button onclick="copy(txt(D.retail[${i}]))">📋</button><button onclick="wa(txt(D.retail[${i}]),'${r.mobile||''}')">💬</button><button onclick="save();alert('सेव हो गया ✅')">💾</button></span>
+<b>${esc(r.product)} x ${r.qty}</b>
 <div class="small">${r.date} | ग्राहक ${esc(r.customer||'')} | बिक्री ₹${r.amount} | <span class="green">मुनाफा ₹${r.profit}</span></div>
 <button class="btn gr" onclick="copy(txt(D.retail[${i}]))">📋 कॉपी</button>
 <button class="btn g" onclick="wa(txt(D.retail[${i}]),'${r.mobile||''}')">💬 बिल WhatsApp</button>
