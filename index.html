@@ -667,5 +667,64 @@ h.appendChild(d);
 },300);
 })();
 </script>
+  <script>
+(function(){
+var DOC=document,people=[];
+try{people=JSON['parse'](localStorage['getItem']('gl300_list')||'[]')}catch(e){}
+function save(){localStorage['setItem']('gl300_list',JSON['stringify'](people))}
+function tn(t){return t=='hot'?'हॉट':t=='warm'?'वार्म':'कोल्ड'}
+var cssEl=DOC['createElement']('style');
+cssEl['innerHTML']='#lstBtn{position:fixed;top:8px;right:8px;z-index:99999;background:#fff;color:#176b4d;border:1px solid #176b4d;border-radius:20px;padding:7px 16px;font-size:15px}#lstPage{position:fixed;inset:0;z-index:99998;background:#f4f6f8;overflow:auto;padding:14px;font-family:Arial}#lstPage .c{background:#fff;border:1px solid #ddd;border-radius:10px;padding:14px;margin:0 auto 12px;max-width:650px}#lstPage input,#lstPage select,#lstPage textarea{width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:8px;font-size:15px}#lstPage .b{width:100%;padding:12px;margin:6px 0;border:0;border-radius:8px;background:#176b4d;color:#fff;font-size:16px}#lstPage .b2{background:#eef2f0;color:#222;border:1px solid #ccc}#lstPage .r{display:flex;gap:6px}#lstPage .r button{flex:1;padding:9px 3px;border:1px solid #ccc;background:#fff;border-radius:7px}#lstPage .p{border-top:1px solid #eee;padding:10px 0}';
+DOC['head']['appendChild'](cssEl);
+var btnEl=DOC['createElement']('button');btnEl['id']='lstBtn';btnEl['innerText']='लिस्ट';
+DOC['body']['appendChild'](btnEl);
+var pgEl=DOC['createElement']('div');pgEl['id']='lstPage';pgEl['style']['display']='none';
+pgEl['innerHTML']='<div class="c"><div class="r"><h2 style="flex:1;margin:0">लिस्ट</h2><button id="lstClose">बंद करें</button></div><input id="lstSearch" placeholder="नाम या नंबर सर्च करें"><select id="lstFilter"><option value="all">सभी लिस्ट</option><option value="cold">कोल्ड लिस्ट</option><option value="warm">वार्म लिस्ट</option><option value="hot">हॉट लिस्ट</option></select><p id="lstCount"></p><div id="lstPeople"></div></div><div class="c"><h3>नाम जोड़ें</h3><input id="lstName" placeholder="नाम लिखें"><input id="lstPhone" placeholder="मोबाइल नंबर"><select id="lstType"><option value="cold">कोल्ड लिस्ट</option><option value="warm">वार्म लिस्ट</option><option value="hot">हॉट लिस्ट</option></select><button class="b" id="lstAdd">सेव करें</button></div><div class="c"><h3>पेस्ट करके जोड़ें</h3><p>हर लाइन में एक नाम और नंबर पेस्ट करें</p><textarea id="lstPaste" placeholder="यहाँ पेस्ट करें"></textarea><button class="b" id="lstPasteAdd">पेस्ट वाले नाम सेव करें</button><button class="b b2" id="lstCopyAll">पूरी लिस्ट कॉपी करें</button></div>';
+DOC['body']['appendChild'](pgEl);
+function el(id){return DOC['getElementById'](id)}
+function draw(){
+var q=el('lstSearch')['value']['trim']()['toLowerCase'](),f=el('lstFilter')['value'],h='',shown=0;
+for(var i=0;i<people['length'];i++){var x=people[i];
+if(f!='all'&&x['type']!=f)continue;
+if(q&&(x['name']+' '+x['phone'])['toLowerCase']()['indexOf'](q)<0)continue;
+shown++;
+h+='<div class="p"><b>'+x['name']+'</b> ('+tn(x['type'])+')<br>'+(x['phone']||'नंबर नहीं है');
+h+='<div class="r" style="margin-top:7px"><button data-a="e" data-i="'+i+'">एडिट</button><button data-a="m" data-i="'+i+'">आगे बढ़ाएँ</button><button data-a="c" data-i="'+i+'">कॉपी</button><button data-a="d" data-i="'+i+'">हटाएँ</button></div></div>';
+}
+el('lstPeople')['innerHTML']=h||'<p>कोई नाम नहीं मिला</p>';
+el('lstCount')['innerText']='कुल '+people['length']+' नाम, दिख रहे हैं '+shown;
+}
+function copyPlain(t){var boxEl=DOC['createElement']('textarea');boxEl['value']=t;DOC['body']['appendChild'](boxEl);boxEl['select']();try{DOC['execCommand']('copy');alert('कॉपी हो गया')}catch(e){alert('कॉपी नहीं हुआ')}DOC['body']['removeChild'](boxEl)}
+btnEl['onclick']=function(){pgEl['style']['display']='block';draw()};
+el('lstClose')['onclick']=function(){pgEl['style']['display']='none'};
+el('lstSearch')['oninput']=draw;el('lstFilter')['onchange']=draw;
+el('lstAdd')['onclick']=function(){
+var n=el('lstName')['value']['trim']();if(!n){alert('पहले नाम लिखें');return}
+people['unshift']({name:n,phone:el('lstPhone')['value']['trim'](),type:el('lstType')['value']});
+save();el('lstName')['value']='';el('lstPhone')['value']='';draw();alert('सेव हो गया');
+};
+el('lstPasteAdd')['onclick']=function(){
+var lines=el('lstPaste')['value']['split']('\n'),added=0;
+for(var i=0;i<lines['length'];i++){var line=lines[i]['trim']();if(!line)continue;
+var m=line['match'](/([0-9]{10})/),ph=m?m[1]:'';
+var nm=line['replace'](ph,'')['replace'](/[-,]/g,' ')['trim']();
+if(nm){people['unshift']({name:nm,phone:ph,type:'cold'});added++}}
+save();el('lstPaste')['value']='';draw();alert(added+' नाम सेव हो गए');
+};
+el('lstCopyAll')['onclick']=function(){
+var t='';for(var i=0;i<people['length'];i++)t+=people[i]['name']+' '+people[i]['phone']+' ('+tn(people[i]['type'])+')\n';
+copyPlain(t||'लिस्ट खाली है');
+};
+el('lstPeople')['onclick']=function(e){
+var a=e['target']['getAttribute']('data-a'),i=e['target']['getAttribute']('data-i');
+if(a===null)return;i=Number(i);
+if(a=='e'){var n=prompt('नाम बदलें',people[i]['name']);if(n===null)return;var p=prompt('नंबर बदलें',people[i]['phone']);if(p===null)return;people[i]['name']=n['trim']();people[i]['phone']=p['trim']()}
+if(a=='m')people[i]['type']=people[i]['type']=='cold'?'warm':'hot';
+if(a=='c')copyPlain(people[i]['name']+' '+people[i]['phone']);
+if(a=='d'){if(!confirm(people[i]['name']+' हटाएँ?'))return;people['splice'](i,1)}
+save();draw();
+};
+})();
+</script>
 </body>
 </html>
