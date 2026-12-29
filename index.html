@@ -5,34 +5,39 @@
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#eef3ff;color:#123}
 header{background:linear-gradient(135deg,#0b3d91,#1976d2);color:#fff;padding:14px;text-align:center}
-header h2{margin:0;font-size:20px}header p{margin:4px 0 0}
+header h2{margin:0;font-size:19px}header p{margin:4px 0 0}
 #tabs{display:flex;overflow-x:auto;background:#fff;position:sticky;top:0;z-index:9;box-shadow:0 2px 6px #0002}
-#tabs button{border:0;background:#fff;padding:12px 14px;white-space:nowrap;font-weight:bold;cursor:pointer}
+#tabs button{border:0;background:#fff;padding:12px 13px;white-space:nowrap;font-weight:bold;cursor:pointer}
 #tabs button.on{background:#1976d2;color:#fff}
 main{padding:12px;max-width:800px;margin:auto}.card{background:#fff;border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 2px 8px #0001}
 input,select,textarea{width:100%;padding:11px;margin:5px 0;border:1px solid #bbb;border-radius:9px;font-size:16px}
-button.btn{background:#1976d2;color:#fff;border:0;padding:11px 14px;border-radius:9px;margin:4px 2px;font-weight:bold;cursor:pointer}
+button.btn{background:#1976d2;color:#fff;border:0;padding:11px 13px;border-radius:9px;margin:4px 2px;font-weight:bold;cursor:pointer}
 button.g{background:#2e9e4f}button.r{background:#d32f2f}button.o{background:#ef7d00}button.gr{background:#607d8b}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#fff;border-radius:14px;padding:16px;text-align:center;box-shadow:0 2px 8px #0001;cursor:pointer}
-.stat b{font-size:26px;color:#0b3d91}.item{border:1px solid #dde5f5;border-radius:12px;padding:11px;margin:8px 0;background:#fbfdff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#fff;border-radius:14px;padding:15px;text-align:center;box-shadow:0 2px 8px #0001;cursor:pointer}
+.stat b{font-size:24px;color:#0b3d91}.item{border:1px solid #dde5f5;border-radius:12px;padding:11px;margin:8px 0;background:#fbfdff}
 .small{font-size:13px;color:#555}.red{color:#d32f2f;font-weight:bold}.green{color:#2e9e4f;font-weight:bold}
-#board{position:sticky;top:45px;z-index:8;background:#0b3d91;color:#fff;border-radius:12px;padding:10px;font-weight:bold}
-.bar{height:12px;background:#ddd;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#2e9e4f}
+#board{position:sticky;top:45px;z-index:8;background:#0b3d91;color:#fff;border-radius:12px;padding:11px;font-weight:bold;line-height:1.6}
+.bar{height:16px;background:#ddd;border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2e9e4f,#8bc34a)}
+.bar i.low{background:linear-gradient(90deg,#d32f2f,#ef7d00)}
+img.ph{width:100%;border-radius:12px;margin:6px 0}
+.dream{background:linear-gradient(135deg,#fff8e1,#fff);border:2px solid #ffd54f}
 </style></head><body>
-<header id="head"></header>
-<div id="tabs"></div><main id="app"></main>
+<header id="head"></header><div id="tabs"></div><main id="app"></main>
 <script>
 const COMPANY="YTM INDIA | ग्रेट लीडर उड़ान सक्सेस सिस्टम";
-const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const today=()=>new Date().toISOString().slice(0,10);
-let seed={profile:{name:"Abhimanyu Vishwas",id:"GL300",rank:"GOLD LEADER"},
-list:[],invites:[],followups:[{name:"Bhagat ji",mobile:"8349686614",by:"Ab",result:"जुड़ गया",note:"डॉक्टर प्रसनजीत सर को पेमेंट देंगे आधार कार्ड देंगे आईडी एक्टिव करेंगे नेपाल जाएंगे",date:"2026-12-29",next:"2026-12-29",nextTime:"10:00",shown:"प्लान दिखाया"}],
+const daysLeft=d=>d?Math.ceil((new Date(d)-new Date(today()))/864e5):null;
+let seed={profile:{name:"Abhimanyu Vishwas",id:"GL300",rank:"GOLD LEADER"},list:[],invites:[],
+followups:[{name:"Bhagat ji",mobile:"8349686614",by:"Ab",result:"जुड़ गया",note:"डॉक्टर प्रसनजीत सर को पेमेंट देंगे आधार कार्ड देंगे आईडी एक्टिव करेंगे नेपाल जाएंगे",date:"2026-12-29",next:"2026-12-29",nextTime:"10:00",shown:"प्लान दिखाया"}],
 team:[{name:"Aalomati ray",id:"YTM171779",mobile:"7354379210",side:"Left",rank:"pearl",status:"Active",la:56,ra:245,leader:"Abhimanyu"},{name:"Ghnsyam kushwah",mobile:"9977716694",side:"Left",rank:"silver",status:"Active",la:0,ra:0,leader:"Alomati ray"}],
 training:[],zoom:[{title:"Zoom",link:"https://us05web.zoom.us/j/83509730968?pwd=uENiefw5Xi2Uw9d4nbumsEM6H1KNUo.1",date:"2026-12-26",time:"20:40",alarm:60}],
 products:"Rakt sodhk|3|125|250|0;Multifitup|1|125|250|0;Liv Tonic|5|125|250|0;Livcid|5|125|250|0;Sy - Vaat bhasma|1|250|500|125;Malt - Neurosakti malt|0|1500|3000|0;Sy - Neurosakti prwahi 500ml|4|750|1500|0;Sy - Immuty plus|1|750|1500|0;Sy - seeborkhthorn|11|750|1500|375;Sy- LD - Tar|3|250|500|0;Sy- Tulsi - cc|16|60|120|0;Sy - pilent|8|125|250|0;Tab - Lucco|8|250|500|0;Tab - pilent|6|250|500|0;Tab - Ambrocid|6|250|500|125;Tab - Ambroliv|1|250|500|125;Tab - Dai - Ambro|1|250|500|125;Tab - Normal - am|3|250|500|0;Tab - Tairo -am|0|250|500|0;Tab - Vatbhsma|0|350|700|0;Tab - Bone helth|2|350|700|0;Tab - Calciambro|5|250|500|0;Tab - Mhasudarsan|0|250|500|0;Tab - Giloy|1|250|500|0;Tab - Ayush kwath|0|250|500|125;Tab- Garcenia combogia|0|500|1000|0;Sy - Alkafin|7|125|250|0;Cap- Stonoamrit|6|350|700|0;Tab - Dermy|1|250|500|0;Pow - Eczigo|0|300|600|0;Pow - Twinappal|0|500|1000|0;Drop - Panchtulsi|1|150|300|0;Drop- OQIVA Alkline|0|175|350|75;Dentashin 120|18|80|120|0;Dentashin plus 300|2|150|300|0;Sudha ped|4|80|99|0;Cap - Uricid|5|350|700|0;Tab - Colesty|3|250|500|0;Drop- Eye amrut|0|1000|2000|500;Sy - Hridurakshk|1|1000|2000|500;Cap - fitslim|1|300|600|0;Ojet oil|1|125|175|0;Jeevan amrit rus|1|750|1500|375;Imuno 24|1|550|1100|250;Onion shampoo|1|350|700|0;Srivenu oil|2|250|500|0;Tab - Hair grow|9|250|500|0;Tab - Thaira am|3|250|500|0;Kbz|4|250|500|0;Sy - Neuro sy|2|250|500|0".split(';').map(x=>{let a=x.split('|');return{name:a[0],stock:+a[1],dp:+a[2],mrp:+a[3],bv:+a[4],desc:''}}),
-retail:[],yatra:[{place:"Color dam",note:"Picnic",date:"2026-12-31",time:"06:00",alarm:60}],goals:[],custom:[{title:"प्रोडक्ट ऑर्डर",items:[{title:"प्रोडक्ट का हिसाब",note:""}]}]};
+retail:[],yatra:[{place:"Color dam",note:"Picnic",date:"2026-12-31",time:"06:00",alarm:60}],goals:[],dreams:[],
+custom:[{title:"प्रोडक्ट ऑर्डर",fields:["आईडी नंबर","नाम","अकाउंट नंबर"],items:[]}]};
 let D=JSON.parse(localStorage.getItem('ytm2')||'null')||seed;
-if(!D.profile)D.profile=seed.profile;
+['profile','dreams','goals','custom'].forEach(k=>{if(!D[k])D[k]=seed[k]});
+D.custom.forEach(c=>{if(!c.fields)c.fields=['शीर्षक','नोट']});
 const save=()=>localStorage.setItem('ytm2',JSON.stringify(D));save();
 function head(){$('head').innerHTML=`<h2>${COMPANY}</h2><p>Admin | ${esc(D.profile.name)} | ID: ${esc(D.profile.id)}</p><p>${esc(D.profile.rank||'')}</p>`}
 const P={
@@ -43,19 +48,20 @@ team:{t:'👥 टीम',f:[['name','नाम'],['id','ID'],['mobile','मो�
 training:{t:'🎓 ट्रेनिंग',f:[['title','शीर्षक'],['cat','हिस्सा','sel',['रिजल्ट','मोटिवेशन','ट्रेनिंग','प्रोडक्ट','प्लान','अन्य']],['type','प्रकार','sel',['वीडियो','PDF','ऑडियो','लिंक']],['link','YouTube/Facebook/PDF लिंक'],['trainer','ट्रेनर'],['note','नोट']]},
 zoom:{t:'🎥 Zoom',f:[['title','मीटिंग नाम'],['link','Zoom लिंक'],['mid','मीटिंग ID'],['pass','पासवर्ड'],['host','होस्ट'],['date','तारीख','date'],['time','समय','time'],['alarm','अलार्म मिनट पहले','number'],['repeat','दोहराएँ','sel',['नहीं','रोज़','हफ्ते में एक बार']]]},
 products:{t:'🌿 प्रोडक्ट',f:[['name','प्रोडक्ट नाम'],['dp','DP','number'],['mrp','MRP','number'],['bv','BV','number'],['stock','स्टॉक','number'],['expiry','एक्सपायरी','date'],['desc','फायदे/नोट']]},
-yatra:{t:'✈️ यात्रा',f:[['place','कहाँ जाना है'],['date','तारीख','date'],['time','समय','time'],['alarm','अलार्म मिनट पहले','number'],['with','किसके साथ'],['vehicle','गाड़ी/साधन'],['expense','खर्चा','number'],['note','नोट']]},
-goals:{t:'🎯 लक्ष्य',f:[['title','गोल नाम'],['type','प्रकार','sel',['टीम मेंबर','इनवाइट','रिटेल इनकम','रिटेल बिक्री','हाथ से']],['target','टारगेट','number'],['manual','अभी कितना (हाथ से वाले में)','number'],['months','कितने महीने','sel',['1','3','6','12']],['photo','सपने की फोटो लिंक']]}
+yatra:{t:'✈️ यात्रा',f:[['place','कहाँ जाना है'],['date','तारीख','date'],['time','समय','time'],['alarm','अलार्म मिनट पहले','number'],['with','किसके साथ'],['vehicle','गाड़ी/साधन'],['expense','खर्चा','number'],['note','नोट']]}
 };
-let cur='home',edit=-1,query='';
-function tabs(){let h=`<button class="${cur=='home'?'on':''}" onclick="go('home')">🏠 होम</button>`;
+let cur='home',edit=-1,query='',tempPhoto='';
+function tabs(){let h=`<button class="${cur=='home'?'on':''}" onclick="go('home')">🏠 होम</button>
+<button class="${cur=='dreams'?'on':''}" onclick="go('dreams')">🌟 सपने</button>
+<button class="${cur=='goals'?'on':''}" onclick="go('goals')">🎯 गोल</button>`;
 ['list','invites','followups','team','training','zoom','products'].forEach(k=>h+=`<button class="${cur==k?'on':''}" onclick="go('${k}')">${P[k].t}</button>`);
-h+=`<button class="${cur=='order'?'on':''}" onclick="go('order')">🛒 ऑर्डर</button><button class="${cur=='retail'?'on':''}" onclick="go('retail')">💰 रिटेल</button>`;
-['yatra'].forEach(k=>h+=`<button class="${cur==k?'on':''}" onclick="go('${k}')">${P[k].t}</button>`);
-h+=`<button class="${cur=='analysis'?'on':''}" onclick="go('analysis')">📊 एनालिसिस</button><button class="${cur=='goals'?'on':''}" onclick="go('goals')">🎯 लक्ष्य</button>`;
+h+=`<button class="${cur=='order'?'on':''}" onclick="go('order')">🛒 ऑर्डर</button><button class="${cur=='retail'?'on':''}" onclick="go('retail')">💰 रिटेल</button>
+<button class="${cur=='yatra'?'on':''}" onclick="go('yatra')">✈️ यात्रा</button>
+<button class="${cur=='analysis'?'on':''}" onclick="go('analysis')">📊 एनालिसिस</button>`;
 D.custom.forEach((c,i)=>h+=`<button class="${cur=='custom'+i?'on':''}" onclick="go('custom${i}')">📌 ${esc(c.title)}</button>`);
-h+=`<button onclick="addPage()">➕ पेज</button>`;$('tabs').innerHTML=h}
-function go(k){cur=k;edit=-1;query='';render();window.scrollTo(0,0)}
-function txt(o){return Object.entries(o).filter(([k,v])=>v!==''&&v!=null).map(([k,v])=>k+': '+v).join('\n')}
+h+=`<button class="${cur=='newpage'?'on':''}" onclick="go('newpage')">➕ नया पेज</button>`;$('tabs').innerHTML=h}
+function go(k){cur=k;edit=-1;query='';tempPhoto='';render();window.scrollTo(0,0)}
+function txt(o){return Object.entries(o).filter(([k,v])=>v!==''&&v!=null&&k!='photo').map(([k,v])=>k+': '+v).join('\n')}
 function copy(s){navigator.clipboard.writeText(s).then(()=>alert('कॉपी हो गया ✅'))}
 function wa(s,m=''){window.open('https://wa.me/'+(m?'91'+String(m).replace(/\D/g,'').slice(-10):'')+'?text='+encodeURIComponent(s))}
 function btns(k,i,o){let m=o.mobile||'';return `<button class="btn gr" onclick="copy(txt(D['${k}'][${i}]))">📋 कॉपी</button>
@@ -70,49 +76,150 @@ function form(k){let o=edit>=0?D[k][edit]:{};return `<div class="card"><h3>${P[k
 t=='sel'?`<label>${l}</label><select id="f_${n}">${op.map(x=>`<option ${o[n]==x?'selected':''}>${x}</option>`).join('')}</select>`
 :`<input id="f_${n}" type="${t||'text'}" placeholder="${l}" value="${esc(o[n]||'')}">`).join('')+
 `<button class="btn g" style="width:100%;font-size:18px" onclick="saveItem('${k}')">💾 सेव करें</button>
-${k=='list'||k=='products'?`<textarea id="bulk" rows="5" placeholder="एक साथ कई डालें, हर लाइन में एक${k=='products'?' : नाम,DP,MRP,BV,स्टॉक':' : नाम,मोबाइल'}"></textarea><button class="btn o" onclick="bulk('${k}')">📥 सभी एक साथ सेव करें</button>`:''}
-</div>`}
+${k=='list'||k=='products'?`<textarea id="bulk" rows="5" placeholder="एक साथ कई डालें, हर लाइन में एक${k=='products'?' : नाम,DP,MRP,BV,स्टॉक':' : नाम,मोबाइल'}"></textarea><button class="btn o" onclick="bulk('${k}')">📥 सभी एक साथ सेव करें</button>`:''}</div>`}
 function saveItem(k){let o={};P[k].f.forEach(([n,,t])=>o[n]=t=='number'?+($('f_'+n).value||0):$('f_'+n).value);
 if(o.mobile&&edit<0&&D[k].some(x=>x.mobile==o.mobile)&&!confirm('ये नंबर पहले से है, फिर भी सेव करें?'))return;
 if(edit>=0)D[k][edit]=o;else D[k].unshift(o);edit=-1;save();render();alert('सेव हो गया ✅')}
 function bulk(k){let n=0;$('bulk').value.split('\n').forEach(l=>{if(!l.trim())return;let a=l.split(/[,|\t]/).map(x=>x.trim());
 if(k=='products')D.products.unshift({name:a[0],dp:+a[1]||0,mrp:+a[2]||0,bv:+a[3]||0,stock:+a[4]||0,desc:''});
 else{let m=(l.match(/\d{10}/)||[''])[0];D.list.unshift({name:a[0].replace(/\d{10}/,'').trim(),mobile:m,type:'Warm',note:''})}n++});save();render();alert(n+' सेव हो गए ✅')}
+function stockBoard(){let pc=0,dp=0,mrp=0,bv=0,low=0,zero=0;
+D.products.forEach(p=>{pc+=+p.stock||0;dp+=(p.stock||0)*(p.dp||0);mrp+=(p.stock||0)*(p.mrp||0);bv+=(p.stock||0)*(p.bv||0);if(p.stock<=2)low++;if(!p.stock)zero++});
+return{pc,dp,mrp,bv,low,zero,html:`<div id="board">📦 मेरे पास कुल स्टॉक<br>पीस: ${pc} | DP: ₹${dp.toLocaleString('en-IN')}<br>MRP: ₹${mrp.toLocaleString('en-IN')} | BV: ${bv.toLocaleString('en-IN')}<br>⚠️ कम स्टॉक: ${low} प्रोडक्ट | खत्म: ${zero}</div>`}}
 function listPage(k){let arr=D[k].map((o,i)=>[o,i]).filter(([o])=>txt(o).toLowerCase().includes(query.toLowerCase()));
-return form(k)+`<div class="card"><input placeholder="🔍 सर्च करें" value="${esc(query)}" oninput="query=this.value;renderList('${k}')">
+return (k=='products'?stockBoard().html:'')+form(k)+`<div class="card"><input placeholder="🔍 सर्च करें" value="${esc(query)}" oninput="query=this.value;renderList('${k}')">
 <button class="btn gr" onclick="copy(D['${k}'].map(txt).join('\\n---\\n'))">📋 सभी कॉपी</button>
 <button class="btn g" onclick="wa(D['${k}'].map(txt).join('\\n---\\n'))">💬 सभी WhatsApp</button>
 <button class="btn r" onclick="delAll('${k}')">🗑️ पूरा डिलीट</button><div id="lst">${items(k,arr)}</div></div>`}
 function items(k,arr){return arr.length?arr.map(([o,i])=>`<div class="item"><b>${esc(o.name||o.title||o.place||'')}</b>
-${k=='products'?`<div class="${o.stock<=2?'red':''}">स्टॉक: ${o.stock} | DP ₹${o.dp} | MRP ₹${o.mrp} | BV ${o.bv}</div>
+${k=='products'?`<div class="${o.stock<=2?'red':''}">स्टॉक: ${o.stock} | DP ₹${o.dp} | MRP ₹${o.mrp} | BV ${o.bv}<br>कुल DP ₹${o.stock*o.dp} | कुल MRP ₹${o.stock*o.mrp} | कुल BV ${o.stock*o.bv}</div>
 <button class="btn g" onclick="stock(${i},1)">+1</button><button class="btn g" onclick="stock(${i},5)">+5</button><button class="btn g" onclick="stock(${i},10)">+10</button><button class="btn o" onclick="stock(${i},-1)">-1</button>`:''}
 <div class="small">${esc(txt(o)).replace(/\n/g,'<br>')}</div>
-${k=='list'?`<button class="btn" onclick="toInvite(${i})">➡️ इनवाइट में भेजें</button>`:''}
-${btns(k,i,o)}</div>`).join(''):'<p>कुछ नहीं मिला</p>'}
+${k=='list'?`<button class="btn" onclick="toInvite(${i})">➡️ इनवाइट में भेजें</button>`:''}${btns(k,i,o)}</div>`).join(''):'<p>कुछ नहीं मिला</p>'}
 function renderList(k){let arr=D[k].map((o,i)=>[o,i]).filter(([o])=>txt(o).toLowerCase().includes(query.toLowerCase()));$('lst').innerHTML=items(k,arr)}
 function stock(i,n){D.products[i].stock=Math.max(0,(+D.products[i].stock||0)+n);save();render()}
 function toInvite(i){let o=D.list[i];D.invites.unshift({name:o.name,mobile:o.mobile,date:today(),result:'बाकी है'});save();alert('इनवाइट में चला गया ✅')}
 function saveProfile(){D.profile={name:$('pn').value,id:$('pi').value,rank:$('pr').value};save();render();alert('नाम बदल गया ✅ पूरे ऐप में यही दिखेगा')}
-function home(){let low=D.products.filter(p=>p.stock<=2).length,ret=D.retail.filter(r=>r.date==today()).reduce((s,r)=>s+r.profit,0),
+function pickPhoto(inp){let f=inp.files[0];if(!f)return;let img=new Image();
+img.onload=()=>{let c=document.createElement('canvas'),s=Math.min(1,700/img.width);c.width=img.width*s;c.height=img.height*s;
+c.getContext('2d').drawImage(img,0,0,c.width,c.height);tempPhoto=c.toDataURL('image/jpeg',.75);
+if($('prev'))$('prev').innerHTML=`<img class="ph" src="${tempPhoto}">`;alert('फोटो लग गई ✅ अब सेव दबाइए')};
+img.src=URL.createObjectURL(f)}
+function mic(id){let R=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!R){alert('इस फोन में बोलकर लिखना नहीं चल रहा, कीबोर्ड के माइक से बोलिए');return}
+let r=new R();r.lang='hi-IN';r.onresult=e=>{$(id).value=e.results[0][0].transcript};r.start();alert('🎤 बोलिए...')}
+function newPage(){return `<div class="card"><h3>➕ नया पेज बनाइए</h3>
+<label>1️⃣ पेज का नाम लिखिए या बोलिए</label>
+<input id="npname" placeholder="जैसे: प्रोडक्ट ऑर्डर">
+<button class="btn o" onclick="mic('npname')">🎤 बोलकर लिखें</button>
+<label>2️⃣ कौन-कौन से बॉक्स चाहिए, कॉमा लगाकर लिखिए या बोलिए</label>
+<textarea id="npfields" rows="3" placeholder="जैसे: आईडी नंबर, नाम, अकाउंट नंबर, मोबाइल, रकम"></textarea>
+<button class="btn o" onclick="mic('npfields')">🎤 बोलकर लिखें</button>
+<div class="small">बोलते समय हर बॉक्स के बाद "कॉमा" बोलिए, या बाद में खुद कॉमा लगा दीजिए। जितने नाम लिखेंगे, उतने बॉक्स बन जाएँगे।</div>
+<button class="btn g" style="width:100%;font-size:18px" onclick="makePage()">✅ पेज बनाइए</button></div>`}
+function makePage(){let name=$('npname').value.trim();
+let fields=$('npfields').value.split(/[,،\n]/).map(x=>x.trim()).filter(Boolean);
+if(!name){alert('पेज का नाम लिखिए');return}
+if(!fields.length)fields=['शीर्षक','नोट'];
+D.custom.push({title:name,fields:fields,items:[]});save();go('custom'+(D.custom.length-1));alert('पेज बन गया ✅ '+fields.length+' बॉक्स आए हैं')}
+function customPage(i){let c=D.custom[i],o=edit>=0?c.items[edit]:{};
+return `<div class="card"><h3>📌 ${esc(c.title)}</h3>
+${c.fields.map((f,j)=>`<label>${esc(f)}</label><input id="cf${j}" placeholder="${esc(f)}" value="${esc(o[f]||'')}">`).join('')}
+<button class="btn g" style="width:100%;font-size:18px" onclick="saveCustom(${i})">💾 सेव करें</button>
+<input placeholder="🔍 सर्च" value="${esc(query)}" oninput="query=this.value;render()">
+<button class="btn gr" onclick="copy(D.custom[${i}].items.map(txt).join('\\n---\\n'))">📋 सभी कॉपी</button>
+<button class="btn g" onclick="wa(D.custom[${i}].items.map(txt).join('\\n---\\n'))">💬 सभी WhatsApp</button>
+<button class="btn o" onclick="addField(${i})">➕ इसमें नया बॉक्स जोड़ें</button>
+<button class="btn r" onclick="if(confirm('ये पेज हटाएँ?')){D.custom.splice(${i},1);save();go('home')}">🗑️ पेज हटाएँ</button>
+${c.items.map((x,j)=>[x,j]).filter(([x])=>txt(x).toLowerCase().includes(query.toLowerCase())).map(([x,j])=>`<div class="item">
+<div>${esc(txt(x)).replace(/\n/g,'<br>')}</div>
+<button class="btn gr" onclick="copy(txt(D.custom[${i}].items[${j}]))">📋 कॉपी</button>
+<button class="btn g" onclick="wa(txt(D.custom[${i}].items[${j}]))">💬 WhatsApp</button>
+<button class="btn o" onclick="edit=${j};render()">✏️ एडिट</button>
+<button class="btn r" onclick="D.custom[${i}].items.splice(${j},1);save();render()">🗑️ डिलीट</button></div>`).join('')}</div>`}
+function saveCustom(i){let c=D.custom[i],o={};c.fields.forEach((f,j)=>o[f]=$('cf'+j).value);
+if(edit>=0)c.items[edit]=o;else c.items.unshift(o);edit=-1;save();render();alert('सेव हो गया ✅')}
+function addField(i){let f=prompt('नए बॉक्स का नाम लिखिए');if(f){D.custom[i].fields.push(f);save();render()}}
+function dreamsPage(){let o=edit>=0?D.dreams[edit]:{};
+return `<div class="card dream"><h3>🌟 मेरा सपना लिखिए</h3>
+<input id="dt" placeholder="सपने का नाम, जैसे अपना घर" value="${esc(o.title||'')}">
+<textarea id="dn" rows="5" placeholder="यहाँ अपना सपना अपने शब्दों में लिखिए, जितना बड़ा चाहें...">${esc(o.note||'')}</textarea>
+<label>कब तक पूरा करना है</label><input id="dd" type="date" value="${o.date||''}">
+<label>📷 गैलरी से फोटो लगाइए</label><input type="file" accept="image/*" onchange="pickPhoto(this)"><div id="prev">${o.photo?`<img class="ph" src="${o.photo}">`:''}</div>
+<button class="btn g" style="width:100%;font-size:18px" onclick="saveDream()">💾 सपना सेव करें</button></div>
+<div class="card"><button class="btn gr" onclick="copy(dreamText())">📋 सभी सपने कॉपी</button>
+<button class="btn g" onclick="wa(dreamText())">💬 WhatsApp</button>
+${D.dreams.map((d,i)=>`<div class="item dream"><b>🌟 ${esc(d.title)}</b>
+${d.photo?`<img class="ph" src="${d.photo}">`:''}<div>${esc(d.note||'').replace(/\n/g,'<br>')}</div>
+<div class="small">${d.date?'🎯 '+d.date+' तक | '+daysLeft(d.date)+' दिन बचे':''}</div>
+<button class="btn gr" onclick="copy(txt(D.dreams[${i}]))">📋 कॉपी</button>
+<button class="btn o" onclick="edit=${i};tempPhoto='';render()">✏️ एडिट</button>
+<button class="btn r" onclick="del('dreams',${i})">🗑️ डिलीट</button></div>`).join('')||'<p>अभी कोई सपना नहीं लिखा। ऊपर पहला सपना लिखिए ✍️</p>'}</div>`}
+function saveDream(){let o={title:$('dt').value,note:$('dn').value,date:$('dd').value,photo:tempPhoto||(edit>=0?D.dreams[edit].photo:'')};
+if(edit>=0)D.dreams[edit]=o;else D.dreams.unshift(o);edit=-1;tempPhoto='';save();render();alert('सपना सेव हो गया 🌟')}
+function dreamText(){return COMPANY+'\n'+D.profile.name+' के सपने 🌟\n'+D.dreams.map(d=>'🌟 '+d.title+'\n'+(d.note||'')+(d.date?'\n'+d.date+' तक':'')).join('\n---\n')}
+const PERIODS=['3 महीने','6 महीने','1 साल','3 साल'];
+const GTYPES=['🏆 रैंक','✈️ ट्रिप','💰 इनकम','👑 लीडर','👥 टीम','📩 इनवाइट','🛒 रिटेल इनकम','✍️ हाथ से'];
+function goalNow(g){if(g.type=='👥 टीम')return D.team.length;if(g.type=='📩 इनवाइट')return D.invites.length;
+if(g.type=='🛒 रिटेल इनकम')return D.retail.reduce((s,r)=>s+r.profit,0);return +g.manual||0}
+function goalCard(g,i){let now=goalNow(g),pc=g.target?Math.min(100,Math.round(now/g.target*100)):0,dl=daysLeft(g.date),baki=Math.max(0,(g.target||0)-now);
+let msg=pc>=100?'🎉 पूरा हो गया! बधाई हो!':dl!=null&&dl<0?'🔴 तारीख निकल गई, '+baki+' बाकी है':dl!=null&&dl>0?'रोज़ '+(baki/dl).toFixed(1)+' करना पड़ेगा':'';
+return `<div class="item"><b>${esc(g.type)} : ${esc(g.title)}</b>
+<div>${now} / ${g.target} = <b>${pc}%</b> ${dl!=null?'| '+dl+' दिन बचे':''}</div>
+<div class="bar"><i class="${pc<40?'low':''}" style="width:${pc}%"></i></div>
+<div class="${pc>=100?'green':pc<40?'red':''}">${msg}</div>
+${g.photo?`<img class="ph" src="${g.photo}">`:''}
+<button class="btn gr" onclick="copy(txt(D.goals[${i}]))">📋 कॉपी</button>
+<button class="btn o" onclick="edit=${i};tempPhoto='';render()">✏️ एडिट (अभी कितना हुआ बदलें)</button>
+<button class="btn r" onclick="del('goals',${i})">🗑️ डिलीट</button></div>`}
+function goalAnalysis(){return PERIODS.map(p=>{let gs=D.goals.filter(g=>g.period==p);if(!gs.length)return'';
+let done=gs.filter(g=>goalNow(g)>=(g.target||1)).length;
+let avg=Math.round(gs.reduce((s,g)=>s+(g.target?Math.min(100,goalNow(g)/g.target*100):0),0)/gs.length);
+let kick=avg>=70?'🟢 शाबाश! ऐसे ही चलो, मंज़िल पास है':avg>=40?'🟠 ठीक चल रहे हो, थोड़ा और जोर लगाओ':'🔴 पीछे चल रहे हो! आज से रोज़ का काम बढ़ाओ, सपना इंतज़ार नहीं करेगा';
+return `<div class="item"><b>📅 ${p} के गोल:</b> ${gs.length} गोल, ${done} पूरे, औसत ${avg}%<div class="bar"><i class="${avg<40?'low':''}" style="width:${avg}%"></i></div><b>${kick}</b></div>`}).join('')}
+function goalsPage(){let o=edit>=0?D.goals[edit]:{};
+return `<div class="card"><h3>🎯 नया गोल बनाइए</h3>
+<label>समय</label><select id="gp">${PERIODS.map(p=>`<option ${o.period==p?'selected':''}>${p}</option>`).join('')}</select>
+<label>गोल का प्रकार</label><select id="gt">${GTYPES.map(p=>`<option ${o.type==p?'selected':''}>${p}</option>`).join('')}</select>
+<input id="gtitle" placeholder="गोल का नाम, जैसे DIAMOND LEADER / दुबई ट्रिप" value="${esc(o.title||'')}">
+<input id="gtarget" type="number" placeholder="टारगेट कितना (रैंक/ट्रिप में 100 लिखें)" value="${o.target||''}">
+<input id="gmanual" type="number" placeholder="अभी कितना हुआ (टीम/इनवाइट/रिटेल अपने आप गिनेगा)" value="${o.manual||''}">
+<label>किस तारीख तक</label><input id="gdate" type="date" value="${o.date||''}">
+<label>📷 फोटो लगाइए</label><input type="file" accept="image/*" onchange="pickPhoto(this)"><div id="prev">${o.photo?`<img class="ph" src="${o.photo}">`:''}</div>
+<button class="btn g" style="width:100%;font-size:18px" onclick="saveGoal()">💾 गोल सेव करें</button></div>
+<div class="card"><h3>📊 गोल एनालिसिस</h3>${goalAnalysis()||'<p>पहला गोल बनाइए, एनालिसिस यहाँ आएगा</p>'}
+<button class="btn gr" onclick="copy(goalText())">📋 सभी गोल कॉपी</button><button class="btn g" onclick="wa(goalText())">💬 WhatsApp</button></div>
+${PERIODS.map(p=>{let gs=D.goals.map((g,i)=>[g,i]).filter(([g])=>g.period==p);if(!gs.length)return'';
+return `<div class="card"><h3>📅 ${p} का गोल</h3>${gs.map(([g,i])=>goalCard(g,i)).join('')}</div>`}).join('')}`}
+function saveGoal(){let o={period:$('gp').value,type:$('gt').value,title:$('gtitle').value,target:+$('gtarget').value||0,manual:+$('gmanual').value||0,date:$('gdate').value,photo:tempPhoto||(edit>=0?D.goals[edit].photo:'')};
+if(edit>=0)D.goals[edit]=o;else D.goals.unshift(o);edit=-1;tempPhoto='';save();render();alert('गोल सेव हो गया 🎯')}
+function goalText(){return COMPANY+'\n'+D.profile.name+' के गोल 🎯\n'+D.goals.map(g=>g.period+' | '+g.type+' '+g.title+' : '+goalNow(g)+'/'+g.target).join('\n')}
+function home(){let sb=stockBoard(),ret=D.retail.filter(r=>r.date==today()).reduce((s,r)=>s+r.profit,0),
 mon=D.retail.filter(r=>(r.date||'').slice(0,7)==today().slice(0,7)).reduce((s,r)=>s+r.profit,0);
-let mot=['हार मत मानो, मंज़िल पास है 💪','रोज़ 2 इनवाइट, सफलता पक्की 🔥','टीम बढ़ेगी तो कमाई बढ़ेगी 🏆'][new Date().getDate()%3];
-return `<div class="card"><h3>✏️ मेरा नाम एडिट करें</h3>
-<input id="pn" placeholder="पूरा नाम" value="${esc(D.profile.name)}">
-<input id="pi" placeholder="ID" value="${esc(D.profile.id)}">
-<input id="pr" placeholder="Rank" value="${esc(D.profile.rank||'')}">
-<button class="btn g" style="width:100%" onclick="saveProfile()">💾 नाम सेव करें</button>
-<div class="small">${COMPANY} (फिक्स रहेगा)</div></div>
-<div class="card"><h3>🔥 ${mot}</h3><input placeholder="🔍 नाम या प्रोडक्ट सर्च करें" oninput="homeSearch(this.value)"><div id="hs"></div></div>
+let mot=['हार मत मानो, मंज़िल पास है 💪','रोज़ 2 इनवाइट, सफलता पक्की 🔥','टीम बढ़ेगी तो कमाई बढ़ेगी 🏆','सपना देखा है तो पूरा भी होगा 🌟'][new Date().getDate()%4];
+let due=[...D.followups.filter(x=>x.next&&x.next<=today()).map(x=>'🔁 फॉलोअप: '+x.name+' ('+x.next+')'),
+...D.invites.filter(x=>x.date==today()).map(x=>'📩 इनवाइट: '+x.name),
+...D.zoom.filter(x=>x.date==today()).map(x=>'🎥 Zoom: '+x.title+' '+x.time),
+...D.yatra.filter(x=>x.date>=today()).slice(0,2).map(x=>'✈️ यात्रा: '+x.place+' '+x.date)];
+return `<div class="card"><h3>🔥 ${mot}</h3><input placeholder="🔍 नाम या प्रोडक्ट सर्च करें" oninput="homeSearch(this.value)"><div id="hs"></div></div>
+${due.length?`<div class="card"><h3>📌 आज का काम</h3>${due.map(d=>`<div class="item">${esc(d)}</div>`).join('')}</div>`:''}
+${D.dreams.length?`<div class="card dream" onclick="go('dreams')"><h3>🌟 मेरा सपना</h3><b>${esc(D.dreams[0].title)}</b><div>${esc(D.dreams[0].note||'')}</div></div>`:''}
+${D.goals.length?`<div class="card" onclick="go('goals')"><h3>🎯 गोल एनालिसिस</h3>${goalAnalysis()}</div>`:''}
 <div class="grid">
 <div class="stat" onclick="go('team')">👥 टीम<br><b>${D.team.length}</b></div>
 <div class="stat" onclick="go('list')">📋 लिस्ट<br><b>${D.list.length}</b></div>
 <div class="stat" onclick="go('invites')">📩 आज इनवाइट<br><b>${D.invites.filter(x=>x.date==today()).length}</b></div>
 <div class="stat" onclick="go('followups')">🔁 आज फॉलोअप<br><b>${D.followups.filter(x=>x.next==today()).length}</b></div>
-<div class="stat" onclick="go('products')">🌿 कम स्टॉक<br><b>${low}</b></div>
+<div class="stat" onclick="go('products')">📦 स्टॉक DP<br><b>₹${sb.dp.toLocaleString('en-IN')}</b><br>${sb.pc} पीस | BV ${sb.bv}</div>
 <div class="stat" onclick="go('retail')">💰 आज रिटेल मुनाफा<br><b>₹${ret}</b><br>महीना ₹${mon}</div>
 <div class="stat" onclick="go('zoom')">🎥 आज Zoom<br><b>${D.zoom.filter(x=>x.date==today()).length}</b></div>
-<div class="stat" onclick="go('goals')">🎯 लक्ष्य<br><b>${D.goals.length}</b></div></div>
-<div class="card">💾 जगह: ${(JSON.stringify(D).length/1024).toFixed(1)} KB</div>`}
+<div class="stat" onclick="go('goals')">🎯 गोल<br><b>${D.goals.length}</b></div></div>
+<div class="card"><h3>✏️ मेरा नाम एडिट करें</h3>
+<input id="pn" placeholder="पूरा नाम" value="${esc(D.profile.name)}">
+<input id="pi" placeholder="ID" value="${esc(D.profile.id)}">
+<input id="pr" placeholder="Rank" value="${esc(D.profile.rank||'')}">
+<button class="btn g" style="width:100%" onclick="saveProfile()">💾 नाम सेव करें</button>
+<div class="small">${COMPANY} (फिक्स रहेगा) | 💾 जगह: ${(JSON.stringify(D).length/1024).toFixed(1)} KB</div></div>`}
 function homeSearch(q){if(!q){$('hs').innerHTML='';return}let h='';
 ['list','invites','followups','team','products','training'].forEach(k=>D[k].forEach(o=>{if(txt(o).toLowerCase().includes(q.toLowerCase()))
 h+=`<div class="item"><b>${P[k].t}</b><br>${esc(txt(o)).replace(/\n/g,'<br>')}</div>`}));
@@ -156,39 +263,20 @@ ${D.retail.map((r,i)=>[r,i]).filter(([r])=>txt(r).toLowerCase().includes(query.t
 function saveRetail(){let p=D.products[+$('rp').value],q=+$('rq').value||1;
 D.retail.unshift({product:p.name,qty:q,customer:$('rc').value,mobile:$('rm').value,date:$('rd').value,amount:q*p.mrp,profit:q*(p.mrp-p.dp)});
 p.stock=Math.max(0,p.stock-q);save();render();alert('रिटेल सेव, स्टॉक घट गया ✅')}
-function goalNow(g){if(g.type=='टीम मेंबर')return D.team.length;if(g.type=='इनवाइट')return D.invites.length;
-if(g.type=='रिटेल इनकम')return D.retail.reduce((s,r)=>s+r.profit,0);if(g.type=='रिटेल बिक्री')return D.retail.reduce((s,r)=>s+r.amount,0);return +g.manual||0}
-function goals(){return form('goals')+`<div class="card"><button class="btn gr" onclick="copy(D.goals.map(txt).join('\\n---\\n'))">📋 सभी गोल कॉपी</button>
-${D.goals.map((g,i)=>{let now=goalNow(g),pc=g.target?Math.min(100,Math.round(now/g.target*100)):0;
-return `<div class="item"><b>🎯 ${esc(g.title)}</b> (${g.type})<div>${now} / ${g.target} = ${pc}%</div>
-<div class="bar"><i style="width:${pc}%"></i></div>${g.photo?`<img src="${esc(g.photo)}" style="width:100%;border-radius:10px">`:''}
-<button class="btn gr" onclick="copy(txt(D.goals[${i}]))">📋 कॉपी</button><button class="btn g" onclick="wa(txt(D.goals[${i}]))">💬 WhatsApp</button>
-<button class="btn o" onclick="edit=${i};render()">✏️ एडिट</button><button class="btn r" onclick="del('goals',${i})">🗑️ डिलीट</button></div>`}).join('')}</div>`}
-function analysis(){let L=D.team.filter(x=>x.side=='Left').length,R=D.team.filter(x=>x.side=='Right').length;
-let s=COMPANY+'\n'+D.profile.name+' | ID: '+D.profile.id+'\n📊 एनालिसिस\nटीम '+D.team.length+' (Left '+L+', Right '+R+')\nलिस्ट '+D.list.length+'\nइनवाइट '+D.invites.length+'\nफॉलोअप '+D.followups.length+'\nप्रोडक्ट '+D.products.length+'\nरिटेल मुनाफा ₹'+D.retail.reduce((a,r)=>a+r.profit,0);
-return `<div class="card"><h3>📊 एनालिसिस</h3><pre style="white-space:pre-wrap">${esc(s)}</pre>
+function analysisText(){let sb=stockBoard(),L=D.team.filter(x=>x.side=='Left').length,R=D.team.filter(x=>x.side=='Right').length;
+return COMPANY+'\n'+D.profile.name+' | ID: '+D.profile.id+'\n📊 एनालिसिस\nटीम '+D.team.length+' (Left '+L+', Right '+R+')\nलिस्ट '+D.list.length+'\nइनवाइट '+D.invites.length+'\nफॉलोअप '+D.followups.length+'\nस्टॉक '+sb.pc+' पीस, DP ₹'+sb.dp+', MRP ₹'+sb.mrp+', BV '+sb.bv+'\nरिटेल मुनाफा ₹'+D.retail.reduce((a,r)=>a+r.profit,0)+'\n'+goalText()}
+function analysis(){return `<div class="card"><h3>📊 एनालिसिस</h3><pre style="white-space:pre-wrap">${esc(analysisText())}</pre>
+<h3>🎯 गोल एनालिसिस</h3>${goalAnalysis()||'गोल नहीं बनाया'}
 <button class="btn gr" onclick="copy(analysisText())">📋 एनालिसिस कॉपी</button>
 <button class="btn g" onclick="wa(analysisText())">💬 WhatsApp</button>
 <button class="btn" onclick="copy(JSON.stringify(D))">📋 बैकअप कॉपी करें (सारा डेटा)</button>
 <button class="btn o" onclick="restore()">📂 बैकअप वापस डालें</button>
 <button class="btn r" onclick="if(confirm('सारा डेटा डिलीट?')&&confirm('पक्का?')){localStorage.removeItem('ytm2');location.reload()}">🗑️ सारा डेटा डिलीट</button></div>`}
-function analysisText(){return COMPANY+'\n'+D.profile.name+' | ID: '+D.profile.id+'\nटीम '+D.team.length+'\nलिस्ट '+D.list.length+'\nइनवाइट '+D.invites.length+'\nरिटेल मुनाफा ₹'+D.retail.reduce((a,r)=>a+r.profit,0)}
-function restore(){let s=prompt('बैकअप पेस्ट करें');if(s){try{D=JSON.parse(s);if(!D.profile)D.profile=seed.profile;save();render();alert('हो गया ✅')}catch(e){alert('गलत बैकअप')}}}
-function addPage(){let n=prompt('नए पेज का नाम लिखिए');if(n){D.custom.push({title:n,items:[]});save();go('custom'+(D.custom.length-1))}}
-function customPage(i){let c=D.custom[i];return `<div class="card"><h3>📌 ${esc(c.title)}</h3>
-<input id="ct" placeholder="शीर्षक"><textarea id="cn" placeholder="नोट"></textarea>
-<button class="btn g" style="width:100%" onclick="D.custom[${i}].items.unshift({title:ct.value,note:cn.value});save();render()">💾 सेव करें</button>
-<input placeholder="🔍 सर्च" value="${esc(query)}" oninput="query=this.value;render()">
-<button class="btn gr" onclick="copy(D.custom[${i}].items.map(txt).join('\\n---\\n'))">📋 सभी कॉपी</button>
-<button class="btn r" onclick="if(confirm('ये पेज हटाएँ?')){D.custom.splice(${i},1);save();go('home')}">🗑️ पेज हटाएँ</button>
-${c.items.map((o,j)=>[o,j]).filter(([o])=>txt(o).toLowerCase().includes(query.toLowerCase())).map(([o,j])=>`<div class="item"><b>${esc(o.title)}</b><div class="small">${esc(o.note||'')}</div>
-<button class="btn gr" onclick="copy(txt(D.custom[${i}].items[${j}]))">📋 कॉपी</button>
-<button class="btn g" onclick="wa(txt(D.custom[${i}].items[${j}]))">💬 WhatsApp</button>
-<button class="btn r" onclick="D.custom[${i}].items.splice(${j},1);save();render()">🗑️ डिलीट</button></div>`).join('')}</div>`}
+function restore(){let s=prompt('बैकअप पेस्ट करें');if(s){try{D=JSON.parse(s);['profile','dreams','goals','custom'].forEach(k=>{if(!D[k])D[k]=seed[k]});D.custom.forEach(c=>{if(!c.fields)c.fields=['शीर्षक','नोट']});save();render();alert('हो गया ✅')}catch(e){alert('गलत बैकअप')}}}
 function render(){head();tabs();let h='';
-if(cur=='home')h=home();else if(cur=='order')h=order();else if(cur=='retail')h=retail();
-else if(cur=='goals')h=goals();else if(cur=='analysis')h=analysis();
-else if(cur.startsWith('custom'))h=customPage(+cur.slice(6));else h=listPage(cur);
+if(cur=='home')h=home();else if(cur=='dreams')h=dreamsPage();else if(cur=='goals')h=goalsPage();
+else if(cur=='newpage')h=newPage();else if(cur=='order')h=order();else if(cur=='retail')h=retail();
+else if(cur=='analysis')h=analysis();else if(cur.startsWith('custom'))h=customPage(+cur.slice(6));else h=listPage(cur);
 $('app').innerHTML=h;if(cur=='order')calc()}
 render();
 </script></body></html>
