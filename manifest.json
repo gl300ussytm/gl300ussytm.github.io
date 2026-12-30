@@ -1,15 +1,15 @@
 {
-  "name": "GL300 USS - YTM INDIA",
+  "name": "GL300 USS YTM",
   "short_name": "GL300 USS",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#0a1f44",
-  "theme_color": "#0a1f44",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
   "icons": [
     {
-      "src": "IMG-20261230-WA0109.webp",
-      "sizes": "1024x1024",
-      "type": "image/webp",
+      "src": "https://ui-avatars.com/api/?name=GL&background=f97316&color=ffffff&size=512&bold=true",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
