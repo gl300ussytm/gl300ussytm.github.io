@@ -529,4 +529,34 @@ Object.assign(MODULES, {
   saveAll(); showPages();
 })();
 </script>
+  <script>
+(function(){
+  let b=document.createElement("button");
+  b.textContent="🎤 नया पेज बोलकर बनाओ";
+  b.style="position:fixed;bottom:90px;right:15px;z-index:9999;padding:14px 18px;font-size:18px;border-radius:30px;background:#0a7d2c;color:#fff;border:none;box-shadow:0 3px 10px rgba(0,0,0,.4)";
+  document.body.appendChild(b);
+  b.onclick=function(){
+    let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){alert("इस फोन में माइक नहीं चल रहा");return;}
+    let r=new SR(); r.lang="hi-IN"; r.interimResults=false;
+    b.textContent="🔴 सुन रहा हूँ, बोलिए...";
+    r.onresult=function(e){
+      b.textContent="🎤 नया पेज बोलकर बनाओ";
+      let t=e.results[0][0].transcript;
+      let page="नया पेज", cols=[];
+      let m=t.match(/पेज का नाम\s+(.+?)(,| कॉलम| खाना|$)/);
+      if(m) page=m[1].trim();
+      let part=t.split(/कॉलम|खाना|कलम/)[1]||"";
+      cols=part.split(/,| और | फिर /).map(s=>s.trim()).filter(s=>s.length>0);
+      if(cols.length==0){alert("कॉलम के नाम समझ नहीं आए, ऐसे बोलिए: पेज का नाम लेनदेन, कॉलम डेट, नाम, मूल्य");return;}
+      MODULES[page]=cols;
+      if(!data[page]) data[page]=[];
+      saveAll(); showPages();
+      alert(page+" पेज बन गया, "+cols.length+" कॉलम: "+cols.join(", "));
+    };
+    r.onerror=function(){b.textContent="🎤 नया पेज बोलकर बनाओ";};
+    r.start();
+  };
+})();
+</script>
 </body></html>
