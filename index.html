@@ -559,4 +559,117 @@ Object.assign(MODULES, {
   };
 })();
 </script>
+  <script>
+(function(){
+setInterval(function(){
+  document.querySelectorAll("button").forEach(function(b){
+    if(b.id!=="npMic" && b.textContent.includes("नया पेज बोलकर बनाओ")){
+      b.style.display="none";
+      b.onclick=null;
+      b.disabled=true;
+    }
+  });
+},300);
+let KEY="mereNayePageV2";
+let pages=JSON.parse(localStorage.getItem(KEY)||"[]");
+let box=document.createElement("div");
+box.style="padding:10px;font-family:sans-serif;background:#f4f6f8";
+document.body.prepend(box);
+function save(){localStorage.setItem(KEY,JSON.stringify(pages));}
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
+function render(){
+  let h='<button onclick="npDelOld()" style="width:100%;padding:14px;font-size:17px;border:none;border-radius:12px;background:#c62828;color:#fff;margin-bottom:10px">🗑️ पुराना गलत Kirana पेज मिटाओ</button>';
+  h+='<button id="npMic" style="width:100%;padding:16px;font-size:19px;border:none;border-radius:12px;background:#0a7d2c;color:#fff">🎤 नया पेज बनाओ (फाइनल)</button>';
+  h+='<div style="font-size:14px;color:#555;margin:6px 2px">ऐसे बोलिए: पेज का नाम किराना, कॉलम डेट, नाम, मूल्य, बाकी</div>';
+  pages.forEach(function(p,pi){
+    h+='<div style="background:#fff;border-radius:12px;padding:12px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.15)">';
+    h+='<h2 style="margin:4px 0">📄 '+esc(p.name)+'</h2>';
+    h+='<input placeholder="🔍 खोजो..." oninput="npSearch('+pi+',this.value)" style="width:100%;padding:10px;font-size:16px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box">';
+    h+='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin-top:8px"><tr>';
+    p.cols.forEach(function(c,ci){
+      h+='<th style="border:1px solid #bbb;background:#e3f2fd;padding:8px">'+esc(c)+' <button onclick="npDelCol('+pi+','+ci+')" style="border:none;background:none;color:red;font-size:15px">✖</button></th>';
+    });
+    h+='<th style="border:1px solid #bbb;background:#ffebee;padding:8px">मिटाओ</th></tr>';
+    p.rows.forEach(function(r,ri){
+      h+='<tr class="npRow'+pi+'">';
+      p.cols.forEach(function(c,ci){
+        h+='<td style="border:1px solid #ccc;padding:2px"><input value="'+esc(r[ci])+'" oninput="npEdit('+pi+','+ri+','+ci+',this.value)" style="width:100%;border:none;padding:9px 4px;font-size:16px;box-sizing:border-box;background:repeating-linear-gradient(#fff,#fff 30px,#dbeafe 31px)"></td>';
+      });
+      h+='<td style="border:1px solid #ccc;text-align:center"><button onclick="npDelRow('+pi+','+ri+')" style="border:none;background:none;font-size:19px">🗑️</button></td></tr>';
+    });
+    h+='<tr style="background:#fff8e1;font-weight:bold">';
+    p.cols.forEach(function(c,ci){
+      let tot=0,has=false;
+      p.rows.forEach(function(r){let n=parseFloat(r[ci]);if(!isNaN(n)){tot+=n;has=true;}});
+      h+='<td style="border:1px solid #bbb;padding:8px">'+(has?tot:"")+'</td>';
+    });
+    h+='<td style="border:1px solid #bbb;padding:8px">टोटल</td></tr></table></div>';
+    h+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">';
+    h+='<button onclick="npAddRow('+pi+')" style="flex:1;padding:12px;border:none;border-radius:8px;background:#ef6c00;color:#fff;font-size:16px">➕ नई लाइन</button>';
+    h+='<button onclick="npAddCol('+pi+')" style="flex:1;padding:12px;border:none;border-radius:8px;background:#00838f;color:#fff;font-size:16px">➕ नया खाना</button>';
+    h+='<button onclick="npSave()" style="flex:1;padding:12px;border:none;border-radius:8px;background:#1565c0;color:#fff;font-size:16px">💾 सेव</button>';
+    h+='<button onclick="npCopy('+pi+')" style="flex:1;padding:12px;border:none;border-radius:8px;background:#6a1b9a;color:#fff;font-size:16px">📋 कॉपी</button>';
+    h+='<button onclick="npDelPage('+pi+')" style="flex:1;padding:12px;border:none;border-radius:8px;background:#c62828;color:#fff;font-size:16px">🗑️ पेज डिलीट</button>';
+    h+='</div></div>';
+  });
+  box.innerHTML=h;
+  document.getElementById("npMic").onclick=listen;
+}
+window.npDelOld=function(){
+  if(!confirm("पुराना गलत Kirana पेज मिटा दूँ?"))return;
+  ["Kirana","kirana","किराना","नया पेज"].forEach(function(n){
+    if(typeof MODULES!=="undefined")delete MODULES[n];
+    if(typeof data!=="undefined")delete data[n];
+  });
+  if(typeof saveAll==="function")saveAll();
+  alert("मिट गया, पेज फिर खुलेगा");
+  location.reload();
+};
+window.npEdit=function(pi,ri,ci,v){pages[pi].rows[ri][ci]=v;save();};
+window.npAddRow=function(pi){pages[pi].rows.push(pages[pi].cols.map(function(){return "";}));save();render();};
+window.npDelRow=function(pi,ri){if(confirm("ये लाइन मिटा दूँ?")){pages[pi].rows.splice(ri,1);save();render();}};
+window.npAddCol=function(pi){let c=prompt("नए खाने का नाम लिखिए");if(c){pages[pi].cols.push(c);pages[pi].rows.forEach(function(r){r.push("");});save();render();}};
+window.npDelCol=function(pi,ci){if(confirm(pages[pi].cols[ci]+" खाना मिटा दूँ?")){pages[pi].cols.splice(ci,1);pages[pi].rows.forEach(function(r){r.splice(ci,1);});save();render();}};
+window.npDelPage=function(pi){if(confirm(pages[pi].name+" पूरा पेज डिलीट कर दूँ?")){pages.splice(pi,1);save();render();}};
+window.npSave=function(){save();alert("सेव हो गया");render();};
+window.npCopy=function(pi){
+  let p=pages[pi];
+  let txt=p.name+"\n"+p.cols.join(" | ")+"\n"+p.rows.map(function(r){return r.join(" | ");}).join("\n");
+  navigator.clipboard.writeText(txt);alert("कॉपी हो गया, WhatsApp पर चिपका दीजिए");
+};
+window.npSearch=function(pi,v){
+  document.querySelectorAll(".npRow"+pi).forEach(function(tr){
+    tr.style.display=Array.from(tr.querySelectorAll("input")).some(function(i){return i.value.toLowerCase().includes(v.toLowerCase());})?"":"none";
+  });
+};
+function makePage(t){
+  let page="नया पेज",cols=[];
+  let m=t.match(/पेज का नाम\s+(.+?)(,| कॉलम| खाना| कलम|$)/);
+  if(m)page=m[1].trim();
+  let part=t.split(/कॉलम|खाना|कलम/)[1]||"";
+  cols=part.split(/,| और | फिर /).map(function(s){return s.trim();}).filter(function(s){return s.length>0;});
+  if(cols.length==0){
+    let typed=prompt("समझ नहीं आया। ऐसे लिखिए: किराना: डेट, नाम, मूल्य");
+    if(!typed)return;
+    let a=typed.split(":");page=(a[0]||"नया पेज").trim();
+    cols=(a[1]||"").split(",").map(function(s){return s.trim();}).filter(Boolean);
+    if(cols.length==0)return;
+  }
+  let rows=[];for(let i=0;i<10;i++)rows.push(cols.map(function(){return "";}));
+  pages.unshift({name:page,cols:cols,rows:rows});save();render();
+  alert(page+" पेज बन गया, "+cols.length+" खाने: "+cols.join(", "));
+  window.scrollTo(0,0);
+}
+function listen(){
+  let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){makePage("");return;}
+  let r=new SR();r.lang="hi-IN";
+  let b=document.getElementById("npMic");b.textContent="🔴 सुन रहा हूँ, बोलिए...";
+  r.onresult=function(e){makePage(e.results[0][0].transcript);};
+  r.onerror=function(){render();makePage("");};
+  r.start();
+}
+render();
+})();
+</script>
 </body></html>
