@@ -662,4 +662,18 @@ document.addEventListener("click",function(e){
  location.reload();
 },true);
 </script>
+  <script>
+setInterval(function(){
+ document.querySelectorAll("#npTable table").forEach(function(tb){
+  const th=[...tb.querySelectorAll("th")].map(x=>x.textContent.trim());
+  const iK=th.indexOf("खरीदा"),iB=th.indexOf("बेचा"),iS=th.indexOf("बचाया");
+  if(iK<0||iB<0||iS<0)return;
+  tb.querySelectorAll("tr").forEach(function(tr){
+   const td=tr.querySelectorAll("td");if(!td.length)return;
+   const k=parseFloat(td[iK].textContent),b=parseFloat(td[iB].textContent);
+   td[iS].textContent=(!isNaN(k)&&!isNaN(b))?(b-k):"";
+  });
+ });
+},500);
+</script>
 </body></html>
