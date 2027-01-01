@@ -676,10 +676,23 @@ setInterval(function(){
  });
 },500);
 </script>
-  <script>
+<script>
 (function(){
 let lastReport="";
 const num=v=>{const n=parseFloat(String(v).replace(/[^0-9.\-]/g,""));return isNaN(n)?null:n;};
+function fixKramank(){
+ const tb=document.querySelector("#npTable table");if(!tb)return;
+ const th=[...tb.querySelectorAll("th")];
+ if(!th.length||th[0].textContent.trim()!=="नाम")return;
+ if(!th[1]||th[1].textContent.trim()!=="तारीख")return;
+ th[0].textContent="क्रमांक";
+ let i=1;
+ tb.querySelectorAll("tr").forEach(tr=>{
+  if(tr.id==="npFoot")return;
+  const td=[...tr.querySelectorAll("td")];if(!td.length)return;
+  td[0].textContent=i++;
+ });
+}
 function getData(){
  const tb=document.querySelector("#npTable table");if(!tb)return null;
  const th=[...tb.querySelectorAll("th")].map(x=>x.textContent.trim());
@@ -725,7 +738,7 @@ function addFooter(){
  tb.appendChild(tr);
 }
 function calc(){
- autoTotalKharch();
+ fixKramank();autoTotalKharch();
  const out=document.querySelector("#npReport");
  const n=+document.querySelector("#npNum").value;
  const d=getData();if(!d){out.innerHTML="पहले पेज खोलो";return;}
@@ -790,7 +803,7 @@ function addBar(){
  };
 }
 setInterval(addBar,500);
-setInterval(()=>{autoTotalKharch();addFooter();},1500);
+setInterval(()=>{fixKramank();autoTotalKharch();addFooter();},1500);
 })();
 </script>
 </body></html>
