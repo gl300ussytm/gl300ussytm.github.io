@@ -683,7 +683,7 @@ const num=v=>{const n=parseFloat(String(v).replace(/[^0-9.\-]/g,""));return isNa
 function fixKramank(){
  const tb=document.querySelector("#npTable table");if(!tb)return;
  const th=[...tb.querySelectorAll("th")];
- if(!th.length||th[0].textContent.trim()!=="नाम")return;
+ if(!th.length||!["नाम","क्रमांक"].includes(th[0].textContent.trim()))return;
  if(!th[1]||th[1].textContent.trim()!=="तारीख")return;
  th[0].textContent="क्रमांक";
  let i=1;
@@ -740,11 +740,13 @@ function addFooter(){
 function calc(){
  fixKramank();autoTotalKharch();
  const out=document.querySelector("#npReport");
- const n=+document.querySelector("#npNum").value;
+ let from=+document.querySelector("#npFrom").value;
+ let to=+document.querySelector("#npTo").value;
+ if(from>to){let t=from;from=to;to=t;}
  const d=getData();if(!d){out.innerHTML="पहले पेज खोलो";return;}
  const{th,rows:all}=d;
  const iKram=th.indexOf("क्रमांक"),iName=th.indexOf("नाम");
- let rows=iKram>-1?all.filter(r=>{const k=num(r[iKram]);return k!==null&&k>=1&&k<=n;}):all.slice(0,n);
+ let rows=iKram>-1?all.filter(r=>{const k=num(r[iKram]);return k!==null&&k>=from&&k<=to;}):all.slice(from-1,to);
  const skip=["क्रमांक","नाम","गाँव","मोबाइल","तारीख","कॉल","प्रोडक्ट","सामान","नोट","पद"];
  let totals={};
  th.forEach((h,j)=>{
@@ -755,7 +757,7 @@ function calc(){
  });
  let parts=Object.keys(totals).map(h=>h+" "+totals[h]);
  let lines=[];
- lines.push("1 से "+n+" तक: "+parts.slice(0,3).join(" | "));
+ lines.push(from+" से "+to+" तक: "+parts.slice(0,3).join(" | "));
  if(parts.length>3)lines.push(parts.slice(3,6).join(" | "));
  if(parts.length>6)lines.push(parts.slice(6).join(" | "));
  let bakiCol=["बाकी","उधारी","बकाया"].find(k=>th.includes(k));
@@ -771,34 +773,39 @@ function calc(){
 function addBar(){
  const table=document.querySelector("#npTable");
  if(!table||document.querySelector("#npReportBar"))return;
- let opts="";
- for(let i=1;i<=1000;i++)opts+=`<option value="${i}"${i===5?" selected":""}>${i}</option>`;
+ let optsFrom="",optsTo="";
+ for(let i=1;i<=1000;i++){
+  optsFrom+=`<option value="${i}"${i===1?" selected":""}>${i}</option>`;
+  optsTo+=`<option value="${i}"${i===5?" selected":""}>${i}</option>`;
+ }
  const bar=document.createElement("div");bar.id="npReportBar";
  bar.innerHTML=`
- <span style="font-weight:bold;font-size:13px">📊 टोटल</span>
- <select id="npNum" style="font-size:13px;padding:5px;border-radius:6px;width:80px">${opts}</select>
+ <span style="font-weight:bold;font-size:13px">📊</span>
+ <select id="npFrom" style="font-size:13px;padding:5px;border-radius:6px;width:70px">${optsFrom}</select>
+ <span style="font-size:13px">से</span>
+ <select id="npTo" style="font-size:13px;padding:5px;border-radius:6px;width:70px">${optsTo}</select>
  <span style="font-size:13px">तक</span>
- <button id="npSee" style="font-size:13px;padding:5px 10px;margin:2px;border-radius:6px">देखो</button>
- <button id="npPdf" style="font-size:13px;padding:5px 10px;margin:2px;border-radius:6px">📄 PDF / कॉपी</button>
- <button id="npMin" style="font-size:13px;padding:5px 10px;margin:2px;border-radius:6px">➖ छोटा करो</button>
+ <button id="npSee" style="font-size:13px;padding:5px 8px;margin:2px;border-radius:6px">देखो</button>
+ <button id="npCopy" style="font-size:13px;padding:5px 8px;margin:2px;border-radius:6px">📋 कॉपी</button>
+ <button id="npMin" title="छोटा करो" style="font-size:16px;font-weight:bold;padding:4px 11px;margin:2px;border-radius:6px">−</button>
  <div id="npReport" style="font-weight:bold;margin:5px 0;font-size:12px;line-height:1.5"></div>`;
  table.parentNode.insertBefore(bar,table);
  document.querySelector("#npSee").onclick=calc;
- document.querySelector("#npNum").onchange=calc;
- document.querySelector("#npPdf").onclick=async()=>{
-  if(!lastReport)calc();
-  try{await navigator.clipboard.writeText(lastReport);alert("📋 कॉपी हो गई");}catch(e){prompt("कॉपी करो:",lastReport);}
-  window.print();
+ document.querySelector("#npFrom").onchange=calc;
+ document.querySelector("#npTo").onchange=calc;
+ document.querySelector("#npCopy").onclick=async()=>{
+  calc();
+  try{await navigator.clipboard.writeText(lastReport);alert("📋 कॉपी हो गई, अब कहीं भी पेस्ट कर दो");}catch(e){prompt("कॉपी करो:",lastReport);}
  };
  document.querySelector("#npMin").onclick=function(){
   const t=document.querySelector("#npTable");
   const r=document.querySelector("#npReport");
   if(t.style.display==="none"){
    t.style.display="";r.style.display="";
-   this.textContent="➖ छोटा करो";
+   this.textContent="−";this.title="छोटा करो";
   }else{
    t.style.display="none";r.style.display="none";
-   this.textContent="➕ खोलो";
+   this.textContent="+";this.title="खोलो";
   }
  };
 }
