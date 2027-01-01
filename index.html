@@ -676,107 +676,228 @@ setInterval(function(){
  });
 },500);
 </script>
-  <script>
+ <script>
 (function(){
-function num(v){const n=parseFloat(String(v).replace(/[^0-9.\-]/g,""));return isNaN(n)?null:n;}
-function pdate(s){
- const m=String(s).match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
- if(!m)return null;
- let y=+m[3];if(y<100)y+=2000;
- return new Date(y,+m[2]-1,+m[1]);
-}
-function calc(days){
- const tb=document.querySelector("#npTable table");
- const out=document.querySelector("#npReport");
- if(!tb){out.innerHTML="पहले पेज खोलो";return;}
+let lastReport="",lastHTML="",lastCount=0,undoHTML="";
+const num=v=>{const n=parseFloat(String(v).replace(/[^0-9.\-]/g,""));return isNaN(n)?null:n;};
+const pdate=s=>{const m=String(s).match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);if(!m)return null;let y=+m[3];if(y<100)y+=2000;return new Date(y,+m[2]-1,+m[1]);};
+const today0=()=>{const d=new Date();d.setHours(0,0,0,0);return d;};
+function getData(){
+ const tb=document.querySelector("#npTable table");if(!tb)return null;
  const th=[...tb.querySelectorAll("th")].map(x=>x.textContent.trim());
- const iDate=th.indexOf("तारीख");
- const today=new Date();today.setHours(0,0,0,0);
  let rows=[];
  tb.querySelectorAll("tr").forEach(tr=>{
   const td=[...tr.querySelectorAll("td")];if(!td.length)return;
   const vals=td.map(x=>x.textContent.trim());
-  if(!vals.some(v=>v))return;
-  const d=iDate>-1?pdate(vals[iDate]):null;
-  if(days&&d){
-   const diff=Math.floor((today-d)/86400000);
-   if(diff<0||diff>=days)return;
-  }
-  rows.push({vals,d});
+  if(vals.some(v=>v))rows.push(vals);
  });
- const skip=["क्रमांक","नाम","गाँव","मोबाइल","तारीख","कॉल","प्रोडक्ट","सामान","नोट","पद"];
+ return{tb,th,rows};
+}
+function addFooter(){
+ const d=getData();if(!d)return;
+ const{tb,th,rows}=d;
+ let old=tb.querySelector("#npFoot");if(old)old.remove();
+ const skip=["क्रमांक","नाम","गाँव","मोबाइल","तारीख","कॉल","प्रोडक्ट","सामान","नोट","पद","अगली तारीख","किस्त तारीख"];
+ let tr=document.createElement("tr");tr.id="npFoot";tr.style.fontWeight="bold";tr.style.background="#fef9c3";
+ th.forEach((h,j)=>{
+  let td=document.createElement("td");
+  if(j===0)td.textContent="टोटल";
+  else if(!skip.includes(h)){
+   let s=0,c=0;
+   rows.forEach(r=>{const n=num(r[j]);if(n!==null&&r[j]!==""){s+=n;c++;}});
+   td.textContent=c?s:"";
+  }
+  tr.appendChild(td);
+ });
+ tb.appendChild(tr);
+}
+function watchUndo(){
+ const box=document.querySelector("#npTable");if(!box)return;
+ const d=getData();if(!d)return;
+ let count=d.rows.length,html=box.innerHTML;
+ if(lastHTML&&count<lastCount)undoHTML=lastHTML;
+ if(html!==lastHTML){lastHTML=html;lastCount=count;}
+}
+function calc(days){
+ const out=document.querySelector("#npReport");const data=getData();
+ if(!data){out.innerHTML="पहले पेज खोलो";return;}
+ const{th,rows:all}=data;
+ const iDate=th.indexOf("तारीख"),iName=th.indexOf("नाम"),iMob=th.indexOf("मोबाइल"),iGaon=th.indexOf("गाँव");
+ const today=today0();
+ let rows=all.filter(r=>{
+  if(!days||iDate<0)return true;
+  const d=pdate(r[iDate]);if(!d)return false;
+  const diff=Math.floor((today-d)/86400000);
+  return diff>=0&&diff<days;
+ });
+ const skip=["क्रमांक","नाम","गाँव","मोबाइल","तारीख","कॉल","प्रोडक्ट","सामान","नोट","पद","अगली तारीख","किस्त तारीख"];
  let totals={},counts={};
  th.forEach((h,j)=>{
   if(skip.includes(h))return;
   let s=0,c=0;
-  rows.forEach(r=>{const n=num(r.vals[j]);if(n!==null&&r.vals[j]!==""){s+=n;c++;}});
+  rows.forEach(r=>{const n=num(r[j]);if(n!==null&&r[j]!==""){s+=n;c++;}});
   if(c){totals[h]=s;counts[h]=c;}
  });
- const label=days===1?"आज":days===7?"7 दिन":days===30?"महीना":"सब";
- let lines=["📊 "+label+" का हिसाब","कुल लाइन: "+rows.length];
- Object.keys(totals).forEach(h=>{
-  lines.push(h+" कुल = "+totals[h]+" | रोज औसत = "+Math.round(totals[h]/Math.max(1,counts[h])*100)/100);
- });
+ const label=days===1?"आज":days?days+" दिन":"सब";
+ let L=["📊 "+label+" का टोटल रिपोर्ट","कुल लाइन: "+rows.length];
+ Object.keys(totals).forEach(h=>L.push(h+" कुल = "+totals[h]+" | औसत = "+Math.round(totals[h]/counts[h]*100)/100));
  const bachaya=totals["बचाया"]??totals["मार्जिन"];
  const kharch=(totals["घर खर्च"]||0)+(totals["आउट खर्च"]||0)+(totals["खर्च"]||0);
- if(bachaya!==undefined&&kharch)lines.push("शुद्ध बचत = "+(bachaya-kharch));
- if(totals["बेचा"]&&bachaya!==undefined)lines.push("मार्जिन = "+Math.round(bachaya/totals["बेचा"]*10000)/100+"%");
- if(totals["बिक्री"]&&bachaya!==undefined)lines.push("मार्जिन = "+Math.round(bachaya/totals["बिक्री"]*10000)/100+"%");
- let kharchCols=Object.keys(totals).filter(h=>h.includes("खर्च"));
- if(kharchCols.length){
-  let big=kharchCols.sort((a,b)=>totals[b]-totals[a])[0];
-  lines.push("सबसे बड़ा खर्च: "+big+" = "+totals[big]);
- }
- const keyCol=th.indexOf("बेचा")>-1?"बेचा":th.indexOf("बिक्री")>-1?"बिक्री":th.indexOf("बचाया")>-1?"बचाया":null;
- if(keyCol){
-  const j=th.indexOf(keyCol);let best=null,worst=null;
-  rows.forEach(r=>{
-   const n=num(r.vals[j]);if(n===null)return;
-   const item={n,d:r.vals[iDate]||r.vals[0]};
-   if(!best||n>best.n)best=item;
-   if(!worst||n<worst.n)worst=item;
-  });
-  if(best)lines.push("सबसे अच्छा दिन: "+best.d+" "+keyCol+" "+best.n);
-  if(worst)lines.push("सबसे कम दिन: "+worst.d+" "+keyCol+" "+worst.n);
- }
- if(days===7&&iDate>-1){
-  let prev=0;const j=keyCol?th.indexOf(keyCol):-1;
-  if(j>-1){
-   tb.querySelectorAll("tr").forEach(tr=>{
-    const td=[...tr.querySelectorAll("td")];if(!td.length)return;
-    const d=pdate(td[iDate].textContent);if(!d)return;
-    const diff=Math.floor((today-d)/86400000);
-    if(diff>=7&&diff<14)prev+=num(td[j].textContent)||0;
-   });
-   const now=totals[keyCol]||0;
-   if(prev)lines.push("पिछले 7 दिन से तुलना: "+keyCol+" "+prev+" → "+now+" ("+(now>=prev?"बढ़ा ":"घटा ")+Math.abs(Math.round((now-prev)/prev*100))+"%)");
+ if(bachaya!==undefined&&kharch)L.push("शुद्ध बचत = "+(bachaya-kharch));
+ const bikri=totals["बेचा"]??totals["बिक्री"]??totals["रकम"];
+ if(bikri&&bachaya!==undefined)L.push("मार्जिन = "+Math.round(bachaya/bikri*10000)/100+"%");
+ if(bikri)L.push("GST 18% अलग: बिना GST = "+Math.round(bikri/1.18)+" | GST = "+Math.round(bikri-bikri/1.18));
+ let khCols=Object.keys(totals).filter(h=>h.includes("खर्च"));
+ if(khCols.length){let b=khCols.sort((a,b)=>totals[b]-totals[a])[0];L.push("सबसे बड़ा खर्च: "+b+" = "+totals[b]);}
+ const key=["बेचा","बिक्री","रकम","बचाया","पॉइंट","वजन","दूध"].find(k=>th.includes(k));
+ if(key&&iDate>-1){
+  const j=th.indexOf(key);let byDay={};
+  rows.forEach(r=>{if(r[iDate])byDay[r[iDate]]=(byDay[r[iDate]]||0)+(num(r[j])||0);});
+  let daysList=Object.entries(byDay).sort((a,b)=>(pdate(a[0])||0)-(pdate(b[0])||0));
+  if(daysList.length){
+   L.push("📅 एक-एक दिन का टोटल ("+key+"):");
+   daysList.forEach((x,i)=>L.push((i+1)+". "+x[0]+" = "+x[1]));
   }
  }
- let khali=rows.filter(r=>r.vals.slice(0,th.length-1).some(v=>v==="")).length;
- if(khali)lines.push("खाली खाने वाली लाइन: "+khali);
- out.innerHTML=lines.join("<br>")+
- `<br><button id="npReportCopy" style="font-size:12px;padding:6px 8px;margin:4px 2px;border-radius:6px">📋 रिपोर्ट कॉपी</button>
-  <a target="_blank" href="https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}" style="font-size:12px">💬 WhatsApp भेजो</a>`;
- document.querySelector("#npReportCopy").onclick=async()=>{
-  try{await navigator.clipboard.writeText(lines.join("\n"));alert("📋 रिपोर्ट कॉपी हो गई");}
-  catch(e){prompt("कॉपी करो:",lines.join("\n"));}
+ if(key){
+  const j=th.indexOf(key);let best=null,worst=null;
+  rows.forEach(r=>{const n=num(r[j]);if(n===null)return;const it={n,d:iDate>-1?r[iDate]:(iName>-1?r[iName]:r[0])};if(!best||n>best.n)best=it;if(!worst||n<worst.n)worst=it;});
+  if(best)L.push("सबसे अच्छा: "+best.d+" "+key+" "+best.n);
+  if(worst)L.push("सबसे कम: "+worst.d+" "+key+" "+worst.n);
+  if(days===7&&iDate>-1){
+   let prev=0;
+   all.forEach(r=>{const d=pdate(r[iDate]);if(!d)return;const diff=Math.floor((today-d)/86400000);if(diff>=7&&diff<14)prev+=num(r[j])||0;});
+   const now=totals[key]||0;
+   if(prev)L.push("पिछले 7 दिन से: "+prev+" → "+now+" ("+(now>=prev?"बढ़ा ":"घटा ")+Math.abs(Math.round((now-prev)/prev*100))+"%)");
+  }
+  if(iName>-1){
+   let byName={};
+   rows.forEach(r=>{if(r[iName])byName[r[iName]]=(byName[r[iName]]||0)+(num(r[j])||0);});
+   let rank=Object.entries(byName).sort((a,b)=>b[1]-a[1]).slice(0,5);
+   if(rank.length)L.push("रैंक/सबसे आगे: "+rank.map((x,i)=>(i+1)+". "+x[0]+" "+x[1]).join(" | "));
+  }
+  if(iGaon>-1){
+   let byG={};
+   rows.forEach(r=>{if(r[iGaon])byG[r[iGaon]]=(byG[r[iGaon]]||0)+(num(r[j])||0);});
+   let g=Object.entries(byG).sort((a,b)=>b[1]-a[1]);
+   if(g.length)L.push("गाँव वार "+key+": "+g.map(x=>x[0]+" "+x[1]).join(" | "));
+  }
+ }
+ let bakiHTML="";
+ let bakiCol=["बाकी","उधारी","बकाया"].find(k=>th.includes(k));
+ if(bakiCol){
+  const j=th.indexOf(bakiCol);let list=[];
+  rows.forEach(r=>{
+   const n=num(r[j]);if(n>0){
+    let nm=iName>-1?r[iName]:"";
+    list.push(nm+" "+n);
+    let msg="नमस्ते "+nm+" जी, आपका "+n+" रुपये बाकी है, कृपया जमा कर दें। धन्यवाद।";
+    let mob=iMob>-1?String(r[iMob]).replace(/\D/g,""):"";
+    if(mob.length===10)mob="91"+mob;
+    bakiHTML+=`<br>💬 ${nm} बाकी ${n} <a target="_blank" href="https://wa.me/${mob}?text=${encodeURIComponent(msg)}">WhatsApp मैसेज भेजो</a>`;
+   }
+  });
+  if(list.length)L.push("कुल बाकी वाले: "+list.join(" | "));
+ }
+ let pass=0,fail=0,miss={};
+ th.forEach((h,j)=>{
+  rows.forEach(r=>{
+   if(r[j]==="✓"||(r[j]==="हाँ"&&h!=="कॉल"))pass++;
+   if(r[j]==="✗"){fail++;miss[h]=(miss[h]||0)+1;}
+  });
+ });
+ if(pass||fail){
+  L.push("ट्रैकिंग पास: "+pass+" | फेल: "+fail+" | सफल: "+Math.round(pass/(pass+fail)*100)+"%");
+  let m=Object.entries(miss).sort((a,b)=>b[1]-a[1])[0];
+  if(m)L.push("सबसे ज्यादा छूटा: "+m[0]+" ("+m[1]+" बार)");
+ }
+ if(iName>-1){
+  let names=[...new Set(rows.map(r=>r[iName]).filter(Boolean))];
+  L.push("कुल लोग: "+names.length);
+  if(iMob>-1){
+   let mobs=rows.map(r=>r[iMob]).filter(Boolean);
+   let dm=[...new Set(mobs.filter((m,i)=>mobs.indexOf(m)!==i))];
+   if(dm.length)L.push("⚠️ दोहरा मोबाइल: "+dm.join(", "));
+  }
+  if(iDate>-1){
+   let last={};
+   all.forEach(r=>{const d=pdate(r[iDate]);if(r[iName]&&d&&(!last[r[iName]]||d>last[r[iName]]))last[r[iName]]=d;});
+   let purane=Object.entries(last).filter(([n,d])=>(today-d)/86400000>30).map(([n])=>n);
+   if(purane.length)L.push("30 दिन से न आए: "+purane.join(", "));
+  }
+ }
+ let iCall=th.indexOf("कॉल");
+ if(iCall>-1){
+  let done=rows.filter(r=>r[iCall]==="हाँ"||r[iCall]==="✓").length;
+  L.push("कॉल हुआ: "+done+" | बचे: "+(rows.length-done));
+ }
+ ["अगली तारीख","किस्त तारीख","फॉलो-अप"].forEach(h=>{
+  const j=th.indexOf(h);if(j<0)return;
+  rows.forEach(r=>{const d=pdate(r[j]);if(d&&d>=today)L.push("आगामी "+h+": "+(iName>-1?r[iName]+" ":"")+r[j]);});
+ });
+ if(totals["आया"]!==undefined&&totals["बिका"]!==undefined)L.push("स्टॉक बचा = "+(totals["आया"]-totals["बिका"]));
+ let iHaj=th.indexOf("हाजिरी");
+ if(iHaj>-1){
+  let p=rows.filter(r=>["हाँ","✓","P","उपस्थित"].includes(r[iHaj])).length;
+  L.push("हाजिरी: "+p+"/"+rows.length+" = "+Math.round(p/Math.max(1,rows.length)*100)+"%");
+  let rate=+localStorage.getItem("npRate")||0;
+  if(rate)L.push("मजदूरी/तनख्वाह = "+(p*rate));
+ }
+ let khali=rows.filter(r=>r.slice(0,th.length-1).some(v=>v==="")).length;
+ if(khali)L.push("खाली खाने वाली लाइन: "+khali);
+ let target=+localStorage.getItem("npTarget_"+location.pathname)||0;
+ if(target&&key)L.push("टारगेट "+key+": "+(totals[key]||0)+"/"+target+" | बचा "+Math.max(0,target-(totals[key]||0)));
+ lastReport=L.join("\n");
+ out.innerHTML=L.join("<br>")+bakiHTML+
+ `<br><button id="npCopy" style="font-size:12px;padding:6px 8px;margin:2px;border-radius:6px">📋 कॉपी</button>
+  <a target="_blank" href="https://wa.me/?text=${encodeURIComponent(lastReport)}" style="font-size:12px">💬 WhatsApp</a>
+  <button id="npSpeak" style="font-size:12px;padding:6px 8px;margin:2px;border-radius:6px">🔊 सुनो</button>
+  <button id="npChart" style="font-size:12px;padding:6px 8px;margin:2px;border-radius:6px">📈 ग्राफ</button>
+  <canvas id="npCanvas" width="320" height="160" style="display:block"></canvas>`;
+ document.querySelector("#npCopy").onclick=async()=>{try{await navigator.clipboard.writeText(lastReport);alert("📋 कॉपी हो गई");}catch(e){prompt("कॉपी करो:",lastReport);}};
+ document.querySelector("#npSpeak").onclick=()=>{let u=new SpeechSynthesisUtterance(lastReport.replace(/[📊⚠️📅]/g,""));u.lang="hi-IN";speechSynthesis.speak(u);};
+ document.querySelector("#npChart").onclick=()=>{
+  if(!key)return alert("ग्राफ वाला कॉलम नहीं मिला");
+  const j=th.indexOf(key),cv=document.querySelector("#npCanvas"),ctx=cv.getContext("2d");
+  let vals=rows.map(r=>num(r[j])||0).slice(-15),mx=Math.max(...vals,1);
+  ctx.clearRect(0,0,320,160);ctx.fillStyle="#2563eb";
+  vals.forEach((v,i)=>{let h=v/mx*130;ctx.fillRect(10+i*20,145-h,14,h);});
+  ctx.fillStyle="#000";ctx.fillText(key+" ग्राफ",10,14);
  };
 }
 function addBar(){
  const table=document.querySelector("#npTable");
  if(!table||document.querySelector("#npReportBar"))return;
- const bar=document.createElement("div");
- bar.id="npReportBar";
- bar.innerHTML=`
- <button data-d="1" style="font-size:12px;padding:6px 8px;margin:2px;border-radius:6px">📊 आज</button>
- <button data-d="7" style="font-size:12px;padding:6px 8px;margin:2px;border-radius:6px">📊 7 दिन</button>
- <button data-d="30" style="font-size:12px;padding:6px 8px;margin:2px;border-radius:6px">📊 महीना</button>
- <button data-d="0" style="font-size:12px;padding:6px 8px;margin:2px;border-radius:6px">📊 सब</button>
- <div id="npReport" style="font-weight:bold;margin:6px 0;font-size:14px"></div>`;
+ const bar=document.createElement("div");bar.id="npReportBar";
+ const btn=(t,a)=>`<button data-a="${a}" style="font-size:12px;padding:6px 8px;margin:2px;border-radius:6px">${t}</button>`;
+ bar.innerHTML=btn("📊 आज","1")+btn("📊 2 दिन","2")+btn("📊 3 दिन","3")+btn("📊 7 दिन","7")+btn("📊 15 दिन","15")+btn("📊 महीना","30")+btn("📊 सब","0")
+ +btn("🎯 टारगेट","target")+btn("💰 मजदूरी रेट","rate")+btn("💾 बैकअप","backup")+btn("🖨️ प्रिंट/PDF","print")+btn("🔒 PIN","pin")+btn("↩️ मिटा वापस","undo")
+ +`<div id="npReport" style="font-weight:bold;margin:6px 0;font-size:14px"></div>`;
  table.parentNode.insertBefore(bar,table);
- bar.querySelectorAll("button[data-d]").forEach(b=>b.onclick=()=>calc(+b.dataset.d));
+ bar.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  const a=b.dataset.a;
+  if(!isNaN(a))return calc(+a);
+  if(a==="target"){let t=prompt("टारगेट रकम लिखो:");if(t)localStorage.setItem("npTarget_"+location.pathname,t);calc(30);}
+  if(a==="rate"){let t=prompt("एक दिन की मजदूरी/तनख्वाह:");if(t)localStorage.setItem("npRate",t);calc(30);}
+  if(a==="backup"){
+   const d=getData();if(!d)return;
+   let csv=[d.th,...d.rows].map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\n");
+   let aEl=document.createElement("a");aEl.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));aEl.download="backup.csv";aEl.click();
+  }
+  if(a==="print")window.print();
+  if(a==="pin"){
+   let old=localStorage.getItem("npPin");
+   if(!old){let p=prompt("नया PIN बनाओ:");if(p){localStorage.setItem("npPin",p);alert("🔒 PIN लग गया");}}
+   else{let p=prompt("PIN डालो:");document.querySelector("#npTable").style.filter=p===old?"":"blur(8px)";if(p!==old)alert("गलत PIN");}
+  }
+  if(a==="undo"){
+   if(undoHTML){document.querySelector("#npTable").innerHTML=undoHTML;undoHTML="";alert("↩️ मिटा हुआ वापस आ गया");}
+   else alert("वापस लाने के लिए कुछ मिटा नहीं है");
+  }
+ });
 }
-setInterval(addBar,500);
+setInterval(()=>{addBar();watchUndo();},500);
+setInterval(addFooter,1500);
 })();
-</script>
+</script> 
 </body></html>
