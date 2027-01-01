@@ -676,7 +676,7 @@ setInterval(function(){
  });
 },500);
 </script>
- <script>
+  <script>
 (function(){
 let lastReport="";
 const num=v=>{const n=parseFloat(String(v).replace(/[^0-9.\-]/g,""));return isNaN(n)?null:n;};
@@ -763,10 +763,11 @@ function addBar(){
  const bar=document.createElement("div");bar.id="npReportBar";
  bar.innerHTML=`
  <span style="font-weight:bold;font-size:13px">📊 टोटल</span>
- <select id="npNum" style="font-size:13px;padding:5px;border-radius:6px">${opts}</select>
+ <select id="npNum" style="font-size:13px;padding:5px;border-radius:6px;width:80px">${opts}</select>
  <span style="font-size:13px">तक</span>
  <button id="npSee" style="font-size:13px;padding:5px 10px;margin:2px;border-radius:6px">देखो</button>
  <button id="npPdf" style="font-size:13px;padding:5px 10px;margin:2px;border-radius:6px">📄 PDF / कॉपी</button>
+ <button id="npMin" style="font-size:13px;padding:5px 10px;margin:2px;border-radius:6px">➖ छोटा करो</button>
  <div id="npReport" style="font-weight:bold;margin:5px 0;font-size:12px;line-height:1.5"></div>`;
  table.parentNode.insertBefore(bar,table);
  document.querySelector("#npSee").onclick=calc;
@@ -775,6 +776,17 @@ function addBar(){
   if(!lastReport)calc();
   try{await navigator.clipboard.writeText(lastReport);alert("📋 कॉपी हो गई");}catch(e){prompt("कॉपी करो:",lastReport);}
   window.print();
+ };
+ document.querySelector("#npMin").onclick=function(){
+  const t=document.querySelector("#npTable");
+  const r=document.querySelector("#npReport");
+  if(t.style.display==="none"){
+   t.style.display="";r.style.display="";
+   this.textContent="➖ छोटा करो";
+  }else{
+   t.style.display="none";r.style.display="none";
+   this.textContent="➕ खोलो";
+  }
  };
 }
 setInterval(addBar,500);
