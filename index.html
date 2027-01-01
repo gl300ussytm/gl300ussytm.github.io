@@ -638,4 +638,28 @@ function hook(){
 hook();setInterval(hook,1000);
 })();
 </script>
+  <script>
+document.addEventListener("click",function(e){
+ if(e.target.id!=="npSave")return;
+ e.preventDefault();e.stopPropagation();
+ const name=document.querySelector("#npNameHi").value.trim();
+ const newCols=document.querySelector("#npCols").value.split(",").map(x=>x.trim()).filter(Boolean);
+ let db=JSON.parse(localStorage.getItem("myPages44")||"[]");
+ let p=db.find(x=>(x.nameHi||x.name)===name)||db[db.length-1];
+ if(!p){alert("पहले पेज खोलो");return;}
+ const head=c=>c.split("=")[0];
+ const oldHeads=p.cols.map(head);
+ p.rows=p.rows.map((r,i)=>newCols.map(c=>{
+  const h=head(c);
+  if(h==="क्रमांक")return i+1;
+  const j=oldHeads.indexOf(h);
+  return j>-1?r[j]:"";
+ }));
+ p.cols=newCols;p.nameHi=name;p.name=name;
+ p.nameEn=document.querySelector("#npNameEn").value.trim();
+ localStorage.setItem("myPages44",JSON.stringify(db));
+ alert("✅ कॉलम सुधर गया, पेज फिर खोलो");
+ location.reload();
+},true);
+</script>
 </body></html>
