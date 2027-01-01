@@ -543,4 +543,183 @@ window.npDelKirana=function(){
 };
 })();
 </script> 
+  <script>
+(function(){
+let KEY="npFinalV3",pages=[];
+try{pages=JSON.parse(localStorage.getItem(KEY)||"[]");}catch(e){}
+let open=pages.length?0:-1;
+let TPL={
+"किराना":["डेट","नाम","सामान","लिया","दिया","बकाया","नंबर"],
+"खिलौने":["डेट","नाम","खिलौना","लिया","दिया","बकाया","नंबर"],
+"टूर":["डेट","नाम","जगह","कुल किराया","दिया","बकाया","सीट","नंबर"],
+"क्लीनिक":["डेट","मरीज","बीमारी","फीस","दिया","बकाया","अगली डेट","नंबर"],
+"उधारी":["डेट","नाम","नंबर","लिया","दिया","बकाया","UPI","अकाउंट"]
+};
+let ALIAS={"kirana":"किराना","kiran":"किराना","clinic":"क्लीनिक","tour":"टूर","trip":"टूर","udhari":"उधारी","toys":"खिलौने","khilone":"खिलौने"};
+let HNUM={"एक":1,"दो":2,"तीन":3,"चार":4,"पांच":5,"पाँच":5,"छह":6,"छे":6,"सात":7,"आठ":8,"नौ":9,"दस":10,"ग्यारह":11,"बारह":12,"तेरह":13,"चौदह":14,"पंद्रह":15,"सोलह":16,"सत्रह":17,"अठारह":18,"उन्नीस":19,"बीस":20,"इक्कीस":21,"बाईस":22,"तेईस":23,"चौबीस":24,"पच्चीस":25,"छब्बीस":26,"सत्ताईस":27,"अट्ठाईस":28,"उनतीस":29,"तीस":30,"इकतीस":31,"बत्तीस":32,"तैंतीस":33,"चौंतीस":34,"पैंतीस":35,"छत्तीस":36,"सैंतीस":37,"अड़तीस":38,"उनतालीस":39,"चालीस":40,"इकतालीस":41,"बयालीस":42,"तैंतालीस":43,"चवालीस":44,"पैंतालीस":45,"छियालीस":46,"सैंतालीस":47,"अड़तालीस":48,"उनचास":49,"पचास":50,"इक्यावन":51,"बावन":52,"तिरपन":53,"चौवन":54,"पचपन":55,"छप्पन":56,"सत्तावन":57,"अट्ठावन":58,"उनसठ":59,"साठ":60,"इकसठ":61,"बासठ":62,"तिरसठ":63,"चौंसठ":64,"पैंसठ":65,"छियासठ":66,"सड़सठ":67,"अड़सठ":68,"उनहत्तर":69,"सत्तर":70,"इकहत्तर":71,"बहत्तर":72,"तिहत्तर":73,"चौहत्तर":74,"पचहत्तर":75,"छिहत्तर":76,"सतहत्तर":77,"अठहत्तर":78,"उनासी":79,"अस्सी":80,"इक्यासी":81,"बयासी":82,"तिरासी":83,"चौरासी":84,"पचासी":85,"छियासी":86,"सत्तासी":87,"अट्ठासी":88,"नवासी":89,"नब्बे":90,"इक्यानवे":91,"बानवे":92,"तिरानवे":93,"चौरानवे":94,"पचानवे":95,"छियानवे":96,"सत्तानवे":97,"अट्ठानवे":98,"निन्यानवे":99};
+let ENUM={"one":1,"two":2,"three":3,"four":4,"five":5,"six":6,"seven":7,"eight":8,"nine":9,"ten":10,"eleven":11,"twelve":12,"thirteen":13,"fourteen":14,"fifteen":15,"sixteen":16,"seventeen":17,"eighteen":18,"nineteen":19,"twenty":20,"thirty":30,"forty":40,"fifty":50,"sixty":60,"seventy":70,"eighty":80,"ninety":90};
+function parseCount(raw){
+  let m=raw.match(/(\d+)\s*(दिन|लाइन|days?|lines?)/)||raw.match(/\b(\d+)\b/);
+  if(m)return Math.min(parseInt(m[1]),1000);
+  let words=raw.split(/\s+/),total=0,cur=0,found=false;
+  for(let w of words){
+    if(HNUM[w]!==undefined){cur+=HNUM[w];found=true;}
+    else if(ENUM[w]!==undefined){cur+=ENUM[w];found=true;}
+    else if(w=="सौ"||w=="hundred"){cur=(cur||1)*100;found=true;}
+    else if(w=="हजार"||w=="हज़ार"||w=="thousand"){total+=(cur||1)*1000;cur=0;found=true;}
+    else if(found&&(w=="दिन"||w=="लाइन"||w=="day"||w=="days"||w=="line"||w=="lines"))break;
+  }
+  return found?Math.min(total+cur,1000):365;
+}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(pages));return true;}
+  catch(e){alert("सेव नहीं हुआ: "+e.message);return false;}
+}
+window.npSave=function(){if(save())alert("✅ सेव हो गया, पेज टिक गया");};
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
+function today(){return new Date().toLocaleDateString("hi-IN");}
+function dayDate(n){let d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString("hi-IN");}
+function idx(p,names){for(let i=0;i<p.cols.length;i++)for(let n of names)if(p.cols[i].includes(n))return i;return -1;}
+function paid(r){return (r.pays||[]).reduce(function(a,x){return a+(parseFloat(x.amt)||0);},0);}
+function bakaya(p,r){
+  let li=idx(p,["लिया","कुल","फीस"]),di=idx(p,["दिया"]);
+  if(li<0)return "";
+  let diya=di>=0?(parseFloat(r.cells[di])||0)+paid(r):paid(r);
+  return (parseFloat(r.cells[li])||0)-diya;
+}
+window.newPage=function(){setTimeout(draw,50);return '<div id="npBox"></div>';};
+window.customPage=function(){setTimeout(draw,50);return '<div id="npBox"></div>';};
+function draw(){
+  let box=document.getElementById("npBox");if(!box)return;
+  let h='<div style="padding:8px;font-family:sans-serif">';
+  h+='<button onclick="npVoice()" style="padding:9px 16px;font-size:15px;border:none;border-radius:20px;background:#0a7d2c;color:#fff;margin:3px">🎤 नया पेज</button>';
+  h+='<button onclick="npSave()" style="padding:9px 16px;font-size:15px;border:none;border-radius:20px;background:#1565c0;color:#fff;margin:3px">💾 सेव करो</button>';
+  h+='<button onclick="npBackup()" style="padding:9px 16px;font-size:15px;border:none;border-radius:20px;background:#455a64;color:#fff;margin:3px">💾 बैकअप कॉपी</button>';
+  h+='<div style="font-size:13px;color:#555;margin:4px">बोलिए: किराना पांच सौ लाइन / kirana five hundred line / टूर पेज / क्लीनिक पेज</div>';
+  pages.forEach(function(p,pi){
+    h+='<button onclick="npOpen('+pi+')" style="padding:9px 14px;font-size:15px;border:none;border-radius:20px;background:'+(open==pi?"#1565c0":"#e3f2fd")+';color:'+(open==pi?"#fff":"#1565c0")+';margin:3px">📄 '+esc(p.name)+'</button>';
+  });
+  if(open>=0&&pages[open]){
+    let p=pages[open],bi=idx(p,["बकाया"]),di=idx(p,["दिया"]);
+    h+='<div style="background:#fff;border-radius:12px;padding:10px;margin-top:10px;box-shadow:0 2px 8px rgba(0,0,0,.15)">';
+    h+='<h3 style="margin:4px 0">📄 '+esc(p.name)+' ('+p.rows.length+' लाइन)</h3>';
+    h+='<input placeholder="🔍 नाम खोजो" oninput="npSearch(this.value)" style="width:100%;padding:10px;font-size:16px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box">';
+    h+='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin-top:8px"><tr>';
+    p.cols.forEach(function(c,ci){h+='<th style="border:1px solid #bbb;background:#e3f2fd;padding:7px;font-size:14px">'+esc(c)+' <span onclick="npDelCol('+ci+')" style="color:red">✖</span></th>';});
+    h+='<th style="border:1px solid #bbb;background:#fff3e0;padding:7px;font-size:14px">काम</th></tr>';
+    let totBak=0;
+    p.rows.forEach(function(r,ri){
+      let bk=bakaya(p,r);if(bk!=="")totBak+=bk;
+      h+='<tr class="npRow">';
+      p.cols.forEach(function(c,ci){
+        if(ci==bi){h+='<td style="border:1px solid #ccc;padding:8px;font-weight:bold;color:'+(bk>0?"#c62828":"#0a7d2c")+'">₹'+bk+'</td>';}
+        else if(ci==di){h+='<td style="border:1px solid #ccc;padding:8px;font-weight:bold">₹'+((parseFloat(r.cells[ci])||0)+paid(r))+'</td>';}
+        else{h+='<td style="border:1px solid #ccc;padding:2px"><input value="'+esc(r.cells[ci])+'" oninput="npEdit('+ri+','+ci+',this.value)" style="width:100%;min-width:70px;border:none;padding:9px 4px;font-size:15px;box-sizing:border-box"></td>';}
+      });
+      h+='<td style="border:1px solid #ccc;padding:4px;white-space:nowrap">';
+      h+='<button onclick="npPay('+ri+')" style="border:none;border-radius:14px;background:#0a7d2c;color:#fff;padding:6px 10px">➕ पेमेंट</button> ';
+      h+='<button onclick="npContact('+ri+')" style="border:none;border-radius:14px;background:#00838f;color:#fff;padding:6px 10px">📞 नंबर</button> ';
+      h+='<button onclick="npRemind('+ri+')" style="border:none;border-radius:14px;background:#25d366;color:#fff;padding:6px 10px">WhatsApp</button> ';
+      h+='<button onclick="npUpi('+ri+')" style="border:none;border-radius:14px;background:#6a1b9a;color:#fff;padding:6px 10px">UPI माँगो</button> ';
+      h+='<button onclick="npDelRow('+ri+')" style="border:none;background:none;font-size:17px">🗑️</button>';
+      if(r.pays&&r.pays.length)h+='<div style="font-size:12px;color:#555;white-space:normal">'+r.pays.map(function(x){return x.date+": ₹"+x.amt;}).join("<br>")+'</div>';
+      h+='</td></tr>';
+    });
+    h+='</table></div>';
+    if(bi>=0)h+='<div style="font-size:18px;font-weight:bold;color:#c62828;margin:8px 0">कुल बकाया: ₹'+totBak+'</div>';
+    h+='<button onclick="npSave()" style="padding:12px 18px;font-size:16px;border:none;border-radius:20px;background:#1565c0;color:#fff;margin:3px">💾 सेव करो</button>';
+    h+='<button onclick="npAddRow()" style="padding:10px 14px;border:none;border-radius:20px;background:#ef6c00;color:#fff;margin:3px">➕ नई लाइन</button>';
+    h+='<button onclick="npAddCol()" style="padding:10px 14px;border:none;border-radius:20px;background:#00838f;color:#fff;margin:3px">➕ नया खाना</button>';
+    h+='<button onclick="npCopy()" style="padding:10px 14px;border:none;border-radius:20px;background:#6a1b9a;color:#fff;margin:3px">📋 कॉपी</button>';
+    h+='<button onclick="npDelPage()" style="padding:10px 14px;border:none;border-radius:20px;background:#c62828;color:#fff;margin:3px">🗑️ पेज डिलीट</button>';
+    h+='</div>';
+  }
+  h+='</div>';box.innerHTML=h;
+}
+function make(raw){
+  raw=(raw||"").toLowerCase();
+  let count=parseCount(raw);
+  let name=raw.replace(/\d+/g,"").split(/\s+/).filter(function(w){
+    return HNUM[w]===undefined&&ENUM[w]===undefined&&!["सौ","हजार","हज़ार","hundred","thousand","दिन","लाइन","day","days","line","lines","का","की","ka","ki","पेज","बनाओ","page","banao"].includes(w);
+  }).join(" ").trim();
+  for(let a in ALIAS)if(name.includes(a))name=ALIAS[a];
+  if(!name)name="नया पेज";
+  let cols=null;
+  for(let k in TPL)if(name.includes(k)){cols=TPL[k].slice();name=k=="टूर"?"टूर-ट्रिप":k;break;}
+  if(!cols){
+    let t=prompt(name+" के खाने लिखिए, जैसे: डेट, नाम, लिया, दिया, बकाया","डेट, नाम, लिया, दिया, बकाया");
+    if(!t)return;
+    cols=t.split(",").map(function(s){return s.trim();}).filter(Boolean);
+  }
+  let rows=[];
+  for(let i=0;i<count;i++){
+    let c=cols.map(function(){return "";});
+    let di2=cols.indexOf("डेट");if(di2>=0)c[di2]=dayDate(i);
+    rows.push({cells:c,pays:[]});
+  }
+  pages.unshift({name:name,cols:cols,rows:rows});open=0;save();draw();
+  alert(name+" पेज बन गया, "+count+" लाइन, सेव भी हो गया");
+}
+window.npVoice=function(){
+  let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){make(prompt("पेज का नाम लिखिए: kirana five hundred line / किराना पांच सौ लाइन"));return;}
+  let r=new SR();r.lang="hi-IN";
+  r.onresult=function(e){make(e.results[0][0].transcript);};
+  r.onerror=function(){make(prompt("पेज का नाम लिखिए: kirana five hundred line / किराना पांच सौ लाइन"));};
+  r.start();
+};
+window.npOpen=function(pi){open=(open==pi?-1:pi);draw();};
+window.npEdit=function(ri,ci,v){pages[open].rows[ri].cells[ci]=v;save();};
+window.npAddRow=function(){let p=pages[open],c=p.cols.map(function(){return "";});let di2=p.cols.indexOf("डेट");if(di2>=0)c[di2]=today();p.rows.push({cells:c,pays:[]});save();draw();};
+window.npDelRow=function(ri){if(confirm("ये लाइन मिटा दूँ?")){pages[open].rows.splice(ri,1);save();draw();}};
+window.npAddCol=function(){let c=prompt("नए खाने का नाम");if(c){pages[open].cols.push(c);pages[open].rows.forEach(function(r){r.cells.push("");});save();draw();}};
+window.npDelCol=function(ci){if(confirm(pages[open].cols[ci]+" खाना मिटा दूँ?")){pages[open].cols.splice(ci,1);pages[open].rows.forEach(function(r){r.cells.splice(ci,1);});save();draw();}};
+window.npDelPage=function(){if(confirm(pages[open].name+" पूरा पेज डिलीट कर दूँ?")){pages.splice(open,1);open=pages.length?0:-1;save();draw();}};
+window.npPay=function(ri){
+  let a=prompt("कितना पेमेंट मिला? ₹");if(!a)return;
+  let r=pages[open].rows[ri];r.pays=r.pays||[];
+  r.pays.push({date:today(),amt:parseFloat(a)||0});save();draw();
+};
+window.npContact=async function(ri){
+  if(!navigator.contacts){alert("इस फोन में फोन बुक नहीं खुल रही, नंबर हाथ से लिखिए");return;}
+  try{
+    let c=await navigator.contacts.select(["name","tel"],{multiple:false});
+    if(!c.length)return;
+    let p=pages[open],ni=idx(p,["नाम","मरीज"]),nui=idx(p,["नंबर"]);
+    if(ni>=0)p.rows[ri].cells[ni]=c[0].name[0]||"";
+    if(nui>=0)p.rows[ri].cells[nui]=(c[0].tel[0]||"").replace(/\D/g,"").slice(-10);
+    save();draw();
+  }catch(e){}
+};
+window.npRemind=function(ri){
+  let p=pages[open],r=p.rows[ri],nui=idx(p,["नंबर"]),ni=idx(p,["नाम","मरीज"]);
+  let msg="नमस्ते "+(ni>=0?r.cells[ni]:"")+", आपका बकाया ₹"+bakaya(p,r)+" है, कृपया पेमेंट कर दीजिए।";
+  window.open("https://wa.me/91"+(nui>=0?r.cells[nui]:"")+"?text="+encodeURIComponent(msg));
+};
+window.npUpi=function(ri){
+  let my=localStorage.getItem("myUpi")||prompt("अपनी UPI ID लिखिए, जैसे: 9876543210@paytm");
+  if(!my)return;localStorage.setItem("myUpi",my);
+  let p=pages[open],r=p.rows[ri],amt=bakaya(p,r),nui=idx(p,["नंबर"]);
+  let msg="आपका बकाया ₹"+amt+" है, इस लिंक से पेमेंट कर दीजिए: upi://pay?pa="+my+"&am="+amt+"&cu=INR";
+  window.open("https://wa.me/91"+(nui>=0?r.cells[nui]:"")+"?text="+encodeURIComponent(msg));
+};
+window.npCopy=function(){
+  let p=pages[open];
+  let txt=p.name+"\n"+p.cols.join(" | ")+"\n"+p.rows.map(function(r){
+    return p.cols.map(function(c,ci){
+      if(c.includes("बकाया"))return bakaya(p,r);
+      if(c.includes("दिया"))return (parseFloat(r.cells[ci])||0)+paid(r);
+      return r.cells[ci];
+    }).join(" | ");
+  }).join("\n");
+  navigator.clipboard.writeText(txt);alert("कॉपी हो गया");
+};
+window.npBackup=function(){navigator.clipboard.writeText(JSON.stringify(pages));alert("बैकअप कॉपी हो गया, WhatsApp पर खुद को भेजकर रख लीजिए");};
+window.npSearch=function(v){
+  document.querySelectorAll(".npRow").forEach(function(tr){
+    tr.style.display=tr.textContent.toLowerCase().includes(v.toLowerCase())||Array.from(tr.querySelectorAll("input")).some(function(i){return i.value.toLowerCase().includes(v.toLowerCase());})?"":"none";
+  });
+};
+})();
+</script>
 </body></html>
