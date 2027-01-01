@@ -181,24 +181,7 @@ img.src=URL.createObjectURL(f)}
 function mic(id){let R=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(!R){alert('इस फोन में बोलकर लिखना नहीं चल रहा, कीबोर्ड के माइक से बोलिए');return}
 let r=new R();r.lang='hi-IN';r.onresult=e=>{$(id).value=e.results[0][0].transcript};r.start();alert('🎤 बोलिए...')}
-function newPage(){return `<div class="card"><h3>➕ नया पेज बनाइए</h3>
-<label>1️⃣ पेज का नाम लिखिए या बोलिए</label>
-<input id="npname" placeholder="जैसे: रैंक / ट्रिप टारगेट / प्रोडक्ट ऑर्डर">
-<button class="btn o" onclick="mic('npname')">🎤 बोलकर लिखें</button>
-<label>2️⃣ कौन-कौन से बॉक्स चाहिए, कॉमा लगाकर लिखिए या बोलिए</label>
-<textarea id="npfields" rows="3" placeholder="जैसे: Left Complete, Left Baki, Right Complete, Right Baki"></textarea>
-<button class="btn o" onclick="mic('npfields')">🎤 बोलकर लिखें</button>
-<div class="small">बोलते समय हर बॉक्स के बाद "कॉमा" बोलिए, या बाद में खुद कॉमा लगा दीजिए। जितने नाम लिखेंगे, उतने बॉक्स बन जाएँगे।</div>
-<label>3️⃣ होम पेज पर दिखाएँ?</label><br>
-<label><input type="radio" name="nphome" value="1"> हाँ, दिखाओ (ऊपर छोटा निशान बनेगा)</label><br>
-<label><input type="radio" name="nphome" value="0" checked> नहीं, मत दिखाओ</label><br>
-<button class="btn g" style="width:100%;font-size:18px" onclick="makePage()">✅ पेज बनाइए</button></div>`}
-function makePage(){let name=$('npname').value.trim();
-let fields=$('npfields').value.split(/[,،\n]/).map(x=>x.trim()).filter(Boolean);
-if(!name){alert('पेज का नाम लिखिए');return}
-if(!fields.length)fields=['शीर्षक','नोट'];
-let home=document.querySelector('input[name=nphome]:checked').value=='1';
-D.custom.push({title:name,fields:fields,items:[],home:home});save();go('custom'+(D.custom.length-1));alert('पेज बन गया ✅ '+fields.length+' बॉक्स आए हैं')}
+
 function editPage(i){let c=D.custom[i];
 let name=prompt('पेज का नाम',c.title);if(name===null)return;if(name.trim())c.title=name.trim();
 c.home=confirm('होम पेज पर दिखाएँ?\nOK = हाँ दिखाओ\nCancel = नहीं दिखाओ');
