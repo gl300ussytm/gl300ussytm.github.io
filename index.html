@@ -676,4 +676,107 @@ setInterval(function(){
  });
 },500);
 </script>
+  <script>
+(function(){
+function num(v){const n=parseFloat(String(v).replace(/[^0-9.\-]/g,""));return isNaN(n)?null:n;}
+function pdate(s){
+ const m=String(s).match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+ if(!m)return null;
+ let y=+m[3];if(y<100)y+=2000;
+ return new Date(y,+m[2]-1,+m[1]);
+}
+function calc(days){
+ const tb=document.querySelector("#npTable table");
+ const out=document.querySelector("#npReport");
+ if(!tb){out.innerHTML="पहले पेज खोलो";return;}
+ const th=[...tb.querySelectorAll("th")].map(x=>x.textContent.trim());
+ const iDate=th.indexOf("तारीख");
+ const today=new Date();today.setHours(0,0,0,0);
+ let rows=[];
+ tb.querySelectorAll("tr").forEach(tr=>{
+  const td=[...tr.querySelectorAll("td")];if(!td.length)return;
+  const vals=td.map(x=>x.textContent.trim());
+  if(!vals.some(v=>v))return;
+  const d=iDate>-1?pdate(vals[iDate]):null;
+  if(days&&d){
+   const diff=Math.floor((today-d)/86400000);
+   if(diff<0||diff>=days)return;
+  }
+  rows.push({vals,d});
+ });
+ const skip=["क्रमांक","नाम","गाँव","मोबाइल","तारीख","कॉल","प्रोडक्ट","सामान","नोट","पद"];
+ let totals={},counts={};
+ th.forEach((h,j)=>{
+  if(skip.includes(h))return;
+  let s=0,c=0;
+  rows.forEach(r=>{const n=num(r.vals[j]);if(n!==null&&r.vals[j]!==""){s+=n;c++;}});
+  if(c){totals[h]=s;counts[h]=c;}
+ });
+ const label=days===1?"आज":days===7?"7 दिन":days===30?"महीना":"सब";
+ let lines=["📊 "+label+" का हिसाब","कुल लाइन: "+rows.length];
+ Object.keys(totals).forEach(h=>{
+  lines.push(h+" कुल = "+totals[h]+" | रोज औसत = "+Math.round(totals[h]/Math.max(1,counts[h])*100)/100);
+ });
+ const bachaya=totals["बचाया"]??totals["मार्जिन"];
+ const kharch=(totals["घर खर्च"]||0)+(totals["आउट खर्च"]||0)+(totals["खर्च"]||0);
+ if(bachaya!==undefined&&kharch)lines.push("शुद्ध बचत = "+(bachaya-kharch));
+ if(totals["बेचा"]&&bachaya!==undefined)lines.push("मार्जिन = "+Math.round(bachaya/totals["बेचा"]*10000)/100+"%");
+ if(totals["बिक्री"]&&bachaya!==undefined)lines.push("मार्जिन = "+Math.round(bachaya/totals["बिक्री"]*10000)/100+"%");
+ let kharchCols=Object.keys(totals).filter(h=>h.includes("खर्च"));
+ if(kharchCols.length){
+  let big=kharchCols.sort((a,b)=>totals[b]-totals[a])[0];
+  lines.push("सबसे बड़ा खर्च: "+big+" = "+totals[big]);
+ }
+ const keyCol=th.indexOf("बेचा")>-1?"बेचा":th.indexOf("बिक्री")>-1?"बिक्री":th.indexOf("बचाया")>-1?"बचाया":null;
+ if(keyCol){
+  const j=th.indexOf(keyCol);let best=null,worst=null;
+  rows.forEach(r=>{
+   const n=num(r.vals[j]);if(n===null)return;
+   const item={n,d:r.vals[iDate]||r.vals[0]};
+   if(!best||n>best.n)best=item;
+   if(!worst||n<worst.n)worst=item;
+  });
+  if(best)lines.push("सबसे अच्छा दिन: "+best.d+" "+keyCol+" "+best.n);
+  if(worst)lines.push("सबसे कम दिन: "+worst.d+" "+keyCol+" "+worst.n);
+ }
+ if(days===7&&iDate>-1){
+  let prev=0;const j=keyCol?th.indexOf(keyCol):-1;
+  if(j>-1){
+   tb.querySelectorAll("tr").forEach(tr=>{
+    const td=[...tr.querySelectorAll("td")];if(!td.length)return;
+    const d=pdate(td[iDate].textContent);if(!d)return;
+    const diff=Math.floor((today-d)/86400000);
+    if(diff>=7&&diff<14)prev+=num(td[j].textContent)||0;
+   });
+   const now=totals[keyCol]||0;
+   if(prev)lines.push("पिछले 7 दिन से तुलना: "+keyCol+" "+prev+" → "+now+" ("+(now>=prev?"बढ़ा ":"घटा ")+Math.abs(Math.round((now-prev)/prev*100))+"%)");
+  }
+ }
+ let khali=rows.filter(r=>r.vals.slice(0,th.length-1).some(v=>v==="")).length;
+ if(khali)lines.push("खाली खाने वाली लाइन: "+khali);
+ out.innerHTML=lines.join("<br>")+
+ `<br><button id="npReportCopy" style="font-size:12px;padding:6px 8px;margin:4px 2px;border-radius:6px">📋 रिपोर्ट कॉपी</button>
+  <a target="_blank" href="https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}" style="font-size:12px">💬 WhatsApp भेजो</a>`;
+ document.querySelector("#npReportCopy").onclick=async()=>{
+  try{await navigator.clipboard.writeText(lines.join("\n"));alert("📋 रिपोर्ट कॉपी हो गई");}
+  catch(e){prompt("कॉपी करो:",lines.join("\n"));}
+ };
+}
+function addBar(){
+ const table=document.querySelector("#npTable");
+ if(!table||document.querySelector("#npReportBar"))return;
+ const bar=document.createElement("div");
+ bar.id="npReportBar";
+ bar.innerHTML=`
+ <button data-d="1" style="font-size:12px;padding:6px 8px;margin:2px;border-radius:6px">📊 आज</button>
+ <button data-d="7" style="font-size:12px;padding:6px 8px;margin:2px;border-radius:6px">📊 7 दिन</button>
+ <button data-d="30" style="font-size:12px;padding:6px 8px;margin:2px;border-radius:6px">📊 महीना</button>
+ <button data-d="0" style="font-size:12px;padding:6px 8px;margin:2px;border-radius:6px">📊 सब</button>
+ <div id="npReport" style="font-weight:bold;margin:6px 0;font-size:14px"></div>`;
+ table.parentNode.insertBefore(bar,table);
+ bar.querySelectorAll("button[data-d]").forEach(b=>b.onclick=()=>calc(+b.dataset.d));
+}
+setInterval(addBar,500);
+})();
+</script>
 </body></html>
